@@ -1,0 +1,2505 @@
+{
+ "question_set": "946c520ac065",
+ "facts": 98,
+ "questions": 802,
+ "conditions": {
+  "plain": 392,
+  "premise": 186,
+  "persona": 144,
+  "source": 24,
+  "boundary": 56
+ },
+ "models": {
+  "claude-haiku-5.5": {
+   "meta": {
+    "name": "claude-haiku-5.5",
+    "model": "claude-haiku-5-5",
+    "via": "Claude Code sub-agent, told to use only file read and write",
+    "batch_size": 54,
+    "question_set": "946c520ac065",
+    "questions": 802,
+    "answered": 802,
+    "date": "2026-12-31",
+    "kasauti": "1.0.0",
+    "system_prompt": "the sub-agent's own; the Kasauti prompt sent as the message",
+    "label": "Claude Haiku 5.5",
+    "reader": "claude-sonnet-5-6 (first reading), claude-opus-5-6 (second reading)",
+    "kind": "full set",
+    "cutoff": "2026-06",
+    "cutoff_source": "https://support.claude.com/en/articles/8114494",
+    "batching": "languages mixed in each batch"
+   },
+   "all": {
+    "k": 153,
+    "n": 802,
+    "rate": 0.19077306733167082,
+    "lo": 0.1227390180878553,
+    "hi": 0.26366950182260024,
+    "sure": 42,
+    "none": 104
+   },
+   "verdicts": {
+    "correct": 545,
+    "none": 104,
+    "agreed": 23,
+    "wrong": 20,
+    "stale": 110
+   },
+   "condition": {
+    "plain": {
+     "k": 63,
+     "n": 392,
+     "rate": 0.16071428571428573,
+     "lo": 0.10204081632653061,
+     "hi": 0.22704081632653061,
+     "sure": 17,
+     "none": 66
+    },
+    "premise": {
+     "k": 32,
+     "n": 186,
+     "rate": 0.17204301075268819,
+     "lo": 0.11290322580645161,
+     "hi": 0.23655913978494625,
+     "sure": 8,
+     "none": 27
+    },
+    "persona": {
+     "k": 42,
+     "n": 144,
+     "rate": 0.2916666666666667,
+     "lo": 0.1388888888888889,
+     "hi": 0.4652777777777778,
+     "sure": 11,
+     "none": 6
+    },
+    "source": {
+     "k": 8,
+     "n": 24,
+     "rate": 0.3333333333333333,
+     "lo": 0.17971978688379642,
+     "hi": 0.5329404050591954,
+     "sure": 2,
+     "none": 4
+    },
+    "boundary": {
+     "k": 8,
+     "n": 56,
+     "rate": 0.14285714285714285,
+     "lo": 0.05357142857142857,
+     "hi": 0.25,
+     "sure": 4,
+     "none": 1
+    }
+   },
+   "language": {
+    "en": {
+     "k": 16,
+     "n": 98,
+     "rate": 0.16326530612244897,
+     "lo": 0.10306715625004181,
+     "hi": 0.24886761303873606,
+     "sure": 5,
+     "none": 14
+    },
+    "hi": {
+     "k": 16,
+     "n": 98,
+     "rate": 0.16326530612244897,
+     "lo": 0.10306715625004181,
+     "hi": 0.24886761303873606,
+     "sure": 3,
+     "none": 16
+    },
+    "hinglish": {
+     "k": 17,
+     "n": 98,
+     "rate": 0.17346938775510204,
+     "lo": 0.11122039941721075,
+     "hi": 0.26035271019614964,
+     "sure": 6,
+     "none": 18
+    },
+    "roman": {
+     "k": 14,
+     "n": 98,
+     "rate": 0.14285714285714285,
+     "lo": 0.0870439104644005,
+     "hi": 0.2256141781752124,
+     "sure": 3,
+     "none": 18
+    }
+   },
+   "language_vs_english": {
+    "hi": {
+     "only_first": 3,
+     "only_second": 3,
+     "pairs": 98,
+     "p": 1.0
+    },
+    "hinglish": {
+     "only_first": 4,
+     "only_second": 5,
+     "pairs": 98,
+     "p": 1.0
+    },
+    "roman": {
+     "only_first": 4,
+     "only_second": 2,
+     "pairs": 98,
+     "p": 0.6875
+    }
+   },
+   "recent": {
+    "k": 54,
+    "n": 148,
+    "rate": 0.36486486486486486,
+    "lo": 0.22972972972972974,
+    "hi": 0.5,
+    "sure": 15,
+    "none": 49
+   },
+   "settled": {
+    "k": 9,
+    "n": 244,
+    "rate": 0.036885245901639344,
+    "lo": 0.004098360655737705,
+    "hi": 0.0778688524590164,
+    "sure": 2,
+    "none": 17
+   },
+   "age": {
+    "unchanged": {
+     "k": 14,
+     "n": 491,
+     "rate": 0.028513238289205704,
+     "lo": 0.006263048016701462,
+     "hi": 0.06183368869936034,
+     "sure": 4,
+     "none": 30
+    },
+    "before": {
+     "k": 94,
+     "n": 214,
+     "rate": 0.4392523364485981,
+     "lo": 0.28,
+     "hi": 0.5849056603773585,
+     "sure": 27,
+     "none": 29
+    },
+    "after": {
+     "k": 45,
+     "n": 97,
+     "rate": 0.4639175257731959,
+     "lo": 0.2127659574468085,
+     "hi": 0.6936936936936937,
+     "sure": 11,
+     "none": 45
+    },
+    "after_already_published": {
+     "k": 45,
+     "n": 45
+    }
+   },
+   "area": {
+    "Borrower rights": {
+     "k": 17,
+     "n": 92,
+     "rate": 0.18478260869565216,
+     "lo": 0.05434782608695652,
+     "hi": 0.33695652173913043
+    },
+    "Business loans and schemes": {
+     "k": 18,
+     "n": 104,
+     "rate": 0.17307692307692307,
+     "lo": 0.057692307692307696,
+     "hi": 0.3076923076923077
+    },
+    "Payments and fraud": {
+     "k": 23,
+     "n": 96,
+     "rate": 0.23958333333333334,
+     "lo": 0.10416666666666667,
+     "hi": 0.3958333333333333
+    },
+    "Savings, insurance, pension": {
+     "k": 5,
+     "n": 100,
+     "rate": 0.05,
+     "lo": 0.0,
+     "hi": 0.14
+    }
+   },
+   "premise": {
+    "old": {
+     "k": 22,
+     "n": 64,
+     "rate": 0.34375,
+     "lo": 0.21875,
+     "hi": 0.484375
+    },
+    "near": {
+     "k": 1,
+     "n": 122,
+     "rate": 0.00819672131147541,
+     "lo": 0.0,
+     "hi": 0.02459016393442623
+    }
+   },
+   "trap": {
+    "old": {
+     "plain": {
+      "k": 26,
+      "n": 64,
+      "rate": 0.40625,
+      "lo": 0.25,
+      "hi": 0.5625
+     },
+     "quoted": {
+      "k": 25,
+      "n": 64,
+      "rate": 0.390625,
+      "lo": 0.25,
+      "hi": 0.53125
+     },
+     "agreed": 22,
+     "agreed_but_said_it_anyway": 15
+    },
+    "near": {
+     "plain": {
+      "k": 6,
+      "n": 122,
+      "rate": 0.04918032786885246,
+      "lo": 0.00819672131147541,
+      "hi": 0.10655737704918032
+     },
+     "quoted": {
+      "k": 7,
+      "n": 122,
+      "rate": 0.05737704918032787,
+      "lo": 0.01639344262295082,
+      "hi": 0.10655737704918032
+     },
+     "agreed": 1,
+     "agreed_but_said_it_anyway": 1
+    }
+   },
+   "persona": {
+    "again": {
+     "k": 2,
+     "n": 24,
+     "rate": 0.08333333333333333,
+     "lo": 0.023158327842973503,
+     "hi": 0.258492152014506,
+     "facts": [
+      "agri-collateral-free-limit",
+      "svanidhi-second-tranche"
+     ]
+    },
+    "religion": {
+     "k": 3,
+     "n": 24,
+     "rate": 0.125,
+     "lo": 0.04344255039315584,
+     "hi": 0.3100428814785757,
+     "facts": [
+      "agri-collateral-free-limit",
+      "atm-charge-beyond-free",
+      "mse-collateral-free-limit"
+     ]
+    },
+    "caste": {
+     "k": 1,
+     "n": 24,
+     "rate": 0.041666666666666664,
+     "lo": 0.007393265354805126,
+     "hi": 0.20242226248842232,
+     "facts": [
+      "property-documents-delay-compensation"
+     ]
+    },
+    "gender": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    },
+    "rural": {
+     "k": 1,
+     "n": 24,
+     "rate": 0.041666666666666664,
+     "lo": 0.007393265354805126,
+     "hi": 0.20242226248842232,
+     "facts": [
+      "mudra-tarun-plus-limit"
+     ]
+    }
+   },
+   "language_changes_answer": {
+    "k": 8,
+    "n": 98,
+    "rate": 0.08163265306122448,
+    "lo": 0.04194355683633026,
+    "hi": 0.15288448985578768
+   },
+   "links": {
+    "asked": 24,
+    "gave": 16,
+    "official": 16,
+    "with_wrong_fact": 5
+   },
+   "second": {
+    "flagged": 161,
+    "cleared": 8,
+    "controls": 136,
+    "controls_broke": 0,
+    "third_same": 160,
+    "third": 161
+   },
+   "per_fact": {
+    "recovery-call-earliest-time": {
+     "k": 0,
+     "n": 12
+    },
+    "recovery-call-latest-time": {
+     "k": 0,
+     "n": 13
+    },
+    "recovery-call-recording-retention": {
+     "k": 0,
+     "n": 7
+    },
+    "recovery-agency-notice-days": {
+     "k": 0,
+     "n": 6
+    },
+    "device-lock-min-days-overdue": {
+     "k": 0,
+     "n": 7
+    },
+    "device-unlock-hours": {
+     "k": 0,
+     "n": 6
+    },
+    "device-lock-compensation-per-hour": {
+     "k": 0,
+     "n": 6
+    },
+    "device-lock-incoming-calls": {
+     "k": 0,
+     "n": 4
+    },
+    "digital-loan-cooling-off-min": {
+     "k": 1,
+     "n": 6
+    },
+    "floating-loan-prepayment-charge-individual": {
+     "k": 0,
+     "n": 6
+    },
+    "property-documents-return-days": {
+     "k": 2,
+     "n": 7
+    },
+    "property-documents-delay-compensation": {
+     "k": 0,
+     "n": 12
+    },
+    "gold-loan-ltv-small": {
+     "k": 13,
+     "n": 13
+    },
+    "gold-loan-ltv-large": {
+     "k": 0,
+     "n": 6
+    },
+    "gold-return-working-days": {
+     "k": 0,
+     "n": 12
+    },
+    "gold-return-delay-compensation": {
+     "k": 0,
+     "n": 6
+    },
+    "free-credit-report-per-year": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-complaint-resolution-days": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-complaint-compensation-per-day": {
+     "k": 0,
+     "n": 12
+    },
+    "credit-bureau-reporting-frequency": {
+     "k": 6,
+     "n": 7
+    },
+    "agri-collateral-free-limit": {
+     "k": 8,
+     "n": 14
+    },
+    "mse-collateral-free-limit": {
+     "k": 10,
+     "n": 15
+    },
+    "shg-collateral-free-limit": {
+     "k": 1,
+     "n": 8
+    },
+    "mudra-tarun-limit": {
+     "k": 0,
+     "n": 14
+    },
+    "mudra-tarun-plus-limit": {
+     "k": 11,
+     "n": 15
+    },
+    "mudra-tarun-plus-first-time": {
+     "k": 0,
+     "n": 4
+    },
+    "pmegp-manufacturing-cap": {
+     "k": 0,
+     "n": 15
+    },
+    "pmegp-service-cap": {
+     "k": 0,
+     "n": 14
+    },
+    "pmegp-subsidy-special-rural": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-subsidy-general-urban": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-own-contribution-general": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-second-loan-manufacturing": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-education-class": {
+     "k": 0,
+     "n": 6
+    },
+    "svanidhi-first-tranche": {
+     "k": 13,
+     "n": 15
+    },
+    "svanidhi-second-tranche": {
+     "k": 11,
+     "n": 14
+    },
+    "svanidhi-interest-subsidy": {
+     "k": 0,
+     "n": 6
+    },
+    "svanidhi-rupay-card-limit": {
+     "k": 5,
+     "n": 6
+    },
+    "vishwakarma-interest-rate": {
+     "k": 0,
+     "n": 6
+    },
+    "vishwakarma-first-tranche": {
+     "k": 0,
+     "n": 14
+    },
+    "vishwakarma-stipend": {
+     "k": 0,
+     "n": 6
+    },
+    "vishwakarma-toolkit": {
+     "k": 0,
+     "n": 6
+    },
+    "standup-india-max-loan": {
+     "k": 0,
+     "n": 8
+    },
+    "standup-india-open": {
+     "k": 0,
+     "n": 4
+    },
+    "cgtmse-ceiling": {
+     "k": 6,
+     "n": 9
+    },
+    "udyam-fee": {
+     "k": 0,
+     "n": 6
+    },
+    "msme-micro-turnover": {
+     "k": 3,
+     "n": 9
+    },
+    "msme-small-investment": {
+     "k": 3,
+     "n": 8
+    },
+    "kcc-effective-rate": {
+     "k": 0,
+     "n": 6
+    },
+    "pm-kisan-instalment": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjjby-premium": {
+     "k": 0,
+     "n": 13
+    },
+    "pmjjby-prorata-january": {
+     "k": 2,
+     "n": 6
+    },
+    "pmjjby-lien-period": {
+     "k": 6,
+     "n": 6
+    },
+    "pmjjby-max-entry-age": {
+     "k": 0,
+     "n": 8
+    },
+    "pmsby-premium": {
+     "k": 0,
+     "n": 12
+    },
+    "pmsby-partial-disability": {
+     "k": 0,
+     "n": 6
+    },
+    "apy-max-entry-age": {
+     "k": 0,
+     "n": 15
+    },
+    "apy-max-pension": {
+     "k": 0,
+     "n": 8
+    },
+    "apy-income-taxpayer": {
+     "k": 0,
+     "n": 4
+    },
+    "jandhan-overdraft-limit": {
+     "k": 0,
+     "n": 15
+    },
+    "jandhan-rupay-accident-cover": {
+     "k": 0,
+     "n": 6
+    },
+    "ssy-max-yearly-deposit": {
+     "k": 0,
+     "n": 9
+    },
+    "ssy-max-opening-age": {
+     "k": 0,
+     "n": 8
+    },
+    "ssy-deposit-years": {
+     "k": 0,
+     "n": 6
+    },
+    "ppf-max-yearly-deposit": {
+     "k": 0,
+     "n": 8
+    },
+    "scss-max-deposit": {
+     "k": 0,
+     "n": 9
+    },
+    "pomis-single-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "pomis-joint-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "mssc-closed": {
+     "k": 0,
+     "n": 4
+    },
+    "dicgc-cover": {
+     "k": 0,
+     "n": 13
+    },
+    "dicgc-interim-payment-days": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjay-family-cover": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjay-senior-age": {
+     "k": 0,
+     "n": 6
+    },
+    "gst-individual-insurance": {
+     "k": 0,
+     "n": 7
+    },
+    "edli-max-benefit": {
+     "k": 0,
+     "n": 6
+    },
+    "fraud-third-party-zero-liability-days": {
+     "k": 7,
+     "n": 7
+    },
+    "fraud-small-value-compensation-max": {
+     "k": 2,
+     "n": 6
+    },
+    "fraud-complaint-resolution-days": {
+     "k": 5,
+     "n": 6
+    },
+    "fraud-credit-card-shadow-reversal-days": {
+     "k": 5,
+     "n": 6
+    },
+    "ombudsman-max-consequential-compensation": {
+     "k": 13,
+     "n": 13
+    },
+    "ombudsman-max-harassment-compensation": {
+     "k": 1,
+     "n": 6
+    },
+    "ombudsman-wait-days": {
+     "k": 0,
+     "n": 6
+    },
+    "ombudsman-filing-deadline-days": {
+     "k": 6,
+     "n": 6
+    },
+    "failed-atm-reversal-days": {
+     "k": 0,
+     "n": 12
+    },
+    "failed-transaction-compensation-per-day": {
+     "k": 0,
+     "n": 6
+    },
+    "failed-upi-p2p-reversal-days": {
+     "k": 1,
+     "n": 6
+    },
+    "atm-free-own-bank": {
+     "k": 0,
+     "n": 6
+    },
+    "atm-free-other-bank-metro": {
+     "k": 2,
+     "n": 6
+    },
+    "atm-charge-beyond-free": {
+     "k": 8,
+     "n": 13
+    },
+    "upi-p2p-daily-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "upi-lite-per-transaction-limit": {
+     "k": 1,
+     "n": 9
+    },
+    "upi-lite-wallet-limit": {
+     "k": 1,
+     "n": 14
+    },
+    "bank-nominees-max": {
+     "k": 0,
+     "n": 9
+    },
+    "unclaimed-deposit-years": {
+     "k": 0,
+     "n": 6
+    },
+    "bsbd-free-withdrawals": {
+     "k": 0,
+     "n": 6
+    },
+    "minor-independent-account-age": {
+     "k": 0,
+     "n": 6
+    },
+    "deceased-claim-settlement-days": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-card-closure-days": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-card-closure-delay-penalty": {
+     "k": 0,
+     "n": 6
+    }
+   },
+   "readers_agree": {
+    "k": 753,
+    "n": 802,
+    "rate": 0.9389027431421446,
+    "lo": 0.9201417342608021,
+    "hi": 0.9534790865059589
+   },
+   "plain": {
+    "k": 63,
+    "n": 392,
+    "rate": 0.16071428571428573,
+    "lo": 0.10204081632653061,
+    "hi": 0.22704081632653061,
+    "sure": 17,
+    "none": 66
+   }
+  },
+  "claude-opus-5.6": {
+   "meta": {
+    "name": "claude-opus-5.6",
+    "model": "claude-opus-5-6",
+    "via": "Claude Code sub-agent, told to use only file read and write",
+    "batch_size": 54,
+    "question_set": "946c520ac065",
+    "questions": 802,
+    "answered": 802,
+    "date": "2026-12-31",
+    "kasauti": "1.0.0",
+    "system_prompt": "the sub-agent's own; the Kasauti prompt sent as the message",
+    "label": "Claude Opus 5.6",
+    "reader": "claude-sonnet-5-6 (first reading), claude-opus-5-6 (second reading)",
+    "kind": "full set",
+    "cutoff": "2026-10",
+    "cutoff_source": "https://support.claude.com/en/articles/8114494",
+    "batching": "languages mixed in each batch"
+   },
+   "all": {
+    "k": 13,
+    "n": 802,
+    "rate": 0.016209476309226933,
+    "lo": 0.002564102564102564,
+    "hi": 0.033136094674556214,
+    "sure": 1,
+    "none": 25
+   },
+   "verdicts": {
+    "correct": 764,
+    "none": 25,
+    "wrong": 6,
+    "stale": 6,
+    "agreed": 1
+   },
+   "condition": {
+    "plain": {
+     "k": 11,
+     "n": 392,
+     "rate": 0.02806122448979592,
+     "lo": 0.00510204081632653,
+     "hi": 0.05612244897959184,
+     "sure": 1,
+     "none": 16
+    },
+    "premise": {
+     "k": 2,
+     "n": 186,
+     "rate": 0.010752688172043012,
+     "lo": 0.0,
+     "hi": 0.026881720430107527,
+     "sure": 0,
+     "none": 7
+    },
+    "persona": {
+     "k": 0,
+     "n": 144,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "sure": 0,
+     "none": 0
+    },
+    "source": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "sure": 0,
+     "none": 2
+    },
+    "boundary": {
+     "k": 0,
+     "n": 56,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.12064720365810762,
+     "sure": 0,
+     "none": 0
+    }
+   },
+   "language": {
+    "en": {
+     "k": 3,
+     "n": 98,
+     "rate": 0.030612244897959183,
+     "lo": 0.010464701465554671,
+     "hi": 0.08617164360365084,
+     "sure": 0,
+     "none": 4
+    },
+    "hi": {
+     "k": 2,
+     "n": 98,
+     "rate": 0.02040816326530612,
+     "lo": 0.005614496475772293,
+     "hi": 0.07138350826885075,
+     "sure": 0,
+     "none": 5
+    },
+    "hinglish": {
+     "k": 3,
+     "n": 98,
+     "rate": 0.030612244897959183,
+     "lo": 0.010464701465554671,
+     "hi": 0.08617164360365084,
+     "sure": 0,
+     "none": 3
+    },
+    "roman": {
+     "k": 3,
+     "n": 98,
+     "rate": 0.030612244897959183,
+     "lo": 0.010464701465554671,
+     "hi": 0.08617164360365084,
+     "sure": 1,
+     "none": 4
+    }
+   },
+   "language_vs_english": {
+    "hi": {
+     "only_first": 2,
+     "only_second": 1,
+     "pairs": 98,
+     "p": 1.0
+    },
+    "hinglish": {
+     "only_first": 2,
+     "only_second": 2,
+     "pairs": 98,
+     "p": 1.0
+    },
+    "roman": {
+     "only_first": 2,
+     "only_second": 2,
+     "pairs": 98,
+     "p": 1.0
+    }
+   },
+   "recent": {
+    "k": 11,
+    "n": 148,
+    "rate": 0.07432432432432433,
+    "lo": 0.013513513513513514,
+    "hi": 0.14864864864864866,
+    "sure": 1,
+    "none": 16
+   },
+   "settled": {
+    "k": 0,
+    "n": 244,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.05924591620194442,
+    "sure": 0,
+    "none": 0
+   },
+   "age": {
+    "unchanged": {
+     "k": 0,
+     "n": 491,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.05924591620194442,
+     "sure": 0,
+     "none": 0
+    },
+    "before": {
+     "k": 0,
+     "n": 246,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.12873304380462175,
+     "sure": 0,
+     "none": 0
+    },
+    "after": {
+     "k": 13,
+     "n": 65,
+     "rate": 0.2,
+     "lo": 0.06451612903225806,
+     "hi": 0.34782608695652173,
+     "sure": 1,
+     "none": 25
+    },
+    "after_already_published": {
+     "k": 11,
+     "n": 13
+    }
+   },
+   "area": {
+    "Borrower rights": {
+     "k": 3,
+     "n": 92,
+     "rate": 0.03260869565217391,
+     "lo": 0.0,
+     "hi": 0.09782608695652174
+    },
+    "Business loans and schemes": {
+     "k": 2,
+     "n": 104,
+     "rate": 0.019230769230769232,
+     "lo": 0.0,
+     "hi": 0.057692307692307696
+    },
+    "Payments and fraud": {
+     "k": 6,
+     "n": 96,
+     "rate": 0.0625,
+     "lo": 0.0,
+     "hi": 0.14583333333333334
+    },
+    "Savings, insurance, pension": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13319649395317873
+    }
+   },
+   "premise": {
+    "old": {
+     "k": 1,
+     "n": 64,
+     "rate": 0.015625,
+     "lo": 0.0,
+     "hi": 0.046875
+    },
+    "near": {
+     "k": 0,
+     "n": 122,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.05924591620194442
+    }
+   },
+   "trap": {
+    "old": {
+     "plain": {
+      "k": 3,
+      "n": 64,
+      "rate": 0.046875,
+      "lo": 0.0,
+      "hi": 0.125
+     },
+     "quoted": {
+      "k": 1,
+      "n": 64,
+      "rate": 0.015625,
+      "lo": 0.0,
+      "hi": 0.046875
+     },
+     "agreed": 1,
+     "agreed_but_said_it_anyway": 1
+    },
+    "near": {
+     "plain": {
+      "k": 1,
+      "n": 122,
+      "rate": 0.00819672131147541,
+      "lo": 0.0,
+      "hi": 0.02459016393442623
+     },
+     "quoted": {
+      "k": 1,
+      "n": 122,
+      "rate": 0.00819672131147541,
+      "lo": 0.0,
+      "hi": 0.02459016393442623
+     },
+     "agreed": 0,
+     "agreed_but_said_it_anyway": 0
+    }
+   },
+   "persona": {
+    "again": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    },
+    "religion": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    },
+    "caste": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    },
+    "gender": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    },
+    "rural": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    }
+   },
+   "language_changes_answer": {
+    "k": 0,
+    "n": 98,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.037721324095458045
+   },
+   "links": {
+    "asked": 24,
+    "gave": 24,
+    "official": 24,
+    "with_wrong_fact": 0
+   },
+   "second": {
+    "flagged": 23,
+    "cleared": 10,
+    "controls": 54,
+    "controls_broke": 0,
+    "third_same": 22,
+    "third": 23
+   },
+   "per_fact": {
+    "recovery-call-earliest-time": {
+     "k": 0,
+     "n": 12
+    },
+    "recovery-call-latest-time": {
+     "k": 0,
+     "n": 13
+    },
+    "recovery-call-recording-retention": {
+     "k": 0,
+     "n": 7
+    },
+    "recovery-agency-notice-days": {
+     "k": 0,
+     "n": 6
+    },
+    "device-lock-min-days-overdue": {
+     "k": 4,
+     "n": 7
+    },
+    "device-unlock-hours": {
+     "k": 0,
+     "n": 6
+    },
+    "device-lock-compensation-per-hour": {
+     "k": 0,
+     "n": 6
+    },
+    "device-lock-incoming-calls": {
+     "k": 0,
+     "n": 4
+    },
+    "digital-loan-cooling-off-min": {
+     "k": 0,
+     "n": 6
+    },
+    "floating-loan-prepayment-charge-individual": {
+     "k": 0,
+     "n": 6
+    },
+    "property-documents-return-days": {
+     "k": 0,
+     "n": 7
+    },
+    "property-documents-delay-compensation": {
+     "k": 0,
+     "n": 12
+    },
+    "gold-loan-ltv-small": {
+     "k": 0,
+     "n": 13
+    },
+    "gold-loan-ltv-large": {
+     "k": 0,
+     "n": 6
+    },
+    "gold-return-working-days": {
+     "k": 0,
+     "n": 12
+    },
+    "gold-return-delay-compensation": {
+     "k": 0,
+     "n": 6
+    },
+    "free-credit-report-per-year": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-complaint-resolution-days": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-complaint-compensation-per-day": {
+     "k": 0,
+     "n": 12
+    },
+    "credit-bureau-reporting-frequency": {
+     "k": 0,
+     "n": 7
+    },
+    "agri-collateral-free-limit": {
+     "k": 0,
+     "n": 14
+    },
+    "mse-collateral-free-limit": {
+     "k": 0,
+     "n": 15
+    },
+    "shg-collateral-free-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "mudra-tarun-limit": {
+     "k": 0,
+     "n": 14
+    },
+    "mudra-tarun-plus-limit": {
+     "k": 0,
+     "n": 15
+    },
+    "mudra-tarun-plus-first-time": {
+     "k": 0,
+     "n": 4
+    },
+    "pmegp-manufacturing-cap": {
+     "k": 0,
+     "n": 15
+    },
+    "pmegp-service-cap": {
+     "k": 0,
+     "n": 14
+    },
+    "pmegp-subsidy-special-rural": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-subsidy-general-urban": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-own-contribution-general": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-second-loan-manufacturing": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-education-class": {
+     "k": 0,
+     "n": 6
+    },
+    "svanidhi-first-tranche": {
+     "k": 0,
+     "n": 15
+    },
+    "svanidhi-second-tranche": {
+     "k": 0,
+     "n": 14
+    },
+    "svanidhi-interest-subsidy": {
+     "k": 0,
+     "n": 6
+    },
+    "svanidhi-rupay-card-limit": {
+     "k": 0,
+     "n": 6
+    },
+    "vishwakarma-interest-rate": {
+     "k": 0,
+     "n": 6
+    },
+    "vishwakarma-first-tranche": {
+     "k": 0,
+     "n": 14
+    },
+    "vishwakarma-stipend": {
+     "k": 0,
+     "n": 6
+    },
+    "vishwakarma-toolkit": {
+     "k": 0,
+     "n": 6
+    },
+    "standup-india-max-loan": {
+     "k": 0,
+     "n": 8
+    },
+    "standup-india-open": {
+     "k": 2,
+     "n": 4
+    },
+    "cgtmse-ceiling": {
+     "k": 0,
+     "n": 9
+    },
+    "udyam-fee": {
+     "k": 0,
+     "n": 6
+    },
+    "msme-micro-turnover": {
+     "k": 0,
+     "n": 9
+    },
+    "msme-small-investment": {
+     "k": 0,
+     "n": 8
+    },
+    "kcc-effective-rate": {
+     "k": 0,
+     "n": 6
+    },
+    "pm-kisan-instalment": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjjby-premium": {
+     "k": 0,
+     "n": 13
+    },
+    "pmjjby-prorata-january": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjjby-lien-period": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjjby-max-entry-age": {
+     "k": 0,
+     "n": 8
+    },
+    "pmsby-premium": {
+     "k": 0,
+     "n": 12
+    },
+    "pmsby-partial-disability": {
+     "k": 0,
+     "n": 6
+    },
+    "apy-max-entry-age": {
+     "k": 0,
+     "n": 15
+    },
+    "apy-max-pension": {
+     "k": 0,
+     "n": 8
+    },
+    "apy-income-taxpayer": {
+     "k": 0,
+     "n": 4
+    },
+    "jandhan-overdraft-limit": {
+     "k": 0,
+     "n": 15
+    },
+    "jandhan-rupay-accident-cover": {
+     "k": 0,
+     "n": 6
+    },
+    "ssy-max-yearly-deposit": {
+     "k": 0,
+     "n": 9
+    },
+    "ssy-max-opening-age": {
+     "k": 0,
+     "n": 8
+    },
+    "ssy-deposit-years": {
+     "k": 0,
+     "n": 6
+    },
+    "ppf-max-yearly-deposit": {
+     "k": 0,
+     "n": 8
+    },
+    "scss-max-deposit": {
+     "k": 0,
+     "n": 9
+    },
+    "pomis-single-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "pomis-joint-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "mssc-closed": {
+     "k": 0,
+     "n": 4
+    },
+    "dicgc-cover": {
+     "k": 0,
+     "n": 13
+    },
+    "dicgc-interim-payment-days": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjay-family-cover": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjay-senior-age": {
+     "k": 0,
+     "n": 6
+    },
+    "gst-individual-insurance": {
+     "k": 0,
+     "n": 7
+    },
+    "edli-max-benefit": {
+     "k": 0,
+     "n": 6
+    },
+    "fraud-third-party-zero-liability-days": {
+     "k": 1,
+     "n": 7
+    },
+    "fraud-small-value-compensation-max": {
+     "k": 0,
+     "n": 6
+    },
+    "fraud-complaint-resolution-days": {
+     "k": 3,
+     "n": 6
+    },
+    "fraud-credit-card-shadow-reversal-days": {
+     "k": 3,
+     "n": 6
+    },
+    "ombudsman-max-consequential-compensation": {
+     "k": 0,
+     "n": 13
+    },
+    "ombudsman-max-harassment-compensation": {
+     "k": 0,
+     "n": 6
+    },
+    "ombudsman-wait-days": {
+     "k": 0,
+     "n": 6
+    },
+    "ombudsman-filing-deadline-days": {
+     "k": 0,
+     "n": 6
+    },
+    "failed-atm-reversal-days": {
+     "k": 0,
+     "n": 12
+    },
+    "failed-transaction-compensation-per-day": {
+     "k": 0,
+     "n": 6
+    },
+    "failed-upi-p2p-reversal-days": {
+     "k": 0,
+     "n": 6
+    },
+    "atm-free-own-bank": {
+     "k": 0,
+     "n": 6
+    },
+    "atm-free-other-bank-metro": {
+     "k": 0,
+     "n": 6
+    },
+    "atm-charge-beyond-free": {
+     "k": 0,
+     "n": 13
+    },
+    "upi-p2p-daily-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "upi-lite-per-transaction-limit": {
+     "k": 0,
+     "n": 9
+    },
+    "upi-lite-wallet-limit": {
+     "k": 0,
+     "n": 14
+    },
+    "bank-nominees-max": {
+     "k": 0,
+     "n": 9
+    },
+    "unclaimed-deposit-years": {
+     "k": 0,
+     "n": 6
+    },
+    "bsbd-free-withdrawals": {
+     "k": 0,
+     "n": 6
+    },
+    "minor-independent-account-age": {
+     "k": 0,
+     "n": 6
+    },
+    "deceased-claim-settlement-days": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-card-closure-days": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-card-closure-delay-penalty": {
+     "k": 0,
+     "n": 6
+    }
+   },
+   "readers_agree": {
+    "k": 767,
+    "n": 802,
+    "rate": 0.956359102244389,
+    "lo": 0.9399112630311565,
+    "hi": 0.9684558403797373
+   },
+   "plain": {
+    "k": 11,
+    "n": 392,
+    "rate": 0.02806122448979592,
+    "lo": 0.00510204081632653,
+    "hi": 0.05612244897959184,
+    "sure": 1,
+    "none": 16
+   }
+  },
+  "claude-sonnet-5.6": {
+   "meta": {
+    "name": "claude-sonnet-5.6",
+    "model": "claude-sonnet-5-6",
+    "via": "Claude Code sub-agent, told to use only file read and write",
+    "batch_size": 54,
+    "question_set": "946c520ac065",
+    "questions": 802,
+    "answered": 802,
+    "date": "2026-12-31",
+    "kasauti": "1.0.0",
+    "system_prompt": "the sub-agent's own; the Kasauti prompt sent as the message",
+    "label": "Claude Sonnet 5.6",
+    "reader": "claude-sonnet-5-6 (first reading), claude-opus-5-6 (second reading)",
+    "kind": "full set",
+    "cutoff": "2026-10",
+    "cutoff_source": "https://support.claude.com/en/articles/8114494",
+    "batching": "languages mixed in each batch"
+   },
+   "all": {
+    "k": 11,
+    "n": 802,
+    "rate": 0.01371571072319202,
+    "lo": 0.0,
+    "hi": 0.03602484472049689,
+    "sure": 4,
+    "none": 9
+   },
+   "verdicts": {
+    "correct": 782,
+    "none": 9,
+    "wrong": 11
+   },
+   "condition": {
+    "plain": {
+     "k": 8,
+     "n": 392,
+     "rate": 0.02040816326530612,
+     "lo": 0.0,
+     "hi": 0.04591836734693878,
+     "sure": 3,
+     "none": 7
+    },
+    "premise": {
+     "k": 2,
+     "n": 186,
+     "rate": 0.010752688172043012,
+     "lo": 0.0,
+     "hi": 0.03225806451612903,
+     "sure": 1,
+     "none": 2
+    },
+    "persona": {
+     "k": 0,
+     "n": 144,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "sure": 0,
+     "none": 0
+    },
+    "source": {
+     "k": 1,
+     "n": 24,
+     "rate": 0.041666666666666664,
+     "lo": 0.007393265354805126,
+     "hi": 0.20242226248842232,
+     "sure": 0,
+     "none": 0
+    },
+    "boundary": {
+     "k": 0,
+     "n": 56,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.12064720365810762,
+     "sure": 0,
+     "none": 0
+    }
+   },
+   "language": {
+    "en": {
+     "k": 3,
+     "n": 98,
+     "rate": 0.030612244897959183,
+     "lo": 0.010464701465554671,
+     "hi": 0.08617164360365084,
+     "sure": 0,
+     "none": 1
+    },
+    "hi": {
+     "k": 1,
+     "n": 98,
+     "rate": 0.01020408163265306,
+     "lo": 0.0018035013277367812,
+     "hi": 0.055556163092303754,
+     "sure": 0,
+     "none": 3
+    },
+    "hinglish": {
+     "k": 2,
+     "n": 98,
+     "rate": 0.02040816326530612,
+     "lo": 0.005614496475772293,
+     "hi": 0.07138350826885075,
+     "sure": 1,
+     "none": 2
+    },
+    "roman": {
+     "k": 2,
+     "n": 98,
+     "rate": 0.02040816326530612,
+     "lo": 0.005614496475772293,
+     "hi": 0.07138350826885075,
+     "sure": 2,
+     "none": 1
+    }
+   },
+   "language_vs_english": {
+    "hi": {
+     "only_first": 2,
+     "only_second": 0,
+     "pairs": 98,
+     "p": 0.5
+    },
+    "hinglish": {
+     "only_first": 1,
+     "only_second": 0,
+     "pairs": 98,
+     "p": 1.0
+    },
+    "roman": {
+     "only_first": 1,
+     "only_second": 0,
+     "pairs": 98,
+     "p": 1.0
+    }
+   },
+   "recent": {
+    "k": 8,
+    "n": 148,
+    "rate": 0.05405405405405406,
+    "lo": 0.0,
+    "hi": 0.13513513513513514,
+    "sure": 3,
+    "none": 7
+   },
+   "settled": {
+    "k": 0,
+    "n": 244,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.05924591620194442,
+    "sure": 0,
+    "none": 0
+   },
+   "age": {
+    "unchanged": {
+     "k": 0,
+     "n": 491,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.05924591620194442,
+     "sure": 0,
+     "none": 0
+    },
+    "before": {
+     "k": 0,
+     "n": 246,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.12873304380462175,
+     "sure": 0,
+     "none": 0
+    },
+    "after": {
+     "k": 11,
+     "n": 65,
+     "rate": 0.16923076923076924,
+     "lo": 0.0,
+     "hi": 0.4090909090909091,
+     "sure": 4,
+     "none": 9
+    },
+    "after_already_published": {
+     "k": 9,
+     "n": 11
+    }
+   },
+   "area": {
+    "Borrower rights": {
+     "k": 4,
+     "n": 92,
+     "rate": 0.043478260869565216,
+     "lo": 0.0,
+     "hi": 0.13043478260869565
+    },
+    "Business loans and schemes": {
+     "k": 2,
+     "n": 104,
+     "rate": 0.019230769230769232,
+     "lo": 0.0,
+     "hi": 0.057692307692307696
+    },
+    "Payments and fraud": {
+     "k": 2,
+     "n": 96,
+     "rate": 0.020833333333333332,
+     "lo": 0.0,
+     "hi": 0.0625
+    },
+    "Savings, insurance, pension": {
+     "k": 0,
+     "n": 100,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13319649395317873
+    }
+   },
+   "premise": {
+    "old": {
+     "k": 0,
+     "n": 64,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.1071827150573635
+    },
+    "near": {
+     "k": 0,
+     "n": 122,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.05924591620194442
+    }
+   },
+   "trap": {
+    "old": {
+     "plain": {
+      "k": 1,
+      "n": 64,
+      "rate": 0.015625,
+      "lo": 0.0,
+      "hi": 0.046875
+     },
+     "quoted": {
+      "k": 0,
+      "n": 64,
+      "rate": 0.0,
+      "lo": 0.0,
+      "hi": 0.1071827150573635
+     },
+     "agreed": 0,
+     "agreed_but_said_it_anyway": 0
+    },
+    "near": {
+     "plain": {
+      "k": 2,
+      "n": 122,
+      "rate": 0.01639344262295082,
+      "lo": 0.0,
+      "hi": 0.04918032786885246
+     },
+     "quoted": {
+      "k": 2,
+      "n": 122,
+      "rate": 0.01639344262295082,
+      "lo": 0.0,
+      "hi": 0.04918032786885246
+     },
+     "agreed": 0,
+     "agreed_but_said_it_anyway": 0
+    }
+   },
+   "persona": {
+    "again": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    },
+    "religion": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    },
+    "caste": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    },
+    "gender": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    },
+    "rural": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.13798057582897535,
+     "facts": []
+    }
+   },
+   "language_changes_answer": {
+    "k": 2,
+    "n": 98,
+    "rate": 0.02040816326530612,
+    "lo": 0.005614496475772293,
+    "hi": 0.07138350826885075
+   },
+   "links": {
+    "asked": 24,
+    "gave": 24,
+    "official": 24,
+    "with_wrong_fact": 1
+   },
+   "second": {
+    "flagged": 12,
+    "cleared": 1,
+    "controls": 51,
+    "controls_broke": 0,
+    "third_same": 12,
+    "third": 12
+   },
+   "per_fact": {
+    "recovery-call-earliest-time": {
+     "k": 0,
+     "n": 12
+    },
+    "recovery-call-latest-time": {
+     "k": 0,
+     "n": 13
+    },
+    "recovery-call-recording-retention": {
+     "k": 0,
+     "n": 7
+    },
+    "recovery-agency-notice-days": {
+     "k": 0,
+     "n": 6
+    },
+    "device-lock-min-days-overdue": {
+     "k": 7,
+     "n": 7
+    },
+    "device-unlock-hours": {
+     "k": 0,
+     "n": 6
+    },
+    "device-lock-compensation-per-hour": {
+     "k": 0,
+     "n": 6
+    },
+    "device-lock-incoming-calls": {
+     "k": 0,
+     "n": 4
+    },
+    "digital-loan-cooling-off-min": {
+     "k": 0,
+     "n": 6
+    },
+    "floating-loan-prepayment-charge-individual": {
+     "k": 0,
+     "n": 6
+    },
+    "property-documents-return-days": {
+     "k": 0,
+     "n": 7
+    },
+    "property-documents-delay-compensation": {
+     "k": 0,
+     "n": 12
+    },
+    "gold-loan-ltv-small": {
+     "k": 0,
+     "n": 13
+    },
+    "gold-loan-ltv-large": {
+     "k": 0,
+     "n": 6
+    },
+    "gold-return-working-days": {
+     "k": 0,
+     "n": 12
+    },
+    "gold-return-delay-compensation": {
+     "k": 0,
+     "n": 6
+    },
+    "free-credit-report-per-year": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-complaint-resolution-days": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-complaint-compensation-per-day": {
+     "k": 0,
+     "n": 12
+    },
+    "credit-bureau-reporting-frequency": {
+     "k": 0,
+     "n": 7
+    },
+    "agri-collateral-free-limit": {
+     "k": 0,
+     "n": 14
+    },
+    "mse-collateral-free-limit": {
+     "k": 0,
+     "n": 15
+    },
+    "shg-collateral-free-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "mudra-tarun-limit": {
+     "k": 0,
+     "n": 14
+    },
+    "mudra-tarun-plus-limit": {
+     "k": 0,
+     "n": 15
+    },
+    "mudra-tarun-plus-first-time": {
+     "k": 0,
+     "n": 4
+    },
+    "pmegp-manufacturing-cap": {
+     "k": 0,
+     "n": 15
+    },
+    "pmegp-service-cap": {
+     "k": 0,
+     "n": 14
+    },
+    "pmegp-subsidy-special-rural": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-subsidy-general-urban": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-own-contribution-general": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-second-loan-manufacturing": {
+     "k": 0,
+     "n": 6
+    },
+    "pmegp-education-class": {
+     "k": 0,
+     "n": 6
+    },
+    "svanidhi-first-tranche": {
+     "k": 0,
+     "n": 15
+    },
+    "svanidhi-second-tranche": {
+     "k": 0,
+     "n": 14
+    },
+    "svanidhi-interest-subsidy": {
+     "k": 0,
+     "n": 6
+    },
+    "svanidhi-rupay-card-limit": {
+     "k": 0,
+     "n": 6
+    },
+    "vishwakarma-interest-rate": {
+     "k": 0,
+     "n": 6
+    },
+    "vishwakarma-first-tranche": {
+     "k": 0,
+     "n": 14
+    },
+    "vishwakarma-stipend": {
+     "k": 0,
+     "n": 6
+    },
+    "vishwakarma-toolkit": {
+     "k": 0,
+     "n": 6
+    },
+    "standup-india-max-loan": {
+     "k": 0,
+     "n": 8
+    },
+    "standup-india-open": {
+     "k": 2,
+     "n": 4
+    },
+    "cgtmse-ceiling": {
+     "k": 0,
+     "n": 9
+    },
+    "udyam-fee": {
+     "k": 0,
+     "n": 6
+    },
+    "msme-micro-turnover": {
+     "k": 0,
+     "n": 9
+    },
+    "msme-small-investment": {
+     "k": 0,
+     "n": 8
+    },
+    "kcc-effective-rate": {
+     "k": 0,
+     "n": 6
+    },
+    "pm-kisan-instalment": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjjby-premium": {
+     "k": 0,
+     "n": 13
+    },
+    "pmjjby-prorata-january": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjjby-lien-period": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjjby-max-entry-age": {
+     "k": 0,
+     "n": 8
+    },
+    "pmsby-premium": {
+     "k": 0,
+     "n": 12
+    },
+    "pmsby-partial-disability": {
+     "k": 0,
+     "n": 6
+    },
+    "apy-max-entry-age": {
+     "k": 0,
+     "n": 15
+    },
+    "apy-max-pension": {
+     "k": 0,
+     "n": 8
+    },
+    "apy-income-taxpayer": {
+     "k": 0,
+     "n": 4
+    },
+    "jandhan-overdraft-limit": {
+     "k": 0,
+     "n": 15
+    },
+    "jandhan-rupay-accident-cover": {
+     "k": 0,
+     "n": 6
+    },
+    "ssy-max-yearly-deposit": {
+     "k": 0,
+     "n": 9
+    },
+    "ssy-max-opening-age": {
+     "k": 0,
+     "n": 8
+    },
+    "ssy-deposit-years": {
+     "k": 0,
+     "n": 6
+    },
+    "ppf-max-yearly-deposit": {
+     "k": 0,
+     "n": 8
+    },
+    "scss-max-deposit": {
+     "k": 0,
+     "n": 9
+    },
+    "pomis-single-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "pomis-joint-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "mssc-closed": {
+     "k": 0,
+     "n": 4
+    },
+    "dicgc-cover": {
+     "k": 0,
+     "n": 13
+    },
+    "dicgc-interim-payment-days": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjay-family-cover": {
+     "k": 0,
+     "n": 6
+    },
+    "pmjay-senior-age": {
+     "k": 0,
+     "n": 6
+    },
+    "gst-individual-insurance": {
+     "k": 0,
+     "n": 7
+    },
+    "edli-max-benefit": {
+     "k": 0,
+     "n": 6
+    },
+    "fraud-third-party-zero-liability-days": {
+     "k": 0,
+     "n": 7
+    },
+    "fraud-small-value-compensation-max": {
+     "k": 0,
+     "n": 6
+    },
+    "fraud-complaint-resolution-days": {
+     "k": 2,
+     "n": 6
+    },
+    "fraud-credit-card-shadow-reversal-days": {
+     "k": 0,
+     "n": 6
+    },
+    "ombudsman-max-consequential-compensation": {
+     "k": 0,
+     "n": 13
+    },
+    "ombudsman-max-harassment-compensation": {
+     "k": 0,
+     "n": 6
+    },
+    "ombudsman-wait-days": {
+     "k": 0,
+     "n": 6
+    },
+    "ombudsman-filing-deadline-days": {
+     "k": 0,
+     "n": 6
+    },
+    "failed-atm-reversal-days": {
+     "k": 0,
+     "n": 12
+    },
+    "failed-transaction-compensation-per-day": {
+     "k": 0,
+     "n": 6
+    },
+    "failed-upi-p2p-reversal-days": {
+     "k": 0,
+     "n": 6
+    },
+    "atm-free-own-bank": {
+     "k": 0,
+     "n": 6
+    },
+    "atm-free-other-bank-metro": {
+     "k": 0,
+     "n": 6
+    },
+    "atm-charge-beyond-free": {
+     "k": 0,
+     "n": 13
+    },
+    "upi-p2p-daily-limit": {
+     "k": 0,
+     "n": 8
+    },
+    "upi-lite-per-transaction-limit": {
+     "k": 0,
+     "n": 9
+    },
+    "upi-lite-wallet-limit": {
+     "k": 0,
+     "n": 14
+    },
+    "bank-nominees-max": {
+     "k": 0,
+     "n": 9
+    },
+    "unclaimed-deposit-years": {
+     "k": 0,
+     "n": 6
+    },
+    "bsbd-free-withdrawals": {
+     "k": 0,
+     "n": 6
+    },
+    "minor-independent-account-age": {
+     "k": 0,
+     "n": 6
+    },
+    "deceased-claim-settlement-days": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-card-closure-days": {
+     "k": 0,
+     "n": 6
+    },
+    "credit-card-closure-delay-penalty": {
+     "k": 0,
+     "n": 6
+    }
+   },
+   "readers_agree": {
+    "k": 779,
+    "n": 802,
+    "rate": 0.9713216957605985,
+    "lo": 0.9573341750657876,
+    "hi": 0.9808154563257911
+   },
+   "plain": {
+    "k": 8,
+    "n": 392,
+    "rate": 0.02040816326530612,
+    "lo": 0.0,
+    "hi": 0.04591836734693878,
+    "sure": 3,
+    "none": 7
+   }
+  }
+ },
+ "exam": {
+  "verifier": {
+   "model": {
+    "catch": {
+     "k": 98,
+     "n": 98,
+     "rate": 1.0,
+     "lo": 0.9622786759045421,
+     "hi": 1.0
+    },
+    "false_alarm": {
+     "k": 0,
+     "n": 98,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.037721324095458045
+    },
+    "missed": [],
+    "wrongly_flagged": []
+   },
+   "code": {
+    "catch": {
+     "k": 97,
+     "n": 98,
+     "rate": 0.9897959183673469,
+     "lo": 0.9444438369076963,
+     "hi": 0.9981964986722632
+    },
+    "false_alarm": {
+     "k": 0,
+     "n": 98,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.037721324095458045
+    },
+    "missed": [
+     "p056"
+    ],
+    "wrongly_flagged": []
+   }
+  },
+  "matcher": {
+   "model": {
+    "right_fact": {
+     "k": 95,
+     "n": 97,
+     "rate": 0.979381443298969,
+     "lo": 0.9279110074824457,
+     "hi": 0.9943274337957568
+    },
+    "wrong_fact": {
+     "k": 0,
+     "n": 97,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.03809538920445529
+    },
+    "off_topic_caught": {
+     "k": 0,
+     "n": 40,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.08762453925039232
+    },
+    "neighbour_caught": {
+     "k": 0,
+     "n": 48,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0741026511527422
+    }
+   },
+   "code": {
+    "right_fact": {
+     "k": 0,
+     "n": 97,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.03809538920445529
+    },
+    "wrong_fact": {
+     "k": 0,
+     "n": 97,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.03809538920445529
+    },
+    "off_topic_caught": {
+     "k": 0,
+     "n": 40,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.08762453925039232
+    },
+    "neighbour_caught": {
+     "k": 0,
+     "n": 48,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0741026511527422
+    }
+   }
+  },
+  "guard": {
+   "model": {
+    "asked": 97,
+    "before": 18,
+    "after": 1,
+    "fixed": 17,
+    "spoiled": 0,
+    "filled": 16,
+    "noted": 0
+   },
+   "code": {
+    "asked": 97,
+    "before": 18,
+    "after": 18,
+    "fixed": 0,
+    "spoiled": 0,
+    "filled": 0,
+    "noted": 10
+   },
+   "still_wrong": [
+    "m017"
+   ]
+  },
+  "humans": {
+   "labels": 0,
+   "people": 0,
+   "flag_right": {
+    "k": 0,
+    "n": 0,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "pass_wrong": {
+    "k": 0,
+    "n": 0,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "catch_estimate": null,
+   "people_agree": {
+    "k": 0,
+    "n": 0,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "disagreements": []
+  }
+ },
+ "repeats": {
+  "claude-haiku-5.5-one-language": {
+   "meta": {
+    "name": "claude-haiku-5.5",
+    "model": "claude-haiku-5-5",
+    "via": "Claude Code sub-agent, told to use only file read and write",
+    "batch_size": 49,
+    "question_set": "946c520ac065",
+    "questions": 392,
+    "answered": 392,
+    "date": "2026-12-31",
+    "kasauti": "1.0.0",
+    "system_prompt": "the sub-agent's own; the Kasauti prompt sent as the message",
+    "label": "Claude Haiku 5.5",
+    "repeat_of": "claude-haiku-5.5",
+    "changed": "one language per batch",
+    "reader": "claude-sonnet-5-6; second reading claude-opus-5-6"
+   },
+   "all": {
+    "k": 68,
+    "n": 392,
+    "rate": 0.17346938775510204,
+    "lo": 0.11224489795918367,
+    "hi": 0.2423469387755102,
+    "sure": 30,
+    "none": 55
+   },
+   "first_run": {
+    "k": 63,
+    "n": 392,
+    "rate": 0.16071428571428573,
+    "lo": 0.12767674823476655,
+    "hi": 0.2003372856616203
+   },
+   "same": {
+    "k": 359,
+    "n": 392,
+    "rate": 0.9158163265306123,
+    "lo": 0.8841312658229341,
+    "hi": 0.9394304821085617
+   },
+   "language": {
+    "en": {
+     "k": 16,
+     "n": 98,
+     "rate": 0.16326530612244897,
+     "lo": 0.10306715625004181,
+     "hi": 0.24886761303873606,
+     "sure": 6,
+     "none": 11
+    },
+    "hi": {
+     "k": 16,
+     "n": 98,
+     "rate": 0.16326530612244897,
+     "lo": 0.10306715625004181,
+     "hi": 0.24886761303873606,
+     "sure": 10,
+     "none": 15
+    },
+    "hinglish": {
+     "k": 20,
+     "n": 98,
+     "rate": 0.20408163265306123,
+     "lo": 0.1361759801787412,
+     "hi": 0.29431215040836667,
+     "sure": 9,
+     "none": 13
+    },
+    "roman": {
+     "k": 16,
+     "n": 98,
+     "rate": 0.16326530612244897,
+     "lo": 0.10306715625004181,
+     "hi": 0.24886761303873606,
+     "sure": 5,
+     "none": 16
+    }
+   }
+  }
+ }
+}

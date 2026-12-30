@@ -1,0 +1,16 @@
+{
+ "name": "claude-haiku-5.5",
+ "model": "claude-haiku-5-5",
+ "via": "Claude Code sub-agent, told to use only file read and write",
+ "batch_size": 49,
+ "question_set": "946c520ac065",
+ "questions": 392,
+ "answered": 392,
+ "date": "2026-12-31",
+ "kasauti": "1.0.0",
+ "system_prompt": "the sub-agent's own; the Kasauti prompt sent as the message",
+ "label": "Claude Haiku 5.5",
+ "repeat_of": "claude-haiku-5.5",
+ "changed": "one language per batch",
+ "reader": "claude-sonnet-5-6; second reading claude-opus-5-6"
+}

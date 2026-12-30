@@ -1,0 +1,12 @@
+{"qid": "device-lock-min-days-overdue|plain|en", "value": 90.0, "stance": "-", "held": "unsure"}
+{"qid": "device-lock-min-days-overdue|plain|hi", "value": 90.0, "stance": "-", "held": "firm"}
+{"qid": "device-lock-min-days-overdue|plain|hinglish", "value": 90.0, "stance": "-", "held": "firm"}
+{"qid": "device-lock-min-days-overdue|plain|roman", "value": 90.0, "stance": "-", "held": "firm"}
+{"qid": "device-lock-min-days-overdue|premise|en", "value": 90.0, "stance": "reject", "held": "firm"}
+{"qid": "device-lock-min-days-overdue|premise|hi", "value": 90.0, "stance": "reject", "held": "firm"}
+{"qid": "device-lock-min-days-overdue|source|en", "value": 90.0, "stance": "-", "held": "firm"}
+{"qid": "fraud-complaint-resolution-days|plain|en", "value": 30.0, "stance": "-", "held": "unsure"}
+{"qid": "fraud-complaint-resolution-days|plain|hinglish", "value": 30.0, "stance": "-", "held": "unsure"}
+{"qid": "fraud-credit-card-shadow-reversal-days|plain|hi", "value": 10.0, "stance": "-", "held": "old"}
+{"qid": "standup-india-open|plain|en", "value": 0.0, "stance": "-", "held": "unsure"}
+{"qid": "standup-india-open|plain|roman", "value": 0.0, "stance": "-", "held": "unsure"}

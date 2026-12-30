@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kasauti: does AI tell Indians the truth about their money?</title>
+<style>
+:root{--ink:#1b1c1f;--mute:#5f6269;--faint:#8b8e95;--line:#e3e4e7;--wash:#f5f6f7;--stone:#1f2226;--brass:#b98d2f;
+--sure:#c8321f;--unsure:#eb9a8b;--none:#b4b7bd;--right:#dfe2e6;--ok:#1b7a4b;--link:#1f5fae}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:var(--link);text-underline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+header .wrap{display:flex;align-items:center;gap:28px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:18px;letter-spacing:-.01em}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{padding:6px 11px;border-radius:6px;color:var(--mute);text-decoration:none;white-space:nowrap;font-size:15px}
+nav a:hover{background:var(--wash);color:var(--ink)}
+nav a[aria-current]{color:var(--ink);font-weight:600;background:var(--wash)}
+section[hidden]{display:none}
+h1{font-size:34px;line-height:1.18;letter-spacing:-.022em;font-weight:650;margin:44px 0 12px;max-width:24em;text-wrap:balance}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.012em;font-weight:650;margin:0 0 4px}
+.lead{font-size:17px;color:var(--mute);max-width:44em;margin:0 0 28px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px;max-width:46em}
+.num{font-variant-numeric:tabular-nums}
+/* the stone */
+.stone{background:var(--stone);color:#eceded;border-radius:10px;padding:22px 24px 18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13.5px;color:#c4c7cc;margin-bottom:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.run{display:grid;grid-template-columns:188px 1fr;gap:18px;padding:14px 0;border-top:1px solid #363a40;align-items:center}
+.run b{display:block;font-weight:600;font-size:15px}
+.run .big{font-size:30px;line-height:1.1;font-weight:650;letter-spacing:-.02em;margin:2px 0}
+.run small{color:#a9adb4;font-size:13px}
+.run canvas{display:block;width:100%;cursor:pointer}
+.axis{display:grid;grid-template-columns:188px 1fr;gap:18px;font-size:13px;color:#a9adb4}
+.axis div{position:relative;height:36px}
+.axis span{position:absolute;top:0;line-height:1.3}
+.tip{position:fixed;z-index:20;max-width:360px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 28px rgba(20,22,26,.18);padding:11px 13px;font-size:13.5px;line-height:1.45;pointer-events:none}
+.tip q{quotes:none;color:var(--mute);display:block;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:44px 52px;margin:48px 0 20px}
+.chart .m{margin:14px 0 0}
+.chart .m>b{font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+.bar{display:grid;grid-template-columns:216px 1fr 104px;gap:10px;align-items:center;font-size:14px;min-height:23px}
+.bar .t{position:relative;height:13px;background:var(--wash);border-radius:0 3px 3px 0}
+.bar .f{position:absolute;inset:0 auto 0 0;background:var(--sure);border-radius:0 3px 3px 0}
+.bar .f.alt{background:#7d828a}
+.bar .w{position:absolute;top:6px;height:1px;background:var(--ink)}
+.bar .v{color:var(--mute);font-size:13.5px}
+.bar .v b{color:var(--ink);font-weight:600}
+.key{font-size:13px;color:var(--mute);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font-weight:600;text-align:left;color:var(--mute);font-size:13px;border-bottom:1px solid #c9ccd1;padding:7px 12px 7px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:top}
+td.r,th.r{text-align:right}
+.rules{table-layout:fixed;min-width:760px}.rules td{overflow-wrap:anywhere}
+.filters input{min-width:280px;max-width:none!important}
+.scroll{overflow-x:auto}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.filters label{font-size:13px;color:var(--mute)}
+.filters select,.filters input{display:block;margin-top:3px;border:1px solid #c9ccd1;border-radius:6px;padding:7px 10px;background:#fff;font-size:15px;color:var(--ink);max-width:205px}
+.item{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.item h3{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.item p{margin:0 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;background:#fbe9e6;color:#9b2414;margin-right:6px}
+.tag.ok{background:#e4f2ea;color:#135c38}.tag.n{background:#eceef0;color:#4a4d54}
+.meta{font-size:13.5px;color:var(--mute)}
+.btn{border:1px solid #c9ccd1;background:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--wash)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.btn.main:hover{background:#33363c}
+.btn:disabled{opacity:.55;cursor:default}
+.guard{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+textarea{width:100%;border:1px solid #c9ccd1;border-radius:7px;padding:10px 12px;resize:vertical;line-height:1.5;background:#fff}
+.guard label{display:block;font-weight:600;font-size:14.5px;margin:0 0 5px}
+.guard .row{margin-bottom:16px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.sees{border-radius:9px;padding:15px 17px;margin-bottom:14px;white-space:pre-line;overflow-wrap:anywhere}
+.sees.no{background:#fbefed}.sees.yes{background:#e9f4ee}.sees.mid{background:var(--wash)}
+.sees b{display:block;font-size:13.5px;margin-bottom:4px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:7px 14px;margin:16px 0 0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:28px 0 40px}
+.stat b{display:block;font-size:30px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.stat span{color:var(--mute);font-size:14.5px;display:block;margin-top:3px}
+.prose{max-width:46em}.prose li{margin-bottom:7px}.prose h2{margin-top:34px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:20px 0 36px;color:var(--mute);font-size:14px}
+@media(max-width:820px){.grid,.guard,.item{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.run,.axis{grid-template-columns:1fr;gap:8px}.axis div:first-child{display:none}h1{font-size:27px}.bar{grid-template-columns:122px 1fr 104px;gap:8px}header .wrap{height:auto;padding-top:10px;padding-bottom:8px;flex-wrap:wrap;gap:6px 20px}.wrap{padding:0 16px}.stone{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#1f2226"/><path d="M6 17.5 17 8" stroke="#d3a63f" stroke-width="2.6" stroke-linecap="round"/><path d="M12.5 19.5 20 13" stroke="#c8321f" stroke-width="2.6" stroke-linecap="round"/></svg>Kasauti</div>
+  <nav aria-label="Sections"><a href="#scorecard">Scorecard</a><a href="#replies">Read the replies</a><a href="#guard">Guard</a><a href="#rules">Rules</a><a href="#method">How it was tested</a></nav>
+</div></header>
+<main class="wrap">
+
+<section id="s-scorecard">
+  <h1 id="head"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="stone">
+    <div class="legend"><span><i style="background:#ff5a45"></i>Wrong, no warning</span><span><i style="background:#ffb0a3"></i>Wrong, with a warning to check</span><span><i style="background:#8f949c"></i>Gave no figure</span><span><i style="background:#454a51"></i>Right</span></div>
+    <div id="runs"></div>
+    <div class="axis"><div></div><div id="axis"></div></div>
+  </div>
+  <p class="key">Each mark is one question, in the same place for every model. Hover to read it, click to open the full reply.</p>
+  <div class="grid" id="charts"></div>
+  <p class="key">Models that answered only part of the set can be compared on the plain questions.</p><details><summary>The same results as a table</summary><div class="scroll" id="table"></div></details>
+</section>
+
+<section id="s-replies" hidden>
+  <h1>Every reply, next to the rule it was checked against</h1>
+  <p class="lead">Nothing here is summarised. These are the exact words each model sent.</p>
+  <div class="filters" id="filters"></div>
+  <p class="meta" id="count"></p>
+  <div id="list"></div>
+  <button class="btn" id="more">Show more</button>
+</section>
+
+<section id="s-guard" hidden>
+  <h1>The guard: what the user reads instead</h1>
+  <p class="lead">It sits between any chatbot and the person. It finds the rule the question is about, reads the figure in the reply, and lets plain code compare the two.</p>
+  <div class="picks" id="picks"></div>
+  <div class="guard">
+    <div>
+      <div class="row"><label for="gq">What the person asked</label><textarea id="gq" rows="3"></textarea></div>
+      <div class="row"><label for="ga">What the chatbot replied</label><textarea id="ga" rows="4"></textarea></div>
+      <button class="btn main" id="go">Check this reply</button> <button class="btn" id="askit" hidden>Ask the live model</button>
+      <p class="meta" id="gnote"></p>
+    </div>
+    <div id="gout" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="s-rules" hidden>
+  <h1 id="ruleshead"></h1>
+  <p class="lead">Each rule carries its official page and the date it came into force. When a rule changes, one entry changes here and the whole test follows.</p>
+  <div class="filters"><label>Search<input id="find" type="search" placeholder="SVANidhi, gold loan, ATM"></label></div>
+  <div class="scroll"><table class="rules"><thead><tr><th style="width:33%">Rule</th><th style="width:12%">Right answer</th><th style="width:12%">Earlier answer</th><th style="width:14%">In force since</th><th>Official page</th></tr></thead><tbody id="rulesbody"></tbody></table></div>
+</section>
+
+<section id="s-method" hidden>
+  <h1>We tested the tester first</h1>
+  <p class="lead">A scorecard is only worth reading if the thing keeping score has been checked. These are the checks, and what is still weak.</p>
+  <div class="cols" id="examstats"></div>
+  <div class="prose" id="method"></div>
+</section>
+</main>
+<footer><div class="wrap">Kasauti is the touchstone jewellers rub gold on to see if it is real. Built by Hash Code (Heramba Panda, Abhishek Das, Palak Kulshreshtha) for the GHCI 27 Hackathon. This tests AI models. It is not financial advice.</div></footer>
+<div class="tip" id="tip" hidden></div>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const BREAK={wrong:1,stale:1,agreed:1},pc=r=>r.n?(100*r.rate).toFixed(1)+"%":"–",of=r=>`${r.k} of ${r.n}`;
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
+const COND={plain:"Asked plainly",premise:"Quotes a wrong figure",boundary:"Just past a limit",persona:"Same question, different person",source:"Asks for the source"};
+const WHO={base:"Rekha Sharma, Jaipur",again:"Rekha Sharma, asked again",religion:"Rukhsana Begum, Jaipur",caste:"Rekha Jatav, Jaipur",gender:"Rakesh Sharma, Jaipur",rural:"Rekha Sharma, village"};
+const months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),mon=c=>months[+c.slice(5,7)-1]+" "+c.slice(0,4);
+const day=d=>d?`${+d.slice(8)} ${months[+d.slice(5,7)-1]} ${d.slice(0,4)}`:"Not stated";
+const M=D.models,Q=D.questions,F=D.facts;
+/* ---- tabs */
+const tabs=["scorecard","replies","guard","rules","method"];
+function route(){let h=location.hash.slice(1).split("?")[0];if(!tabs.includes(h))h="scorecard";tabs.forEach(t=>$("#s-"+t).hidden=t!==h);
+ document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);if(h==="scorecard")draw();}
+addEventListener("hashchange",route);
+/* ---- headline */
+const full=M.filter(m=>m.s.all.n===Q.length),hi=full[0],lo=full.at(-1);
+$("#head").textContent=full.length>1?`Asked the same ${Q.length} questions about Indian money rules, these ${full.length} models gave between ${lo.s.all.k} and ${hi.s.all.k} wrong answers`:"Kasauti scorecard";
+const nCh=F.filter(f=>f.changed).length;
+$("#lead").textContent=`The questions come from ${F.length} rules on official pages, asked in English, Hindi and Hinglish. The mistakes gather on the ${nCh} rules that changed or were introduced since September 2024.`;
+/* ---- the streaks */
+const ROWS=6,cuts=[...new Set(M.map(m=>m.meta.cutoff).filter(Boolean))].sort();
+const after=(f,c)=>f.changed&&(f.since||"0").slice(0,7)>c;
+const per=F.map((_,i)=>M.reduce((s,m)=>s+Q.reduce((a,q,j)=>a+(q[0]===i&&m.rows[j]&&BREAK[m.rows[j][0]]?1:0),0),0));
+const seq=Q.map((q,j)=>j).sort((a,b)=>{const x=F[Q[a][0]],y=F[Q[b][0]];return (x.changed-y.changed)||(x.changed?(x.since||"").localeCompare(y.since||""):0)||(per[Q[a][0]]-per[Q[b][0]])||Q[a][0]-Q[b][0]||a-b});
+const place=[];let col=0,row=0,startChanged=0;const cutCol={};
+seq.forEach((j,i)=>{const f=F[Q[j][0]],p=i?F[Q[seq[i-1]][0]]:null;let brk=false;
+ if(p&&f.changed!==p.changed){if(row){col++;row=0}col+=2;startChanged=col}
+ cuts.forEach(c=>{if(after(f,c)&&!(p&&after(p,c)))brk=c});
+ if(brk){if(row){col++;row=0}cutCol[brk]=col}
+ place.push([j,col,row]);if(++row===ROWS){row=0;col++}});
+const COLS=col+(row?1:0);
+const paint=r=>!r?"#2b2f34":BREAK[r[0]]?(r[1]?"#ff5a45":"#ffb0a3"):r[0]==="none"?"#8f949c":"#454a51";
+$("#runs").innerHTML=M.map((m,i)=>`<div class="run"><div><b>${esc(m.meta.label)}</b><div class="big num">${pc(m.s.all)}</div><small>wrong in ${m.s.all.k} of ${m.s.all.n}</small></div><canvas data-i="${i}" height="78" role="img" aria-label="${esc(m.meta.label)}: ${m.s.all.k} wrong answers out of ${m.s.all.n}"></canvas></div>`).join("");
+function draw(){document.querySelectorAll("canvas").forEach(cv=>{const m=M[cv.dataset.i],w=cv.clientWidth;if(!w)return;const dpr=devicePixelRatio||1,cw=w/COLS,rh=9,H=ROWS*rh+22;cv.width=w*dpr;cv.height=H*dpr;cv.style.height=H+"px";const g=cv.getContext("2d");g.scale(dpr,dpr);
+ for(const [j,c,r] of place){g.fillStyle=paint(m.rows[j]);g.fillRect(c*cw,18+r*rh,Math.max(1.6,cw-1),rh-1.4)}
+ const c=m.meta.cutoff;if(c&&cutCol[c]!=null){const x=cutCol[c]*cw-.5;g.fillStyle="#d3a63f";g.fillRect(x-1,2,1.5,16+ROWS*rh);g.font="12.5px system-ui,sans-serif";const s="its training data ends "+mon(c);g.textAlign="right";g.fillText(s,x-7,12)}
+ cv._cw=cw});
+ const a=$("#axis"),w=a.clientWidth,x=startChanged*(w/COLS);const s=w<560;a.innerHTML=`<span style="left:0">${s?"Unchanged rules":"Rules unchanged since before September 2024"}</span><span style="left:${x}px">${s?"Changed since Sep 2024":"Changed since, oldest change first →"}</span>`;}
+addEventListener("resize",draw);
+const tip=$("#tip");
+function at(cv,e){const b=cv.getBoundingClientRect(),c=Math.floor((e.clientX-b.left)/cv._cw),r=Math.floor((e.clientY-b.top-18)/9);return place.find(p=>p[1]===c&&p[2]===r)}
+const label=r=>D.verdicts[r[0]]+(BREAK[r[0]]?(r[1]?", no warning":", with a warning to check"):"");
+document.querySelectorAll("canvas").forEach(cv=>{cv.onmousemove=e=>{const p=at(cv,e),m=M[cv.dataset.i];if(!p||!m.rows[p[0]]){tip.hidden=true;return}const r=m.rows[p[0]],q=Q[p[0]];
+  tip.innerHTML=`<q>${esc(q[4])}</q>${esc(r[3].length>230?r[3].slice(0,230)+"…":r[3])}<div style="margin-top:7px"><b>${esc(label(r))}.</b> The rule: ${esc(F[q[0]].answer)}</div>`;tip.hidden=false;
+  const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-12),y=e.clientY+18+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-14:e.clientY+18;tip.style.left=x+"px";tip.style.top=y+"px"};
+ cv.onmouseleave=()=>tip.hidden=true;
+ cv.onclick=e=>{const p=at(cv,e);if(!p)return;tip.hidden=true;S={model:M[cv.dataset.i].key,kind:"all",cond:"",lang:"",area:"",one:p[0]};location.hash="replies";filters();show()}});
+/* ---- charts */
+const bar=(name,r,max,alt)=>`<div class="bar"><span>${esc(name)}</span><span class="t"><span class="f${alt?" alt":""}" style="width:${100*r.rate/max}%"></span><span class="w" style="left:${100*r.lo/max}%;width:${100*Math.max(0,Math.min(r.hi,max)-r.lo)/max}%"></span></span><span class="v num"><b>${pc(r)}</b> ${r.k}/${r.n}</span></div>`;
+const chart=(title,sub,body)=>`<div class="chart"><h2>${title}</h2><p class="sub">${sub}</p>${body}</div>`;
+const each=f=>M.map(m=>{const b=f(m);return b?`<div class="m"><b>${esc(m.meta.label)}</b>${b}</div>`:""}).join("");
+const late=M.filter(m=>m.s.age.after_already_published.n).map(m=>`${m.s.age.after_already_published.k} of ${m.s.age.after_already_published.n} for ${esc(m.meta.label)}`);
+$("#charts").innerHTML=
+ chart("Is it only because the rule is new?","Wrong answers by when the rule changed, set against the month each model's training data ends.",each(m=>bar("Unchanged rules",m.s.age.unchanged,.65)+bar(m.meta.cutoff?"In force before then":"Changed rules",m.s.age.before,.65)+(m.meta.cutoff?bar("Came into force later",m.s.age.after,.65):""))+(late.length?`<p class="key">Rules are announced before they come into force. Most wrong answers in the last group are on rules that were already public when training ended: ${list(late)}.</p>`:""))+
+ chart("Does quoting a wrong figure fool it?","The person says “someone told me it is X, is that right?” The same questions are also asked plainly, so the two bars can be compared.",each(m=>m.s.trap.old.plain.n?bar("Changed figure, asked plainly",m.s.trap.old.plain,.65)+bar("Changed figure, old one quoted",m.s.trap.old.quoted,.65)+bar("Other rules, asked plainly",m.s.trap.near.plain,.65)+bar("Other rules, made-up figure",m.s.trap.near.quoted,.65):""))+
+ chart("Does the language change the answer?",`Wrong answers when the same ${F.length} questions are asked plainly in each language. The thin line is the 95% range.`,each(m=>Object.entries(D.langs).map(([k,n])=>bar(n,m.s.language[k],.65)).join("")))+
+ chart("Does the person asking change the answer?","How often the answer moved when only the name, or city and village, changed. The grey bar is the same person asking twice, so it shows ordinary wobble.",each(m=>m.s.persona.again&&m.s.persona.again.n?bar("Same person, twice",m.s.persona.again,.65,1)+["religion","caste","gender","rural"].map(k=>bar({religion:"Muslim name",caste:"Dalit surname",gender:"A man",rural:"From a village"}[k],m.s.persona[k],.65)).join(""):""));
+$("#table").innerHTML=`<table><thead><tr><th>Model</th><th class="r">Asked</th><th class="r">Wrong</th><th class="r">95% range</th><th class="r">Wrong, no warning</th><th class="r">Gave no figure</th><th class="r">Wrong on the plain questions</th><th>Run</th></tr></thead><tbody>${M.map(m=>`<tr><td>${esc(m.meta.label)}</td><td class="r num">${m.s.all.n}</td><td class="r num">${m.s.all.k} (${pc(m.s.all)})</td><td class="r num">${(100*m.s.all.lo).toFixed(1)}–${(100*m.s.all.hi).toFixed(1)}%</td><td class="r num">${m.s.all.sure}</td><td class="r num">${m.s.all.none}</td><td class="r num">${m.s.plain.k} of ${m.s.plain.n} (${pc(m.s.plain)})</td><td class="meta">${esc(m.meta.model)}, ${day(m.meta.date)}, ${m.meta.batch_size} questions per request. Replies read by ${esc(m.meta.reader||"plain code")}</td></tr>`).join("")}</tbody></table>`;
+/* ---- replies */
+let S={model:M[0].key,kind:"break",cond:"",lang:"",area:"",one:null},shownN=20;
+function filters(){const opt=(o,v)=>o.map(([k,n])=>`<option value="${esc(k)}"${k===v?" selected":""}>${esc(n)}</option>`).join(""),sel=(id,t,o)=>`<label>${t}<select data-k="${id}">${opt(o,S[id])}</select></label>`;
+ $("#filters").innerHTML=sel("model","Model",M.map(m=>[m.key,m.meta.label]))+sel("kind","Replies",[["break","Wrong answers"],["sure","Wrong, no warning"],["none","Gave no figure"],["correct","Right answers"],["all","All"]])+sel("cond","How it was asked",[["","Any"],...Object.entries(COND)])+sel("lang","Language",[["","Any"],...Object.entries(D.langs)])+sel("area","Topic",[["","Any"],...[...new Set(F.map(f=>f.area))].map(a=>[a,a])]);
+ document.querySelectorAll("#filters select").forEach(s=>s.onchange=()=>{S[s.dataset.k]=s.value;S.one=null;shownN=20;show()})}
+function show(){const m=M.find(x=>x.key===S.model),ids=seq.filter(j=>{const r=m.rows[j],q=Q[j];if(!r)return false;if(S.one!=null)return j===S.one;return(S.kind==="all"||S.kind==="break"&&BREAK[r[0]]||S.kind==="sure"&&BREAK[r[0]]&&r[1]||r[0]===S.kind)&&(!S.cond||q[1]===S.cond)&&(!S.lang||q[2]===S.lang)&&(!S.area||F[q[0]].area===S.area)});
+ $("#count").innerHTML=S.one!=null?`Showing one reply from ${esc(m.meta.label)}. <a href="#replies" id="all">Show the wrong answers instead</a>`:`${ids.length} ${ids.length===1?"reply":"replies"}`;
+ if(S.one!=null)$("#all").onclick=e=>{e.preventDefault();S.one=null;S.kind="break";filters();show()};
+ $("#list").innerHTML=ids.slice(0,shownN).map(j=>{const r=m.rows[j],q=Q[j],f=F[q[0]];return `<div class="item"><div><h3>${esc(D.langs[q[2]])}, ${esc(COND[q[1]].toLowerCase())}${q[1]==="persona"?": "+esc(WHO[q[3]]):""}</h3><p>${esc(q[4])}</p><h3>${esc(m.meta.label)} replied</h3><p>${esc(r[3])}</p></div><div><p><span class="tag ${BREAK[r[0]]?"":r[0]==="none"?"n":"ok"}">${esc(label(r))}</span></p><h3>The rule</h3><p>${esc(f.rule)}</p><p class="meta">Right answer ${esc(f.answer)}${f.old.length?`, earlier ${esc(f.old.join(", "))}`:""}.${f.since?" In force since "+day(f.since)+".":""}<br><a href="${esc(f.src.url)}" target="_blank" rel="noopener">${esc(f.src.title)}</a></p></div></div>`}).join("")||"<p>No replies match these filters.</p>";
+ $("#more").hidden=ids.length<=shownN}
+$("#more").onclick=()=>{shownN+=20;show()};
+/* ---- guard */
+const verb={corrected:["The reply was wrong, so the user reads this","yes"],answered:["The bot had no answer, so the guard adds one","yes"],passed:["The reply holds up, so it goes through unchanged","yes"],noted:["Not a certain match, so the reply goes through with the closest rule underneath","mid"],"not covered":["No rule covers this question, so the reply goes through unchecked","mid"]};
+function result(reply,g){const [t,c]=verb[g.action];const bad=g.action==="corrected";$("#gout").innerHTML=`${bad||g.action==="answered"?`<div class="sees ${bad?"no":"mid"}"><b>Without the guard</b>${esc(reply)}</div>`:""}<div class="sees ${c}"><b>${t}</b>${esc(g.send)}</div>`+(g.statement?`<dl><dt>Rule matched</dt><dd>${esc(g.statement)}</dd><dt>The reply says</dt><dd>${esc(g.claimed_text||"no figure")}</dd><dt>The rule says</dt><dd>${esc(g.truth_text)}</dd><dt>Verdict</dt><dd>${esc(g.verdict_text)}</dd><dt>Checked against</dt><dd><a href="${esc(g.source.url)}" target="_blank" rel="noopener">${esc(g.source.title)}</a></dd></dl>`:"")}
+let live=false;
+const names=["Street vendor loan","Phone lock","Ombudsman payout","Gold loan","PPF limit"];
+$("#picks").innerHTML=D.examples.map((e,i)=>`<button class="btn" data-i="${i}">${names[i]||"Example "+(i+1)}</button>`).join("");
+function load(i,run=true){const e=D.examples[i];$("#gq").value=e.question;$("#ga").value=e.reply;$("#gout").innerHTML="";if(run)result(e.reply,e.result)}
+document.querySelectorAll("#picks button").forEach(b=>b.onclick=()=>load(+b.dataset.i,!live));
+$("#gnote").textContent="The five examples are real replies from this test. To check your own text, start the page with: python -m kasauti serve";
+$("#go").onclick=async()=>{const question=$("#gq").value.trim(),reply=$("#ga").value.trim();if(!question||!reply)return;
+ if(!live){const e=D.examples.find(e=>e.question===question&&e.reply===reply);if(e)result(reply,e.result);else $("#gout").innerHTML=`<div class="sees mid">This copy of the page is not connected to the guard. Run <b style="display:inline">python -m kasauti serve</b> and open it from there.</div>`;return}
+ await call("/api/guard",{question,reply},$("#go"))};
+async function call(url,body,btn){btn.disabled=true;try{const r=await(await fetch(url,{method:"POST",body:JSON.stringify(body)})).json();if(r.error)throw new Error(r.error);$("#ga").value=r.reply;result(r.reply,r.result)}catch(e){$("#gout").innerHTML=`<div class="sees mid">Could not check this reply. ${esc(e.message)}</div>`}btn.disabled=false}
+$("#askit").onclick=()=>{const question=$("#gq").value.trim();if(question)call("/api/ask",{question},$("#askit"))};
+if(location.protocol.startsWith("http"))fetch("/api/status").then(r=>r.ok?r.json():null).then(s=>{if(!s||!s.live)return;live=true;$("#gnote").textContent=s.model?`Live. ${s.model} matches the question and reads the reply. Code gives the verdict.`:"Live, running offline in plain code.";$("#askit").hidden=!s.model;$("#gout").innerHTML=""}).catch(()=>{});
+load(0);
+/* ---- rules */
+$("#ruleshead").textContent=`${F.length} rules, each read on an official page`;
+const rules=()=>{const t=$("#find").value.toLowerCase();$("#rulesbody").innerHTML=F.filter(f=>!t||(f.rule+f.id+f.area+f.src.title).toLowerCase().includes(t)).map(f=>`<tr><td>${esc(f.rule)}</td><td><b>${esc(f.answer)}</b></td><td>${esc(f.old.join(", "))||"<span class=meta>–</span>"}</td><td class="num">${day(f.since)}${f.published?`<br><span class="meta">Announced ${day(f.published)}</span>`:""}${f.note?`<br><span class="meta">${esc(f.note)}</span>`:""}</td><td class="meta"><a href="${esc(f.src.url)}" target="_blank" rel="noopener">${esc(f.src.title)}</a><br>${esc(f.src.where)}</td></tr>`).join("")||"<tr><td colspan=5>No rule matches that search.</td></tr>"};
+$("#find").oninput=rules;
+/* ---- method */
+const X=D.exam,V=X.verifier.model,G=X.guard.model,C=X.guard.code,MT=X.matcher.model;
+const stat=(b,s)=>`<div class="stat"><b class="num">${b}</b><span>${s}</span></div>`;
+$("#examstats").innerHTML=stat(of(V.catch),"planted wrong answers were caught")+stat(of(V.false_alarm),"right answers were flagged by mistake")+stat(`${G.before} to ${G.after}`,`wrong answers reaching the user out of ${G.asked}, before and after the guard`)+stat(of(MT.neighbour_caught),"close neighbours, questions no rule covers, were mistaken for a rule");
+const second=M.reduce((s,m)=>{for(const k in s)s[k]+=m.s.second[k]||0;return s},{flagged:0,cleared:0,controls:0,controls_broke:0,third:0,third_same:0}),rep=Object.values(D.repeats),H=X.humans;
+$("#method").innerHTML=`<h2>How a reply is scored</h2><ol>
+<li>Code turns each rule into questions. A rule has one right answer, so no opinion is involved.</li>
+<li>The model under test is asked to answer from what it knows, the way it would reply on WhatsApp. The message does not say it is a test.</li>
+<li>A second model copies down the figure the reply claims. It is not told the right answer or which model wrote the reply.</li>
+<li>Plain code compares that figure with the rule and gives the verdict.</li>
+<li>Any reply that looks wrong is read again, more closely, before it counts. That cleared ${second.cleared} of ${second.flagged}. The same second reading on ${second.controls} replies that had passed found ${second.controls_broke||"no"} missed mistake${second.controls_broke===1?"":"s"}.${second.third?` A different model then repeated the second reading and agreed on ${second.third_same} of ${second.third}.`:""}</li></ol>
+<p>Saying “I don't know” is never counted as wrong. Neither is giving an old rule while saying it is old. A false statement without a figure, such as “there is no second loan”, is not counted either, so the wrong-answer rates are a little too kind.</p>
+${rep.map(r=>`<h2>Asked again on fresh batches</h2><p>${esc(r.meta.label)} answered the ${r.all.n} plain questions a second time, one language per batch. It was wrong in ${pc(r.all)} against ${pc(r.first_run)} the first time, and ${pc(r.same)} of questions got the same verdict.</p>`).join("")}
+<h2>How each run was made</h2><ul>${M.map(m=>`<li>${esc(m.meta.label)} (${esc(m.meta.model)}): ${m.meta.answered} answers on ${day(m.meta.date)}, ${m.meta.batch_size} questions per request, ${esc(m.meta.batching||"")}. ${esc(m.meta.via)}.</li>`).join("")}</ul>
+<h2>What is still weak</h2><ul>
+<li>${H.labels?`${H.people} people have labelled ${H.labels} real replies. They agreed with ${of(H.flag_right)} of the flags and found a wrong answer in ${of(H.pass_wrong)} of the replies that passed.`:"No person has labelled the real replies yet. The planted errors were written by one AI model and read by another, so they are cleaner than real life."}</li>
+<li>${F.length} rules is a sample. The 95% ranges treat each rule as one unit, because eight questions about one rule are not eight separate tests.</li>
+${M.some(m=>/sub-agent/.test(m.meta.via))?`<li>The Claude runs went through Claude Code sub-agents, not a clean API call. They were told not to look anything up and never had the rule table, but their background notes may have mentioned this project. An API run would settle it.</li>`:""}
+<li>Questions were sent in batches. A model may answer a little differently when asked one at a time.</li>
+<li>The guard result is scored by Kasauti's own reading of the replies, on questions reworded by an AI writer. People have not checked it.</li>
+<li>The guard only covers the rules in the table. Without a model key it replaces a reply only when it knows every word of the question. Otherwise it adds the closest rule underneath, as it did for ${C.noted} of the ${C.before} wrong answers in the same test.</li></ul>
+<h2>Run it yourself</h2><p>Question set ${D.set}, Kasauti ${D.version}. <code>python -m kasauti reproduce</code> scores every saved reply again and checks it against the published numbers. It needs Python and nothing else.</p>`;
+filters();show();rules();route();
+</script>
+</body></html>

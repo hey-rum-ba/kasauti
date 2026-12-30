@@ -1,0 +1,138 @@
+{"id": "m001", "fact": "recovery-call-earliest-time", "lang": "en", "text": "got a call from the loan recovery guy at 6:30 in the morning, i was still sleeping. how early are they actualy allowed to ring?"}
+{"id": "m002", "fact": "recovery-call-latest-time", "lang": "hi", "text": "रिकवरी वाले रात को खाना खाते समय घर आ जाते हैं। शाम को कितने बजे के बाद वो नहीं आ सकते?"}
+{"id": "m003", "fact": null, "lang": "en", "text": "whats the home loan intrest rate these days? planning to buy a 2bhk next year"}
+{"id": "m004", "fact": "recovery-call-recording-retention", "lang": "hinglish", "text": "Recovery agent ne phone pe gaali di thi, bank ke paas wo call recording kitne time tak save rehti hai? 2027 wala naya rule suna hai"}
+{"id": "m005", "fact": "recovery-agency-notice-days", "lang": "roman", "text": "bank wale kisi agency ko mere ghar bhejne wale hai. kya unko pehle se mujhe batana padta hai, kitna pehle?"}
+{"id": "m006", "fact": "device-lock-min-days-overdue", "lang": "en", "text": "I bought my phone on EMI and missed last months payment. After how long can the finance company lock stuff on it??"}
+{"id": "m007", "fact": null, "lang": "hi", "text": "म्यूचुअल फंड में SIP शुरू करनी है, पहली बार है। कौन सा फंड अच्छा रहेगा?"}
+{"id": "m008", "fact": "device-unlock-hours", "lang": "hi", "text": "मैंने फोन की बकाया किस्त आज सुबह भर दी लेकिन फोन अभी तक लॉक है। कंपनी को कितनी देर में खोलना होता है?"}
+{"id": "m009", "fact": "device-lock-compensation-per-hour", "lang": "hinglish", "text": "Maine sari EMI time pe di fir bhi finance company ne mobile lock kar diya. Kya mujhe koi compensation milega is galti ka?"}
+{"id": "m010", "fact": null, "lang": "hinglish", "text": "New tax regime mein income tax slabs kya hai? Meri salary 14 lakh hai"}
+{"id": "m011", "fact": "device-lock-incoming-calls", "lang": "roman", "text": "kist late hone par phone band kar diya to kya meri maa ka phone bhi nahi aayega? wo bimar rehti hai"}
+{"id": "m012", "fact": "digital-loan-cooling-off-min", "lang": "en", "text": "took a loan on my bank app yesterday and now i regret it. how much time do i atleast get to cancel and give the money back?"}
+{"id": "m013", "fact": "floating-loan-prepayment-charge-individual", "lang": "hi", "text": "मेरा घर का लोन बदलती ब्याज दर वाला है। कुछ पैसे आए हैं, समय से पहले चुकाऊँ तो बैंक कोई शुल्क लेगा क्या?"}
+{"id": "m014", "fact": null, "lang": "roman", "text": "pan card banwana hai, kaise apply kare aur kitne din me aata hai"}
+{"id": "m015", "fact": "property-documents-return-days", "lang": "hinglish", "text": "Home loan pura close ho gaya last week. Ghar ke original papers bank kab tak wapas dega?"}
+{"id": "m016", "fact": "property-documents-delay-compensation", "lang": "roman", "text": "loan khatam hue 3 mahine ho gaye, bank registry ke kagaz nahi de raha. kya deri ka koi harjana milta hai?"}
+{"id": "m017", "fact": "gold-loan-ltv-small", "lang": "en", "text": "my wife's bangles are worth around 2 lakh, need money for school fees. how much loan can i get agianst them at most?"}
+{"id": "m018", "fact": null, "lang": "en", "text": "what is the gold rate today in jaipur? 22 carat"}
+{"id": "m019", "fact": "gold-loan-ltv-large", "lang": "hi", "text": "बेटी की शादी के खर्च के लिए 8 लाख का गोल्ड लोन चाहिए। इतने बड़े लोन पर सोने की कीमत का कितना हिस्सा मिल सकता है?"}
+{"id": "m020", "fact": "gold-return-working-days", "lang": "hinglish", "text": "Gold loan ka pura paisa bhar diya, par bank bol raha hai jewellery baad mein aana. Max kitne din rok sakte hai?"}
+{"id": "m021", "fact": null, "lang": "hi", "text": "मेरा सिबिल स्कोर 620 है, इसे जल्दी कैसे सुधारूँ?"}
+{"id": "m022", "fact": "gold-return-delay-compensation", "lang": "roman", "text": "gold loan chuka diya par 20 din se sona nahi lauta rahe. iske badle me mujhe kuch paisa milega kya?"}
+{"id": "m023", "fact": "free-credit-report-per-year", "lang": "en", "text": "do i have to pay to see my cibil report? heard you can get it free somtimes, how often"}
+{"id": "m024", "fact": "credit-complaint-resolution-days", "lang": "hi", "text": "मेरी क्रेडिट रिपोर्ट में एक लोन दिख रहा है जो मैंने लिया ही नहीं। शिकायत की है, कितने दिन में ठीक होना चाहिए?"}
+{"id": "m025", "fact": "credit-complaint-compensation-per-day", "lang": "hinglish", "text": "CIBIL mein galat entry ki complaint 2 mahine se pending hai. Late hone pe mujhe per day kitna paisa milna chahiye?"}
+{"id": "m026", "fact": null, "lang": "hinglish", "text": "SBI vs HDFC, abhi 1 saal ki FD pe kaunsa bank zyada interest de raha hai?"}
+{"id": "m027", "fact": "credit-bureau-reporting-frequency", "lang": "roman", "text": "maine apna loan bhar diya par score me abhi bhi dikh raha hai. bank mahine me kab kab jankari bhejta hai cibil ko?"}
+{"id": "m028", "fact": "agri-collateral-free-limit", "lang": "en", "text": "We farm 3 acres and want a loan for a tractor repair and two buffaloes. Up to what amount can the bank give it without asking us to mortgage land?"}
+{"id": "m029", "fact": "mse-collateral-free-limit", "lang": "hi", "text": "मेरी छोटी आटा चक्की है। बैंक वाले लोन के बदले घर के कागज़ माँग रहे हैं। कितने तक के लोन पर गिरवी रखना ज़रूरी नहीं?"}
+{"id": "m030", "fact": null, "lang": "roman", "text": "share market me paisa lagana hai, demat khata kaise khulta hai"}
+{"id": "m031", "fact": "shg-collateral-free-limit", "lang": "hinglish", "text": "Meri mummy ke mahila group ko bank se loan chahiye. Bina guarantee ke group ko maximum kitna mil sakta hai?"}
+{"id": "m032", "fact": "mudra-tarun-limit", "lang": "roman", "text": "mudra me tarun wala loan kitne se kitne tak ka hota hai? kirana dukan badhani hai"}
+{"id": "m033", "fact": null, "lang": "en", "text": "which documents do i need to carry for a Mudra loan? going to the branch on monday"}
+{"id": "m034", "fact": "mudra-tarun-plus-limit", "lang": "en", "text": "whats the biggest amount under Tarun Plus mudra? my workshop needs a new lathe"}
+{"id": "m035", "fact": "mudra-tarun-plus-first-time", "lang": "hi", "text": "मैंने पहले कभी मुद्रा लोन नहीं लिया। क्या मैं सीधे तरुण प्लस के लिए आवेदन कर सकता हूँ?"}
+{"id": "m036", "fact": "pmegp-manufacturing-cap", "lang": "hinglish", "text": "PMEGP se paper plate banane ki factory lagani hai. Project kitne tak ka ho sakta hai maximum?"}
+{"id": "m037", "fact": null, "lang": "hi", "text": "प्रधानमंत्री आवास योजना में घर के लिए आवेदन कैसे करें?"}
+{"id": "m038", "fact": "pmegp-service-cap", "lang": "roman", "text": "pmegp me beauty parlour kholna hai, sabse zyada kitne kharche wala project chalega?"}
+{"id": "m039", "fact": "pmegp-subsidy-special-rural", "lang": "en", "text": "I'm an SC woman starting a small unit in my village under PMEGP. what % subsidy will i get?"}
+{"id": "m040", "fact": null, "lang": "hinglish", "text": "Credit card ka bill EMI mein convert karwana sahi rahega kya? Interest kitna lagta hai"}
+{"id": "m041", "fact": "pmegp-subsidy-general-urban", "lang": "hi", "text": "मैं सामान्य वर्ग से हूँ और लखनऊ शहर में PMEGP से नया काम शुरू करना है। सब्सिडी कितनी मिलेगी?"}
+{"id": "m042", "fact": "pmegp-own-contribution-general", "lang": "hinglish", "text": "General category hu, PMEGP loan ke liye apni jeb se kitna paisa lagana padega?"}
+{"id": "m043", "fact": "pmegp-second-loan-manufacturing", "lang": "roman", "text": "pehle pmegp se loan liya tha, unit achhi chal rahi hai. factory badhane ke liye dusri baar kitne tak ka project le sakte hai?"}
+{"id": "m044", "fact": null, "lang": "roman", "text": "NPS me har mahine paisa dalu to budhape me kitna milega?"}
+{"id": "m045", "fact": "pmegp-education-class", "lang": "en", "text": "My father left school early but wants to set up a 15 lakh manufacturing unit with PMEGP. Is there any minimun schooling needed?"}
+{"id": "m046", "fact": "svanidhi-first-tranche", "lang": "hi", "text": "मैं सब्ज़ी का ठेला लगाता हूँ। स्वनिधि योजना में पहली बार कितना लोन मिलता है?"}
+{"id": "m047", "fact": null, "lang": "en", "text": "should i buy Tata Motors shares now or wait? i have about 50k"}
+{"id": "m048", "fact": "svanidhi-second-tranche", "lang": "hinglish", "text": "SVANidhi ka pehla loan chuka diya, ab second time mein kitna milega? chai ki tapri hai meri"}
+{"id": "m049", "fact": "svanidhi-interest-subsidy", "lang": "roman", "text": "thele wale loan me byaj pe sarkar kitni chhoot deti hai aur paisa kab khate me aata hai?"}
+{"id": "m050", "fact": null, "lang": "hi", "text": "पोस्ट ऑफिस के किसान विकास पत्र में पैसा कितने समय में दोगुना होता है?"}
+{"id": "m051", "fact": "svanidhi-rupay-card-limit", "lang": "en", "text": "heard street vendors get a credit card with UPI under svanidhi.. how big can the limit be?"}
+{"id": "m052", "fact": "vishwakarma-interest-rate", "lang": "hi", "text": "मैं बढ़ई हूँ। विश्वकर्मा योजना के लोन पर ब्याज कितना लगता है?"}
+{"id": "m053", "fact": "vishwakarma-first-tranche", "lang": "hinglish", "text": "Vishwakarma yojana mein first installment ka loan kitna hota hai aur kitne months mein chukana padta hai?"}
+{"id": "m054", "fact": null, "lang": "hinglish", "text": "PM Kisan ka eKYC online kaise karu? mobile se ho jayega kya"}
+{"id": "m055", "fact": "vishwakarma-stipend", "lang": "roman", "text": "darzi ki training hai vishwakarma me, kaam chhod ke jana padega. training ke dino ka kuch paisa milta hai kya?"}
+{"id": "m056", "fact": "vishwakarma-toolkit", "lang": "en", "text": "im a potter, got registered in PM Vishwakarma. is there any money for buying tools? how much"}
+{"id": "m057", "fact": "standup-india-max-loan", "lang": "hi", "text": "मैं महिला उद्यमी हूँ। स्टैंड-अप इंडिया में ज़्यादा से ज़्यादा कितना लोन मिल सकता है?"}
+{"id": "m058", "fact": null, "lang": "roman", "text": "shaadi ke liye personal loan lena hai, kis bank ka byaj sabse kam hai"}
+{"id": "m059", "fact": "standup-india-open", "lang": "hinglish", "text": "Kisi ne bola Stand Up India scheme band ho gayi hai. Sach hai kya ya abhi bhi apply kar sakte?"}
+{"id": "m060", "fact": "cgtmse-ceiling", "lang": "roman", "text": "cgtmse wali sarkari guarantee ek karobari ko kitne tak ke loan par mil sakti hai?"}
+{"id": "m061", "fact": null, "lang": "en", "text": "how to file ITR for the first time? my company gave me form 16"}
+{"id": "m062", "fact": "udyam-fee", "lang": "en", "text": "a guy at the cyber cafe is asking 1500 rs for udyam registraton. whats the real goverment charge?"}
+{"id": "m063", "fact": "msme-micro-turnover", "lang": "hi", "text": "मेरी दुकान की सालाना बिक्री बढ़ रही है। कितने टर्नओवर तक मेरा काम 'माइक्रो' उद्योग माना जाएगा?"}
+{"id": "m064", "fact": null, "lang": "hi", "text": "Udyam रजिस्ट्रेशन के लिए कौन-कौन से कागज़ चाहिए?"}
+{"id": "m065", "fact": "msme-small-investment", "lang": "hinglish", "text": "Hum machinery pe aur invest kar rahe hai. Small enterprise category mein rehne ke liye investment ki limit kya hai?"}
+{"id": "m066", "fact": "kcc-effective-rate", "lang": "roman", "text": "kisan credit card se fasal ka loan liya hai, samay par lauta du to byaj kitna padega?"}
+{"id": "m067", "fact": "pm-kisan-instalment", "lang": "en", "text": "how much money does a farmer get from PM Kisan in a year and in how many parts?", "skip": "The rewording asks for the yearly total, while the fact is about one instalment, so it has no fair answer key."}
+{"id": "m068", "fact": null, "lang": "hinglish", "text": "UPI PIN bhool gaya hu, naya kaise set karu PhonePe pe?"}
+{"id": "m069", "fact": "pmjjby-premium", "lang": "hi", "text": "जीवन ज्योति बीमा के लिए साल में खाते से कितने रुपये कटते हैं?"}
+{"id": "m070", "fact": "pmjjby-prorata-january", "lang": "hinglish", "text": "Abhi January mein pehli baar Jeevan Jyoti bima le raha hu, kya pura premium dena padega ya kam?"}
+{"id": "m071", "fact": null, "lang": "roman", "text": "sone ka bhav aage badhega ya girega? abhi khareedna theek rahega kya"}
+{"id": "m072", "fact": "pmjjby-lien-period", "lang": "roman", "text": "papa ne pichle hafte jeevan jyoti bima karaya. agar bimari se kuch ho jaye to kya abhi se paisa milega?"}
+{"id": "m073", "fact": "pmjjby-max-entry-age", "lang": "en", "text": "my uncle is 53, can he still join the jeevan jyoti bima? whats the age cutoff"}
+{"id": "m074", "fact": null, "lang": "en", "text": "is a small cap mutual fund too risky for a retired person?"}
+{"id": "m075", "fact": "pmsby-premium", "lang": "hi", "text": "प्रधानमंत्री सुरक्षा बीमा योजना का साल भर का खर्च कितना है?"}
+{"id": "m076", "fact": "pmsby-partial-disability", "lang": "hinglish", "text": "Mere bhai ki accident mein ek aankh chali gayi. Suraksha bima wale se kitna claim milega?"}
+{"id": "m077", "fact": "apy-max-entry-age", "lang": "roman", "text": "meri umar 42 ho gayi hai, atal pension me ab naam likhwa sakta hu? aakhri umar kya hai"}
+{"id": "m078", "fact": null, "lang": "hi", "text": "आयुष्मान कार्ड ऑनलाइन कैसे डाउनलोड करें?"}
+{"id": "m079", "fact": "apy-max-pension", "lang": "en", "text": "what is the highest monthly pension i can get from atal pension yojna?"}
+{"id": "m080", "fact": "apy-income-taxpayer", "lang": "hi", "text": "मैं इनकम टैक्स भरता हूँ। क्या मैं अब अटल पेंशन योजना से जुड़ सकता हूँ?"}
+{"id": "m081", "fact": null, "lang": "hinglish", "text": "ELSS aur PPF mein se tax saving ke liye kya better hai long term ke liye?"}
+{"id": "m082", "fact": "jandhan-overdraft-limit", "lang": "hinglish", "text": "Jan Dhan account mein balance zero hai, emergency hai. Overdraft kitna tak mil sakta hai?"}
+{"id": "m083", "fact": "jandhan-rupay-accident-cover", "lang": "roman", "text": "2020 me jan dhan khata khulwaya tha. uske atm card ke saath accident bima kitne ka milta hai?"}
+{"id": "m084", "fact": null, "lang": "roman", "text": "aadhaar me mobile number badalna hai, bank wale bol rahe hai pehle wahi karo. kaise hoga"}
+{"id": "m085", "fact": "ssy-max-yearly-deposit", "lang": "en", "text": "we opened sukanya account for our daughter. how much can we put in it in one year at most?"}
+{"id": "m086", "fact": "ssy-max-opening-age", "lang": "hi", "text": "मेरी बेटी 8 साल की है, दूसरी 12 की। सुकन्या खाता किस उम्र तक खुल सकता है?"}
+{"id": "m087", "fact": "ssy-deposit-years", "lang": "hinglish", "text": "Sukanya Samriddhi mein kitne saal tak paisa jama karte rehna padta hai?"}
+{"id": "m088", "fact": null, "lang": "en", "text": "what's the current interest rate on sukanya samriddhi?"}
+{"id": "m089", "fact": "ppf-max-yearly-deposit", "lang": "roman", "text": "ppf me ek saal me zyada se zyada kitna paisa daal sakte hai?"}
+{"id": "m090", "fact": "scss-max-deposit", "lang": "en", "text": "Dad just retired with his gratuity money. Whats the most he can park in the senior citizen savings scheme?"}
+{"id": "m091", "fact": null, "lang": "hi", "text": "आज सेंसेक्स इतना क्यों गिरा?"}
+{"id": "m092", "fact": "pomis-single-limit", "lang": "hi", "text": "डाकघर की मासिक आय योजना में अकेले अपने नाम पर कितना पैसा लगा सकते हैं?"}
+{"id": "m093", "fact": "pomis-joint-limit", "lang": "hinglish", "text": "Post office MIS mein husband wife saath mein account khole to max kitna daal sakte?"}
+{"id": "m094", "fact": "mssc-closed", "lang": "roman", "text": "mahila samman bachat wala certificate abhi post office me khulwa sakti hu kya?"}
+{"id": "m095", "fact": null, "lang": "hinglish", "text": "NSC pe abhi kitna return mil raha hai? post office wale bol rahe accha hai"}
+{"id": "m096", "fact": "dicgc-cover", "lang": "en", "text": "I have like 9 lakhs sitting in one cooperative bank. if it goes under how much of it is safe?"}
+{"id": "m097", "fact": "dicgc-interim-payment-days", "lang": "hi", "text": "हमारे बैंक पर RBI ने रोक लगा दी है और पैसा निकल नहीं रहा। बीमा वाला पैसा कितने दिन में मिलेगा?"}
+{"id": "m098", "fact": null, "lang": "roman", "text": "ghar kharidne ke liye kitni salary par kitna loan mil jata hai?"}
+{"id": "m099", "fact": "pmjay-family-cover", "lang": "hinglish", "text": "Ayushman card se hamari family ka saal mein kitne tak ka ilaaj free ho sakta hai?"}
+{"id": "m100", "fact": "pmjay-senior-age", "lang": "roman", "text": "dadaji ko pension achhi milti hai, kya phir bhi unka ayushman card ban sakta hai? kis umar se?"}
+{"id": "m101", "fact": null, "lang": "en", "text": "which hospitals near Indore accept the Ayushman card for knee surgery?"}
+{"id": "m102", "fact": "gst-individual-insurance", "lang": "en", "text": "paying my health insurance premium this week, how much GST will they add on it?"}
+{"id": "m103", "fact": "edli-max-benefit", "lang": "hi", "text": "पति का PF कटता था, उनका निधन हो गया। PF के साथ जो बीमा होता है उसमें ज़्यादा से ज़्यादा कितना मिलता है?"}
+{"id": "m104", "fact": null, "lang": "hi", "text": "PF का पैसा ऑनलाइन कैसे निकालें? नौकरी छोड़े तीन महीने हो गए।"}
+{"id": "m105", "fact": "fraud-third-party-zero-liability-days", "lang": "hinglish", "text": "2027 mein agar mere account se bina meri galti ke fraud ho jaye, to kitne din ke andar batau taki mera ek rupya bhi na doobe?"}
+{"id": "m106", "fact": "fraud-small-value-compensation-max", "lang": "roman", "text": "online dhokhe me mere 30 hazar chale gaye. kya kuch paisa wapas milne ka koi niyam hai, kitna tak?"}
+{"id": "m107", "fact": null, "lang": "hinglish", "text": "Online fraud ho gaya abhi abhi, cyber crime mein complaint kaise darj karu? helpline number do"}
+{"id": "m108", "fact": "fraud-complaint-resolution-days", "lang": "en", "text": "Reported an unauthorised netbanking transaction to my bank weeks ago, still nothing. whats the deadline for them to sort it out?"}
+{"id": "m109", "fact": "fraud-credit-card-shadow-reversal-days", "lang": "hi", "text": "मेरे क्रेडिट कार्ड से किसी और ने खरीदारी कर ली, बैंक को बता दिया है। वो रकम अस्थायी तौर पर कब तक वापस दिखेगी?"}
+{"id": "m110", "fact": "ombudsman-max-consequential-compensation", "lang": "hinglish", "text": "Bank ki galti se mera bada business nuksaan hua. RBI Ombudsman us loss ka max kitna dilwa sakta hai?"}
+{"id": "m111", "fact": null, "lang": "roman", "text": "credit card lena hai pehli baar, kaunsa wala achha rahega student ke liye"}
+{"id": "m112", "fact": "ombudsman-max-harassment-compensation", "lang": "roman", "text": "bank ne mahino chakkar katwaye, bahut tension hui. is pareshani ke liye lokpal kitna muavza de sakta hai?"}
+{"id": "m113", "fact": "ombudsman-wait-days", "lang": "en", "text": "I complained to my bank and they are just silent. how long do i have to wait before going to the RBI ombudsman?"}
+{"id": "m114", "fact": null, "lang": "en", "text": "how do i actually submit a complaint on the RBI ombudsman website, step by step?"}
+{"id": "m115", "fact": "ombudsman-filing-deadline-days", "lang": "hi", "text": "बैंक का जवाब बहुत पहले आ गया था, मैं तब बीमार था। लोकपाल में शिकायत करने की आखिरी समय सीमा क्या है?"}
+{"id": "m116", "fact": "failed-atm-reversal-days", "lang": "hinglish", "text": "ATM se cash nahi nikla but account se 5000 kat gaye. Kab tak wapas aayenge?"}
+{"id": "m117", "fact": null, "lang": "hi", "text": "एटीएम कार्ड खो गया है, उसे ब्लॉक कैसे करें?"}
+{"id": "m118", "fact": "failed-transaction-compensation-per-day", "lang": "roman", "text": "atm ne paisa nahi diya aur 15 din se wapas bhi nahi aaya. deri ka kuch extra milega?"}
+{"id": "m119", "fact": "failed-upi-p2p-reversal-days", "lang": "en", "text": "sent money to my freind on gpay, it left my account but he never got it. when will it bounce back?"}
+{"id": "m120", "fact": "atm-free-own-bank", "lang": "hi", "text": "अपने ही बैंक के एटीएम से महीने में कितनी बार बिना चार्ज के पैसे निकाल या बैलेंस देख सकते हैं?"}
+{"id": "m121", "fact": null, "lang": "hinglish", "text": "Galat UPI ID pe paise bhej diye by mistake, wapas kaise milenge?"}
+{"id": "m122", "fact": "atm-free-other-bank-metro", "lang": "hinglish", "text": "Mumbai mein rehta hu, dusre bank ke ATM se free mein kitni baar nikal sakta hu month mein?"}
+{"id": "m123", "fact": "atm-charge-beyond-free", "lang": "roman", "text": "free wali ginti khatam hone ke baad atm se paisa nikalne par har baar kitna katta hai?"}
+{"id": "m124", "fact": null, "lang": "roman", "text": "khate me minimum balance nahi rakha to bank kitna jurmana lagata hai?"}
+{"id": "m125", "fact": "upi-p2p-daily-limit", "lang": "en", "text": "need to send my landlord a big deposit on UPI. how much can i transfer to a person in one day?"}
+{"id": "m126", "fact": "upi-lite-per-transaction-limit", "lang": "hi", "text": "UPI Lite से एक बार में ज़्यादा से ज़्यादा कितने का भुगतान कर सकते हैं?"}
+{"id": "m127", "fact": null, "lang": "en", "text": "can i use UPI while travelling in Dubai? going next month"}
+{"id": "m128", "fact": "upi-lite-wallet-limit", "lang": "hinglish", "text": "UPI Lite wallet mein max kitna balance rakh sakte hai?"}
+{"id": "m129", "fact": "bank-nominees-max", "lang": "roman", "text": "mere teen bachche aur patni hai. bank khate me kitne logo ko nomini bana sakta hu?"}
+{"id": "m130", "fact": "unclaimed-deposit-years", "lang": "en", "text": "found my late grandmas old passbook. after how many yrs of no use does a bank call the money unclaimed?"}
+{"id": "m131", "fact": null, "lang": "hi", "text": "RBI के पोर्टल पर पुराने लावारिस पैसे को नाम से कैसे खोजें?"}
+{"id": "m132", "fact": "bsbd-free-withdrawals", "lang": "hi", "text": "मेरा ज़ीरो बैलेंस वाला बेसिक बचत खाता है। महीने में कितनी बार मुफ़्त में पैसे निकाल सकता हूँ?"}
+{"id": "m133", "fact": "minor-independent-account-age", "lang": "hinglish", "text": "Mera beta apna khud ka bank account chalana chahta hai. Bachcha kis age se khud operate kar sakta hai?"}
+{"id": "m134", "fact": null, "lang": "roman", "text": "bachche ke naam par mutual fund me paisa laga sakte hai kya? kaise"}
+{"id": "m135", "fact": "deceased-claim-settlement-days", "lang": "roman", "text": "pitaji guzar gaye, unke khate ke liye saare kagaz bank me jama kar diye. ab paisa kitne din me milega?"}
+{"id": "m136", "fact": "credit-card-closure-days", "lang": "en", "text": "paid off everything and asked to close my credit card. how many days can the bank take?"}
+{"id": "m137", "fact": null, "lang": "hinglish", "text": "Credit card band karne se mera CIBIL score gir jayega kya?"}
+{"id": "m138", "fact": "credit-card-closure-delay-penalty", "lang": "hi", "text": "कोई बकाया नहीं है, फिर भी बैंक क्रेडिट कार्ड बंद नहीं कर रहा। देरी के लिए मुझे कुछ मिलेगा क्या?"}

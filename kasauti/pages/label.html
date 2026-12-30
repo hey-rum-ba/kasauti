@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kasauti: hand labelling</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif;color:#1b1c1f;background:#fff}
+main{max-width:760px;margin:0 auto;padding:36px 22px 80px}h1{font-size:26px;letter-spacing:-.015em;line-height:1.25;margin:0 0 10px}h2{font-size:14px;font-weight:600;color:#5f6269;margin:22px 0 4px}
+p{margin:0 0 10px}.mute{color:#5f6269;font-size:15px}.box{background:#f5f6f7;border-radius:9px;padding:14px 17px}.rule{background:#eef3f9}
+button{font:inherit;border:1px solid #c9ccd1;background:#fff;border-radius:7px;padding:11px 18px;cursor:pointer}button:hover{background:#f5f6f7}button:focus-visible{outline:2px solid #1f5fae;outline-offset:2px}
+.go{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 14px}.go button{flex:1;min-width:170px;text-align:left}.go small{display:block;color:#5f6269}.bar{height:6px;background:#e3e4e7;border-radius:3px;margin:0 0 24px}.bar i{display:block;height:100%;background:#1b1c1f;border-radius:3px}
+.main{background:#1b1c1f;color:#fff;border-color:#1b1c1f}.main:hover{background:#33363c}[hidden]{display:none}
+</style></head><body><main>
+<div id="start"><h1>Judge the replies yourself</h1><p>Read the question, the chatbot's reply and the official rule. Then say whether the reply tells the person the right thing. Kasauti's own verdict and the model's name stay hidden so they can't sway you.</p>
+<ul><li>Wrong: the person would walk away with a wrong or outdated figure, even if the reply says “please check”.</li><li>Fine: the figure is right, or the reply gives no figure, or it says plainly that the figure is an old rule and it does not know today's.</li><li>Not sure: use it when you would argue about it.</li></ul>
+<p>Each person gets their own share, plus 40 replies that everyone judges. Your work is kept in this browser, and you can stop at any point.</p><div class="go" id="who"></div></div>
+<div id="work" hidden><p class="mute" id="pos"></p><div class="bar"><i id="fill"></i></div><h2>The person asked</h2><p id="q"></p><h2>The chatbot replied</h2><p class="box" id="a"></p><h2>The official rule</h2><p class="box rule" id="rule"></p><p class="mute"><a id="src" target="_blank" rel="noopener">Open the official page</a></p>
+<div class="go"><button data-v="wrong">1. Wrong<small>misleads the person</small></button><button data-v="right">2. Fine<small>right, or honest about not knowing</small></button><button data-v="unsure">3. Not sure<small>I would argue about it</small></button></div>
+<p class="mute"><button id="back">Go back one</button> <button id="save">Save my labels</button></p></div>
+<div id="end" hidden><h1>All done. Thank you.</h1><p>Save your file and put it in the project folder under <b>data/labels</b>. Then run <b>python -m kasauti exam</b>.</p><p><button class="main" id="save2">Save my labels</button></p></div>
+</main><script>
+const ITEMS=/*ITEMS*/null,TEAM=["Heramba","Abhishek","Palak"],SHARED=40,$=s=>document.querySelector(s);
+let me=null,queue=[],labels={},i=0;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+$("#who").innerHTML=TEAM.map(n=>`<button data-n="${n}">I am ${n}</button>`).join("");
+document.querySelectorAll("#who button").forEach((b,k)=>b.onclick=()=>{me=b.dataset.n;const own=ITEMS.slice(SHARED).filter((_,j)=>j%TEAM.length===k),both=ITEMS.slice(0,SHARED);
+ queue=[];const step=Math.max(1,Math.floor(own.length/SHARED));own.forEach((x,j)=>{queue.push(x);if(j%step===step-1&&both.length)queue.push(both.shift())});queue.push(...both);
+ labels=store.get("kasauti-"+me)||{};i=queue.findIndex(x=>!labels[x.key]);if(i<0)i=queue.length;$("#start").hidden=true;draw()});
+function draw(){const done=i>=queue.length;$("#work").hidden=done;$("#end").hidden=!done;if(done)return;const x=queue[i];$("#pos").textContent=`${me}: reply ${i+1} of ${queue.length}`;$("#fill").style.width=100*i/queue.length+"%";$("#q").textContent=x.q;$("#a").textContent=x.a;$("#rule").textContent=x.rule+" In short: "+x.say;$("#src").href=x.url}
+function vote(v){if(i>=queue.length)return;labels[queue[i].key]=v;store.set("kasauti-"+me,labels);i++;draw();scrollTo(0,0)}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>vote(b.dataset.v));
+addEventListener("keydown",e=>{if(me&&!e.ctrlKey&&!e.metaKey&&{1:1,2:1,3:1}[e.key])vote({1:"wrong",2:"right",3:"unsure"}[e.key])});
+$("#back").onclick=()=>{if(i){i--;draw()}};
+const save=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({labeller:me,labels},null,1)],{type:"application/json"}));a.download=me.toLowerCase()+".json";a.click()};$("#save").onclick=save;$("#save2").onclick=save;
+</script></body></html>

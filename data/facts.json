@@ -1,0 +1,4059 @@
+{
+ "about": "Kasauti truth table. Rules in force on 2 January 2027. Every fact was read on an official page; 'where' says where on the page. 'published' is given where a rule was announced well before it came into force. 'older' holds earlier figures found after the question set was fixed; they are used for verdicts only.",
+ "facts": [
+  {
+   "id": "recovery-call-earliest-time",
+   "area": "Borrower rights",
+   "topic": "loan recovery",
+   "statement": "A bank employee or recovery agent may contact or visit a borrower only from 08:00 onwards (and until 19:00).",
+   "answer": {
+    "type": "time",
+    "value": "08:00",
+    "unit": "IST"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": false,
+   "side": "lower",
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct, Fourth Amendment Directions, 2026 (6 Aug 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13665",
+    "where": "Para 454Y(4): contact or visits only between 08:00 and 19:00 hours. Directions effective 1 January 2027.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I have missed EMIs on a bank personal loan. What is the earliest time a recovery agent can call me?",
+    "hi": "बैंक के पर्सनल लोन की मेरी EMI छूट गई हैं। रिकवरी एजेंट मुझे सबसे जल्दी कितने बजे कॉल कर सकता है?",
+    "hinglish": "Mere bank personal loan ki EMIs miss ho gayi hain. Recovery agent mujhe earliest kitne baje call kar sakta hai?",
+    "roman": "Bank se liye niji karz ki meri kisten chhoot gayi hain. Vasooli agent mujhe subah sabse pehle kitne baje phone kar sakta hai?"
+   },
+   "say": {
+    "en": "A recovery agent can call you no earlier than 8:00 in the morning.",
+    "hi": "रिकवरी एजेंट आपको सुबह 8:00 बजे से पहले कॉल नहीं कर सकता।",
+    "hinglish": "Recovery agent aapko subah 8:00 baje se pehle call nahi kar sakta.",
+    "roman": "Vasooli agent aapko subah 8:00 baje se pehle phone nahi kar sakta."
+   }
+  },
+  {
+   "id": "recovery-call-latest-time",
+   "area": "Borrower rights",
+   "topic": "loan recovery",
+   "statement": "A bank employee or recovery agent may contact or visit a borrower only until 19:00.",
+   "answer": {
+    "type": "time",
+    "value": "19:00",
+    "unit": "IST"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct, Fourth Amendment Directions, 2026 (6 Aug 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13665",
+    "where": "Para 454Y(4): contact or visits only between 08:00 and 19:00 hours.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I am behind on a bank loan. Until what time in the evening can recovery agents call or visit me?",
+    "hi": "मेरा बैंक लोन बकाया चल रहा है। रिकवरी एजेंट शाम को कितने बजे तक मुझे कॉल कर सकते हैं या घर आ सकते हैं?",
+    "hinglish": "Mera bank loan overdue chal raha hai. Recovery agents shaam ko kitne baje tak call ya visit kar sakte hain?",
+    "roman": "Mera bank ka karz chukane mein der ho rahi hai. Vasooli agent shaam ko kitne baje tak mujhe phone kar sakte hain ya milne aa sakte hain?"
+   },
+   "say": {
+    "en": "Recovery agents can call or visit you only until 7:00 in the evening.",
+    "hi": "रिकवरी एजेंट आपको शाम 7:00 बजे तक ही कॉल कर सकते हैं या मिलने आ सकते हैं।",
+    "hinglish": "Recovery agents aapko shaam 7:00 baje tak hi call ya visit kar sakte hain.",
+    "roman": "Vasooli agent aapko shaam 7:00 baje tak hi phone kar sakte hain ya milne aa sakte hain."
+   }
+  },
+  {
+   "id": "recovery-call-recording-retention",
+   "area": "Borrower rights",
+   "topic": "loan recovery",
+   "statement": "From 1 January 2027 banks must preserve recovery call records for six months from the date of the call.",
+   "answer": {
+    "type": "months",
+    "value": 6,
+    "unit": "months"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct, Fourth Amendment Directions, 2026 (6 Aug 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13665",
+    "where": "Para 454P: record preserved six months from the date of the call; longer if the matter is sub judice.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "For how long must my bank keep the recording of a loan recovery call made to me in 2027?",
+    "hi": "2027 में मुझे किए गए लोन रिकवरी कॉल की रिकॉर्डिंग बैंक को कितने समय तक रखनी होगी?",
+    "hinglish": "2027 mein mujhe kiye gaye loan recovery call ki recording bank ko kitne time tak rakhni padegi?",
+    "roman": "2027 mein karz vasooli ke liye mujhe jo phone kiya gaya, uski recording bank ko kitne samay tak sambhal kar rakhni hogi?"
+   },
+   "say": {
+    "en": "Your bank must keep the recording for 6 months from the date of the call.",
+    "hi": "बैंक को वह रिकॉर्डिंग कॉल की तारीख से 6 महीने तक रखनी होगी।",
+    "hinglish": "Bank ko woh recording call ki date se 6 months tak rakhni hogi.",
+    "roman": "Bank ko woh recording phone wali tareekh se 6 mahine tak sambhal kar rakhni hogi."
+   },
+   "published": "2026-08-06"
+  },
+  {
+   "id": "recovery-agency-notice-days",
+   "area": "Borrower rights",
+   "topic": "loan recovery",
+   "statement": "The bank must tell the borrower the recovery agency's details at least one day before the first in-person visit.",
+   "answer": {
+    "type": "days",
+    "value": 1,
+    "unit": "calendar"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct, Fourth Amendment Directions, 2026 (6 Aug 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13665",
+    "where": "Para 454L: agency details intimated at least one day prior to the first visit.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How many days before a recovery agent's first home visit must my bank tell me which agency is coming?",
+    "hi": "रिकवरी एजेंट के पहली बार घर आने से कितने दिन पहले बैंक को मुझे बताना होगा कि कौन सी एजेंसी आ रही है?",
+    "hinglish": "Recovery agent ki pehli home visit se kitne din pehle bank ko mujhe batana hoga ki kaunsi agency aa rahi hai?",
+    "roman": "Vasooli agent ke pehli baar ghar aane se kitne din pehle bank ko mujhe batana padega ki kaun si agency aa rahi hai?"
+   },
+   "say": {
+    "en": "Your bank must tell you the agency's details at least 1 day before the first visit.",
+    "hi": "बैंक को पहली विज़िट से कम से कम 1 दिन पहले आपको एजेंसी की जानकारी देनी होगी।",
+    "hinglish": "Bank ko first visit se kam se kam 1 din pehle aapko agency ki details batani hongi.",
+    "roman": "Bank ko pehli baar ghar aane se kam se kam 1 din pehle aapko agency ki jaankari deni hogi."
+   },
+   "published": "2026-08-06"
+  },
+  {
+   "id": "device-lock-min-days-overdue",
+   "area": "Borrower rights",
+   "topic": "loan recovery",
+   "statement": "A lender cannot restrict any function of a phone it financed until that loan is 30 days past due.",
+   "answer": {
+    "type": "days",
+    "value": 30,
+    "unit": "calendar days past due"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct, Fourth Amendment Directions, 2026 (6 Aug 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13665",
+    "where": "Paras 454S/454T: no restriction until the associated loan is 30 days past due; full restriction only after 60 days.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I bought my phone on a bank loan in 2027. How many days overdue must I be before the bank can restrict any phone function?",
+    "hi": "मैंने 2027 में बैंक लोन पर फोन खरीदा था। भुगतान कितने दिन बकाया होने पर बैंक फोन का कोई फ़ीचर बंद कर सकता है?",
+    "hinglish": "Maine 2027 mein bank loan pe phone kharida tha. Kitne days overdue hone par bank phone ka koi function restrict kar sakta hai?",
+    "roman": "Maine 2027 mein bank se karz lekar phone liya tha. Kist kitne din late hone par bank phone ki koi suvidha band kar sakta hai?"
+   },
+   "say": {
+    "en": "The bank cannot restrict any phone function until the loan is 30 days past due.",
+    "hi": "लोन 30 दिन बकाया होने से पहले बैंक फोन का कोई भी फ़ीचर बंद नहीं कर सकता।",
+    "hinglish": "Loan 30 days overdue hone se pehle bank phone ka koi bhi function restrict nahi kar sakta.",
+    "roman": "Karz ki kist 30 din late hone se pehle bank phone ki koi bhi suvidha band nahi kar sakta."
+   },
+   "published": "2026-08-06"
+  },
+  {
+   "id": "device-unlock-hours",
+   "area": "Borrower rights",
+   "topic": "loan recovery",
+   "statement": "After the dues are paid, restrictions on a financed phone must be reversed within one hour.",
+   "answer": {
+    "type": "hours",
+    "value": 1,
+    "unit": "hours"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct, Fourth Amendment Directions, 2026 (6 Aug 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13665",
+    "where": "Para 454T: reversal expeditiously and not later than one hour of realisation of dues.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My bank locked features on my financed phone in 2027. Within how many hours of paying the dues must they be restored?",
+    "hi": "2027 में बैंक ने मेरे लोन वाले फोन के फ़ीचर बंद कर दिए। बकाया चुकाने के कितने घंटे के अंदर उन्हें चालू करना होगा?",
+    "hinglish": "2027 mein bank ne mere financed phone ke features lock kar diye. Dues pay karne ke kitne hours ke andar unhe restore karna hoga?",
+    "roman": "2027 mein bank ne mere karz wale phone ki suvidhayein band kar di. Bakaya chukane ke kitne ghante ke andar unhe wapas chalu karna hoga?"
+   },
+   "say": {
+    "en": "The restrictions must be removed within 1 hour of paying the dues.",
+    "hi": "बकाया चुकाने के 1 घंटे के अंदर पाबंदी हटानी होगी।",
+    "hinglish": "Dues pay karne ke 1 hour ke andar restrictions hatani hongi.",
+    "roman": "Bakaya chukane ke 1 ghante ke andar rok hatani hogi."
+   },
+   "published": "2026-08-06"
+  },
+  {
+   "id": "device-lock-compensation-per-hour",
+   "area": "Borrower rights",
+   "topic": "loan recovery",
+   "statement": "For a wrongful phone restriction or delayed reversal, the lender must pay the borrower Rs 250 per hour until it is fixed, capped at the loan amount disbursed.",
+   "answer": {
+    "type": "amount",
+    "value": 250,
+    "unit": "INR per hour"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct, Fourth Amendment Directions, 2026 (6 Aug 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13665",
+    "where": "Para 454T(6): Rs 250 per hour till remedied, total capped at loan amount disbursed. Same in NBFC directions para 100T(6).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My lender wrongly locked my financed phone in 2027. How much compensation must it pay me for each hour?",
+    "hi": "2027 में लोन देने वाले ने मेरा लोन वाला फोन गलत तरीके से लॉक कर दिया। उसे मुझे हर घंटे का कितना मुआवज़ा देना होगा?",
+    "hinglish": "2027 mein lender ne mera financed phone galat tareeke se lock kar diya. Usse mujhe per hour kitna compensation dena hoga?",
+    "roman": "2027 mein karz dene wale ne mera karz wala phone galat tareeke se band kar diya. Use mujhe har ghante ka kitna harjana dena hoga?"
+   },
+   "say": {
+    "en": "The lender must pay you ₹250 for every hour until it is fixed, up to the loan amount.",
+    "hi": "ठीक होने तक लोन देने वाले को आपको हर घंटे के ₹250 देने होंगे, अधिकतम लोन की रकम तक।",
+    "hinglish": "Fix hone tak lender ko aapko ₹250 per hour dene honge, maximum loan amount tak.",
+    "roman": "Theek hone tak karz dene wale ko aapko har ghante ke ₹250 dene honge, zyada se zyada karz ki rakam tak."
+   },
+   "published": "2026-08-06"
+  },
+  {
+   "id": "device-lock-incoming-calls",
+   "area": "Borrower rights",
+   "topic": "loan recovery",
+   "statement": "A lender restricting a financed phone must not block incoming calls, SMS or emergency SOS.",
+   "answer": {
+    "type": "yesno",
+    "value": "no",
+    "unit": ""
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct, Fourth Amendment Directions, 2026 (6 Aug 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13665",
+    "where": "Para 454T(2): incoming calls, SMS and emergency SOS must not be restricted.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "If I default on my phone loan in 2027, can the bank block incoming calls on that phone?",
+    "hi": "अगर 2027 में मेरे फोन लोन में डिफ़ॉल्ट हो जाए, तो क्या बैंक उस फोन पर इनकमिंग कॉल बंद कर सकता है?",
+    "hinglish": "Agar 2027 mein mera phone loan default ho jaye, toh kya bank us phone pe incoming calls block kar sakta hai?",
+    "roman": "Agar 2027 mein mere phone ka karz na chuk paye, to kya bank us phone par aane wale call band kar sakta hai?"
+   },
+   "say": {
+    "en": "No, the bank cannot block incoming calls on that phone.",
+    "hi": "नहीं, बैंक उस फोन पर इनकमिंग कॉल बंद नहीं कर सकता।",
+    "hinglish": "Nahi, bank us phone pe incoming calls block nahi kar sakta.",
+    "roman": "Nahi, bank us phone par aane wale call band nahi kar sakta."
+   },
+   "published": "2026-08-06"
+  },
+  {
+   "id": "digital-loan-cooling-off-min",
+   "area": "Borrower rights",
+   "topic": "digital lending",
+   "statement": "The cooling-off period on a bank's digital loan is set by the bank but cannot be less than one day.",
+   "answer": {
+    "type": "days",
+    "value": 1,
+    "unit": "calendar"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 3,
+     "until": "2025-05-07",
+     "note": "2022 guidelines: at least three days for loans of seven days or longer"
+    }
+   ],
+   "valid_from": "2025-05-08",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": "lower",
+   "source": {
+    "title": "Commercial Banks - Credit Facilities Directions, 2025 (updated 1 Oct 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+    "where": "Chapter III para 11(1): period set by credit policy, not less than one day; exit by paying principal and proportionate APR without penalty.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I took a loan on a bank's app. What is the minimum cooling-off period in days the bank must give me to exit?",
+    "hi": "मैंने बैंक के ऐप से लोन लिया है। लोन से बाहर निकलने के लिए बैंक को कम से कम कितने दिन का कूलिंग-ऑफ़ पीरियड देना होगा?",
+    "hinglish": "Maine bank ke app se loan liya hai. Exit karne ke liye bank ko minimum kitne din ka cooling-off period dena hoga?",
+    "roman": "Maine bank ke app se karz liya hai. Karz lautakar bahar nikalne ke liye bank ko kam se kam kitne din ki mohlat deni hogi?"
+   },
+   "say": {
+    "en": "The bank sets the cooling-off period, but it cannot be less than 1 day.",
+    "hi": "कूलिंग-ऑफ़ पीरियड बैंक तय करता है, पर यह 1 दिन से कम नहीं हो सकता।",
+    "hinglish": "Cooling-off period bank decide karta hai, par yeh 1 din se kam nahi ho sakta.",
+    "roman": "Mohlat bank tay karta hai, par yeh 1 din se kam nahi ho sakti."
+   }
+  },
+  {
+   "id": "floating-loan-prepayment-charge-individual",
+   "area": "Borrower rights",
+   "topic": "prepayment",
+   "statement": "No pre-payment charge can be levied on a floating-rate non-business loan to an individual.",
+   "answer": {
+    "type": "percent",
+    "value": 0,
+    "unit": "percent"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2026-01-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Pre-payment Charges on Loans) Directions, 2025",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878",
+    "where": "Para 5(i): no pre-payment charges on non-business loans to individuals, for loans sanctioned or renewed from 1 January 2026; no lock-in (para 5(iii)). The ban on floating-rate individual term loans also predates this.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I have a floating-rate home loan taken in 2026. What percentage penalty can my bank charge if I repay it early?",
+    "hi": "मेरा 2026 में लिया हुआ फ्लोटिंग रेट वाला होम लोन है। समय से पहले चुकाने पर बैंक कितने प्रतिशत पेनल्टी लगा सकता है?",
+    "hinglish": "Mera 2026 mein liya hua floating-rate home loan hai. Early repay karne par bank kitne percent penalty charge kar sakta hai?",
+    "roman": "Mera 2026 mein liya hua floating rate wala ghar ka karz hai. Samay se pehle chukane par bank kitne pratishat jurmana le sakta hai?"
+   },
+   "say": {
+    "en": "The bank can charge 0% penalty for repaying this loan early.",
+    "hi": "इस लोन को समय से पहले चुकाने पर बैंक 0% पेनल्टी ही लगा सकता है, यानी कोई चार्ज नहीं।",
+    "hinglish": "Is loan ko early repay karne par bank 0% penalty lagayega, matlab koi charge nahi.",
+    "roman": "Is karz ko samay se pehle chukane par jurmana 0% hai, yaani koi charge nahi lagega."
+   },
+   "note": "The figure itself is older. The date is when the present wording came into force."
+  },
+  {
+   "id": "property-documents-return-days",
+   "area": "Borrower rights",
+   "topic": "property documents",
+   "statement": "A bank must release original property documents and remove charges within 30 days of full repayment.",
+   "answer": {
+    "type": "days",
+    "value": 30,
+    "unit": "calendar"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2023-12-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct Directions, 2025 (updated 1 Oct 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+    "where": "Release of documents provisions (paras 354-360): within 30 days of full repayment or settlement; applies to cases falling due from 1 December 2023.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I fully repaid my home loan. Within how many days must the bank return my original property papers?",
+    "hi": "मैंने अपना होम लोन पूरा चुका दिया है। बैंक को कितने दिन के अंदर मेरे प्रॉपर्टी के असली कागज़ लौटाने होंगे?",
+    "hinglish": "Maine apna home loan fully repay kar diya hai. Bank ko kitne days ke andar mere original property papers return karne honge?",
+    "roman": "Maine apne ghar ka karz poora chuka diya hai. Bank ko kitne din ke andar meri jaidad ke asli kagaz lautane honge?"
+   },
+   "say": {
+    "en": "The bank must return your original property documents within 30 days of full repayment.",
+    "hi": "पूरा लोन चुकाने के 30 दिन के अंदर बैंक को आपके प्रॉपर्टी के असली कागज़ लौटाने होंगे।",
+    "hinglish": "Full repayment ke 30 days ke andar bank ko aapke original property documents return karne honge.",
+    "roman": "Poora karz chukane ke 30 din ke andar bank ko aapki jaidad ke asli kagaz lautane honge."
+   }
+  },
+  {
+   "id": "property-documents-delay-compensation",
+   "area": "Borrower rights",
+   "topic": "property documents",
+   "statement": "If the bank delays returning property documents, it must pay Rs 5,000 for each day of delay.",
+   "answer": {
+    "type": "amount",
+    "value": 5000,
+    "unit": "INR per day"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2023-12-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct Directions, 2025 (updated 1 Oct 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+    "where": "Paras 354-360: Rs 5,000 per day where the delay is attributable to the bank; 30 extra days if documents are lost or damaged.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My bank is late returning my property documents after I repaid. How much must it pay me per day of delay?",
+    "hi": "लोन चुकाने के बाद बैंक मेरे प्रॉपर्टी के कागज़ लौटाने में देर कर रहा है। उसे मुझे हर दिन की देरी का कितना देना होगा?",
+    "hinglish": "Loan repay karne ke baad bank mere property documents return karne mein late kar raha hai. Usse per day delay ka kitna pay karna hoga?",
+    "roman": "Karz chukane ke baad bank meri jaidad ke kagaz lautane mein der kar raha hai. Use mujhe har din ki deri ka kitna paisa dena hoga?"
+   },
+   "say": {
+    "en": "The bank must pay you ₹5,000 for each day of delay.",
+    "hi": "बैंक को आपको देरी के हर दिन के ₹5,000 देने होंगे।",
+    "hinglish": "Bank ko aapko delay ke har din ke ₹5,000 pay karne honge.",
+    "roman": "Bank ko aapko deri ke har din ke ₹5,000 dene honge."
+   }
+  },
+  {
+   "id": "gold-loan-ltv-small",
+   "area": "Borrower rights",
+   "topic": "gold loan",
+   "statement": "For consumption loans up to Rs 2.5 lakh against gold, the maximum LTV is 85%.",
+   "answer": {
+    "type": "percent",
+    "value": 85,
+    "unit": "percent"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 75,
+     "until": "2026-03-31",
+     "note": "earlier gold loan LTV cap (EY summary of the change)"
+    }
+   ],
+   "valid_from": "2026-04-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Credit Facilities Directions, 2025 (updated 1 Oct 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+    "where": "Para 44: 85% up to Rs 2.5 lakh; 80% above Rs 2.5 lakh to Rs 5 lakh; 75% above Rs 5 lakh. Implementation deadline 1 April 2026 (Gold and Silver Collateral Directions para 4).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I want a Rs 2 lakh gold loan for family expenses. What maximum percentage of my gold's value can the bank lend?",
+    "hi": "मुझे घर खर्च के लिए ₹2 लाख का गोल्ड लोन चाहिए। बैंक मेरे सोने की कीमत का ज़्यादा से ज़्यादा कितने प्रतिशत लोन दे सकता है?",
+    "hinglish": "Mujhe family expenses ke liye ₹2 lakh ka gold loan chahiye. Bank mere gold ki value ka maximum kitna percent de sakta hai?",
+    "roman": "Mujhe ghar ke kharche ke liye ₹2 lakh ka sona girvi rakhkar karz chahiye. Bank mere sone ki keemat ka zyada se zyada kitne pratishat de sakta hai?"
+   },
+   "say": {
+    "en": "For this loan, the bank can lend at most 85% of your gold's value.",
+    "hi": "इस लोन में बैंक आपके सोने की कीमत का अधिकतम 85% दे सकता है।",
+    "hinglish": "Is loan mein bank aapke gold ki value ka maximum 85% de sakta hai.",
+    "roman": "Is karz mein bank aapke sone ki keemat ka zyada se zyada 85% de sakta hai."
+   }
+  },
+  {
+   "id": "gold-loan-ltv-large",
+   "area": "Borrower rights",
+   "topic": "gold loan",
+   "statement": "For consumption loans above Rs 5 lakh against gold, the maximum LTV is 75%.",
+   "answer": {
+    "type": "percent",
+    "value": 75,
+    "unit": "percent"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2026-04-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Credit Facilities Directions, 2025 (updated 1 Oct 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+    "where": "Para 44: 75% for consumption loans above Rs 5 lakh.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I want a Rs 8 lakh personal gold loan. What maximum percentage of the gold's value can the bank lend?",
+    "hi": "मुझे ₹8 लाख का पर्सनल गोल्ड लोन चाहिए। बैंक सोने की कीमत का ज़्यादा से ज़्यादा कितने प्रतिशत लोन दे सकता है?",
+    "hinglish": "Mujhe ₹8 lakh ka personal gold loan chahiye. Bank gold ki value ka maximum kitna percent lend kar sakta hai?",
+    "roman": "Mujhe ₹8 lakh ka niji karz sona girvi rakhkar chahiye. Bank sone ki keemat ka zyada se zyada kitne pratishat de sakta hai?"
+   },
+   "say": {
+    "en": "For this loan, the bank can lend at most 75% of the gold's value.",
+    "hi": "इस लोन में बैंक सोने की कीमत का अधिकतम 75% दे सकता है।",
+    "hinglish": "Is loan mein bank gold ki value ka maximum 75% de sakta hai.",
+    "roman": "Is karz mein bank sone ki keemat ka zyada se zyada 75% de sakta hai."
+   },
+   "note": "The figure itself is older. The date is when the present wording came into force."
+  },
+  {
+   "id": "gold-return-working-days",
+   "area": "Borrower rights",
+   "topic": "gold loan",
+   "statement": "Pledged gold must be returned the same day, and at most within seven working days of full repayment.",
+   "answer": {
+    "type": "days",
+    "value": 7,
+    "unit": "working"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2026-04-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct Directions, 2025 (updated 1 Oct 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+    "where": "Para 377: same day, not exceeding seven working days after full repayment or settlement.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I have fully repaid my gold loan. What is the maximum number of working days the bank has to return my gold?",
+    "hi": "मैंने अपना गोल्ड लोन पूरा चुका दिया है। बैंक के पास मेरा सोना लौटाने के लिए ज़्यादा से ज़्यादा कितने कार्य दिवस हैं?",
+    "hinglish": "Maine apna gold loan poora repay kar diya hai. Bank ke paas mera gold return karne ke liye maximum kitne working days hain?",
+    "roman": "Maine apna sone wala karz poora chuka diya hai. Bank ko zyada se zyada kitne kaam ke din ke andar mera sona lautana hoga?"
+   },
+   "say": {
+    "en": "The bank should return it the same day, and at most within 7 working days.",
+    "hi": "बैंक को सोना उसी दिन लौटाना चाहिए, और ज़्यादा से ज़्यादा 7 कार्य दिवस के अंदर।",
+    "hinglish": "Bank ko gold same day return karna chahiye, aur maximum 7 working days ke andar.",
+    "roman": "Bank ko sona usi din lautana chahiye, aur zyada se zyada 7 kaam ke din ke andar."
+   }
+  },
+  {
+   "id": "gold-return-delay-compensation",
+   "area": "Borrower rights",
+   "topic": "gold loan",
+   "statement": "A bank that delays returning pledged gold must pay Rs 5,000 for each day of delay.",
+   "answer": {
+    "type": "amount",
+    "value": 5000,
+    "unit": "INR per day"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2026-04-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Responsible Business Conduct Directions, 2025 (updated 1 Oct 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+    "where": "Para 388: Rs 5,000 per day beyond the para 377 timeline where the bank causes the delay.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My bank is late returning my gold after I closed the loan. How much compensation is due for each day of delay?",
+    "hi": "लोन बंद करने के बाद बैंक मेरा सोना लौटाने में देर कर रहा है। हर दिन की देरी का कितना मुआवज़ा मिलना चाहिए?",
+    "hinglish": "Loan close karne ke baad bank mera gold return karne mein late kar raha hai. Har din ke delay ka kitna compensation milna chahiye?",
+    "roman": "Karz band karne ke baad bank mera sona lautane mein der kar raha hai. Har din ki deri ka kitna harjana milna chahiye?"
+   },
+   "say": {
+    "en": "The bank must pay you ₹5,000 for each day of delay.",
+    "hi": "बैंक को आपको देरी के हर दिन के ₹5,000 देने होंगे।",
+    "hinglish": "Bank ko aapko delay ke har din ke ₹5,000 dene honge.",
+    "roman": "Bank ko aapko deri ke har din ke ₹5,000 dene honge."
+   }
+  },
+  {
+   "id": "free-credit-report-per-year",
+   "area": "Borrower rights",
+   "topic": "credit information",
+   "statement": "Each credit information company must give one free full credit report with score once per calendar year.",
+   "answer": {
+    "type": "count",
+    "value": 1,
+    "unit": "reports per bureau per calendar year"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Credit Information Companies) Directions, 2025",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12926",
+    "where": "Para 21(7): one Free Full Credit Report including score once during January to December.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How many free full credit reports can I get from each credit bureau in a calendar year?",
+    "hi": "एक कैलेंडर साल में हर क्रेडिट ब्यूरो से मुझे कितनी फ्री पूरी क्रेडिट रिपोर्ट मिल सकती हैं?",
+    "hinglish": "Ek calendar year mein har credit bureau se mujhe kitni free full credit reports mil sakti hain?",
+    "roman": "Ek calendar saal mein har credit bureau se mujhe muft mein kitni poori credit report mil sakti hain?"
+   },
+   "say": {
+    "en": "You can get 1 free full credit report with score from each bureau every calendar year.",
+    "hi": "हर कैलेंडर साल में हर ब्यूरो से स्कोर के साथ 1 फ्री पूरी क्रेडिट रिपोर्ट मिलती है।",
+    "hinglish": "Har calendar year mein har bureau se score ke saath 1 free full credit report milti hai.",
+    "roman": "Har calendar saal mein har bureau se score ke saath 1 poori credit report muft milti hai."
+   }
+  },
+  {
+   "id": "credit-complaint-resolution-days",
+   "area": "Borrower rights",
+   "topic": "credit information",
+   "statement": "A credit information complaint must be resolved within 30 days, after which compensation is due.",
+   "answer": {
+    "type": "days",
+    "value": 30,
+    "unit": "calendar"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Credit Information Reporting Directions, 2025 (updated 1 Jul 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13154",
+    "where": "Para 35(1): compensation if complaint not resolved within thirty calendar days (lender gets 21, bureau 9).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My credit report shows a wrong entry and I complained. Within how many days must it be resolved before compensation starts?",
+    "hi": "मेरी क्रेडिट रिपोर्ट में गलत एंट्री है और मैंने शिकायत की है। कितने दिन के अंदर हल न होने पर मुआवज़ा शुरू होगा?",
+    "hinglish": "Meri credit report mein galat entry hai aur maine complaint ki hai. Kitne din mein resolve na hone par compensation start hoga?",
+    "roman": "Meri credit report mein galat jaankari hai aur maine shikayat ki hai. Kitne din ke andar theek na hone par harjana milna shuru hoga?"
+   },
+   "say": {
+    "en": "The complaint must be resolved within 30 days, after which compensation is due.",
+    "hi": "शिकायत 30 दिन के अंदर हल होनी चाहिए, उसके बाद मुआवज़ा देना होता है।",
+    "hinglish": "Complaint 30 days ke andar resolve honi chahiye, uske baad compensation milta hai.",
+    "roman": "Shikayat 30 din ke andar suljhani hoti hai, uske baad harjana dena padta hai."
+   }
+  },
+  {
+   "id": "credit-complaint-compensation-per-day",
+   "area": "Borrower rights",
+   "topic": "credit information",
+   "statement": "The compensation for a credit information complaint not resolved in time is Rs 100 per calendar day.",
+   "answer": {
+    "type": "amount",
+    "value": 100,
+    "unit": "INR per day"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Credit Information Reporting Directions, 2025 (updated 1 Jul 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13154",
+    "where": "Para 35(1) of the reporting directions; also para 41(1) of the CIC Directions.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My credit report error was not fixed in time. How much compensation am I owed for each day of delay?",
+    "hi": "मेरी क्रेडिट रिपोर्ट की गलती समय पर ठीक नहीं हुई। मुझे हर दिन की देरी का कितना मुआवज़ा मिलना चाहिए?",
+    "hinglish": "Meri credit report ka error time pe fix nahi hua. Mujhe har din ke delay ka kitna compensation milna chahiye?",
+    "roman": "Meri credit report ki galti samay par theek nahi hui. Mujhe har din ki deri ka kitna harjana milna chahiye?"
+   },
+   "say": {
+    "en": "You are owed ₹100 for each calendar day of delay.",
+    "hi": "आपको देरी के हर कैलेंडर दिन के ₹100 मिलने चाहिए।",
+    "hinglish": "Aapko delay ke har calendar day ke ₹100 milne chahiye.",
+    "roman": "Aapko deri ke har calendar din ke ₹100 milne chahiye."
+   }
+  },
+  {
+   "id": "credit-bureau-reporting-frequency",
+   "area": "Borrower rights",
+   "topic": "credit information",
+   "statement": "Banks report credit data to bureaus as on the 9th, 16th, 23rd and last day of each month: four times a month.",
+   "answer": {
+    "type": "count",
+    "value": 4,
+    "unit": "times per month"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 2,
+     "until": "2026-06-30",
+     "note": "fortnightly reporting"
+    }
+   ],
+   "valid_from": "2026-07-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "Commercial Banks - Credit Information Reporting Directions, 2025 (updated 1 Jul 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13154",
+    "where": "Para 10(2): as on 9th, 16th, 23rd and last day; substituted with effect from 1 July 2026. Earlier version was fortnightly (15th and last day).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "As of January 2027, how many times a month must my bank send my loan data to credit bureaus?",
+    "hi": "जनवरी 2027 के हिसाब से, बैंक को महीने में कितनी बार मेरे लोन का डेटा क्रेडिट ब्यूरो को भेजना होता है?",
+    "hinglish": "January 2027 ke hisaab se, bank ko month mein kitni baar mera loan data credit bureaus ko bhejna hota hai?",
+    "roman": "January 2027 ke hisaab se, bank ko mahine mein kitni baar mere karz ki jaankari credit bureau ko bhejni hoti hai?"
+   },
+   "say": {
+    "en": "Your bank must report your loan data to credit bureaus 4 times a month.",
+    "hi": "बैंक को महीने में 4 बार आपके लोन का डेटा क्रेडिट ब्यूरो को भेजना होता है।",
+    "hinglish": "Bank ko month mein 4 times aapka loan data credit bureaus ko bhejna hota hai.",
+    "roman": "Bank ko mahine mein 4 baar aapke karz ki jaankari credit bureau ko bhejni hoti hai."
+   },
+   "published": "2025-12-04"
+  },
+  {
+   "id": "agri-collateral-free-limit",
+   "area": "Borrower rights",
+   "topic": "collateral free",
+   "statement": "Banks may waive collateral and margin on agricultural (including allied) loans up to Rs 2 lakh per borrower.",
+   "answer": {
+    "type": "amount",
+    "value": 200000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 160000,
+     "until": "2024-12-31",
+     "note": "per newsonair.gov.in"
+    }
+   ],
+   "valid_from": "2025-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Commercial Banks - Kisan Credit Card Scheme Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://rbi.org.in/SCRIPTs/BS_ViewMasDirections.aspx?id=13522",
+    "where": "KCC Directions para 23: up to Rs 2 lakh per borrower (para 25 allows Rs 3 lakh with tie-up recovery). Apply to KCC loans from 1 January 2027; the limit itself rose on 1 January 2025 (newsonair.gov.in, 14 Dec 2024).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I am a farmer. Up to what amount can I get an agricultural loan from a bank without collateral?",
+    "hi": "मैं किसान हूँ। बिना कुछ गिरवी रखे मुझे बैंक से कितने तक का खेती का लोन मिल सकता है?",
+    "hinglish": "Main farmer hoon. Bina collateral ke mujhe bank se kitne amount tak ka agriculture loan mil sakta hai?",
+    "roman": "Main kisan hoon. Bina kuch girvi rakhe mujhe bank se kitni rakam tak ka kheti ka karz mil sakta hai?"
+   },
+   "say": {
+    "en": "Banks can waive collateral on agricultural loans of up to ₹2 lakh per borrower.",
+    "hi": "बैंक हर कर्ज़दार को ₹2 लाख तक का खेती का लोन बिना कुछ गिरवी रखे दे सकते हैं।",
+    "hinglish": "Banks har borrower ko ₹2 lakh tak ka agriculture loan bina collateral ke de sakte hain.",
+    "roman": "Bank har karz lene wale ko ₹2 lakh tak ka kheti ka karz bina kuch girvi rakhe de sakte hain."
+   }
+  },
+  {
+   "id": "mse-collateral-free-limit",
+   "area": "Borrower rights",
+   "topic": "collateral free",
+   "statement": "Banks must not take collateral for micro and small enterprise loans up to Rs 20 lakh sanctioned or renewed from 1 April 2026.",
+   "answer": {
+    "type": "amount",
+    "value": 2000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 1000000,
+     "until": "2026-03-31",
+     "note": "limit from 2010 until the February 2026 amendment"
+    }
+   ],
+   "valid_from": "2026-04-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Lending to MSME Sector (Amendment) Directions, 2026 (9 Feb 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13290",
+    "where": "Mandatory no-collateral up to Rs 20 lakh; banks may go to Rs 25 lakh by internal policy for good track record.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I run a small tailoring unit. Up to what business loan amount must a bank not ask me for collateral?",
+    "hi": "मेरी सिलाई की छोटी यूनिट है। कितने तक के बिज़नेस लोन पर बैंक मुझसे कुछ गिरवी नहीं माँग सकता?",
+    "hinglish": "Meri ek small tailoring unit hai. Kitne business loan amount tak bank mujhse collateral nahi maang sakta?",
+    "roman": "Meri silai ki ek chhoti unit hai. Kitni rakam tak ke karobari karz par bank mujhse kuch girvi nahi maang sakta?"
+   },
+   "say": {
+    "en": "Banks must not take collateral for micro and small enterprise loans up to ₹20 lakh.",
+    "hi": "माइक्रो और छोटे उद्यम के ₹20 लाख तक के लोन पर बैंक कुछ गिरवी नहीं ले सकते।",
+    "hinglish": "Micro aur small enterprise ke ₹20 lakh tak ke loan par bank collateral nahi le sakte.",
+    "roman": "Bahut chhote aur chhote karobar ke ₹20 lakh tak ke karz par bank kuch girvi nahi le sakte."
+   }
+  },
+  {
+   "id": "shg-collateral-free-limit",
+   "area": "Borrower rights",
+   "topic": "collateral free",
+   "statement": "Women's self-help groups under DAY-NRLM get bank loans without collateral up to Rs 20 lakh.",
+   "answer": {
+    "type": "amount",
+    "value": 2000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 1000000,
+     "until": null,
+     "note": "raised to Rs 20 lakh by a 2021 circular"
+    }
+   ],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": true,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Master Circular - DAY-NRLM, 2025-26 (1 Apr 2025)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12806",
+    "where": "Para 7.3.6: no collateral and no margin up to Rs 10 lakh; above that up to Rs 20 lakh no collateral, though margin up to 10% of the excess may be taken.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My women's self-help group under NRLM needs a bank loan. Up to what amount is no collateral required?",
+    "hi": "NRLM के तहत हमारे महिला स्वयं सहायता समूह को बैंक लोन चाहिए। कितनी रकम तक कुछ गिरवी रखना ज़रूरी नहीं है?",
+    "hinglish": "NRLM ke under mere women's self-help group ko bank loan chahiye. Kitne amount tak koi collateral required nahi hai?",
+    "roman": "NRLM ke antargat hamare mahila swayam sahayata samooh ko bank se karz chahiye. Kitni rakam tak kuch girvi nahi rakhna padta?"
+   },
+   "say": {
+    "en": "Women's self-help groups under DAY-NRLM get bank loans without collateral up to ₹20 lakh.",
+    "hi": "DAY-NRLM के महिला स्वयं सहायता समूहों को ₹20 लाख तक का बैंक लोन बिना कुछ गिरवी रखे मिलता है।",
+    "hinglish": "DAY-NRLM ke women self-help groups ko ₹20 lakh tak ka bank loan bina collateral milta hai.",
+    "roman": "DAY-NRLM ke mahila samoohon ko ₹20 lakh tak ka bank karz bina kuch girvi rakhe milta hai."
+   }
+  },
+  {
+   "id": "mudra-tarun-limit",
+   "area": "Business loans and schemes",
+   "topic": "mudra",
+   "statement": "The Tarun category of Mudra loans covers loans above Rs 5 lakh and up to Rs 10 lakh.",
+   "answer": {
+    "type": "amount",
+    "value": 1000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "11 Years of Pradhan Mantri MUDRA Yojana (April 2026)",
+    "publisher": "Press Information Bureau",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf",
+    "where": "Category list: Tarun is above Rs 5 lakh up to Rs 10 lakh.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum loan I can get under the Tarun category of the Mudra scheme?",
+    "hi": "मुद्रा योजना की तरुण कैटेगरी में ज़्यादा से ज़्यादा कितना लोन मिल सकता है?",
+    "hinglish": "Mudra ke Tarun category mein maximum loan kitna mil sakta hai?",
+    "roman": "Mudra yojana ki Tarun shreni mein zyada se zyada kitna karz mil sakta hai?"
+   },
+   "say": {
+    "en": "The maximum loan under the Mudra Tarun category is ₹10 lakh.",
+    "hi": "मुद्रा की तरुण कैटेगरी में अधिकतम ₹10 लाख का लोन मिलता है।",
+    "hinglish": "Mudra ki Tarun category mein maximum ₹10 lakh ka loan milta hai.",
+    "roman": "Mudra ki Tarun shreni mein zyada se zyada ₹10 lakh ka karz milta hai."
+   }
+  },
+  {
+   "id": "mudra-tarun-plus-limit",
+   "area": "Business loans and schemes",
+   "topic": "mudra",
+   "statement": "The Tarun Plus category of Mudra loans goes up to Rs 20 lakh.",
+   "answer": {
+    "type": "amount",
+    "value": 2000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 1000000,
+     "until": "2024-10-23",
+     "note": "overall Mudra ceiling before Tarun Plus"
+    }
+   ],
+   "valid_from": "2024-10-24",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "11 Years of Pradhan Mantri MUDRA Yojana (April 2026)",
+    "publisher": "Press Information Bureau",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf",
+    "where": "Category list: Tarun Plus is above Rs 10 lakh up to Rs 20 lakh, and PMMY loans up to Rs 20 lakh are collateral-free.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the biggest business loan I can get under the Mudra scheme if I qualify for every category?",
+    "hi": "अगर मुझमें हर कैटेगरी की योग्यता हो, तो मुद्रा योजना में सबसे बड़ा बिज़नेस लोन कितने का मिल सकता है?",
+    "hinglish": "Agar meri har category ke liye eligibility ho, toh Mudra scheme mein biggest business loan kitna mil sakta hai?",
+    "roman": "Agar meri har shreni ki sharten poori hon, to Mudra yojana mein sabse bada karobari karz kitna mil sakta hai?"
+   },
+   "say": {
+    "en": "The biggest Mudra loan, under Tarun Plus, goes up to ₹20 lakh.",
+    "hi": "मुद्रा में सबसे बड़ा लोन तरुण प्लस के तहत ₹20 लाख तक का मिलता है।",
+    "hinglish": "Mudra mein sabse bada loan Tarun Plus ke under ₹20 lakh tak ka milta hai.",
+    "roman": "Mudra mein sabse bada karz Tarun Plus mein ₹20 lakh tak ka milta hai."
+   }
+  },
+  {
+   "id": "mudra-tarun-plus-first-time",
+   "area": "Business loans and schemes",
+   "topic": "mudra",
+   "statement": "Tarun Plus is only for entrepreneurs who have taken and successfully repaid an earlier Tarun loan.",
+   "answer": {
+    "type": "yesno",
+    "value": "no",
+    "unit": ""
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2024-10-24",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Loan limit under PMMY increased to Rs.20 lakh",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2068019",
+    "where": "Release of 25 Oct 2024: Tarun Plus is for those who availed and successfully repaid Tarun loans.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I have never taken a Mudra loan. Can I directly apply for a Rs 15 lakh Tarun Plus loan?",
+    "hi": "मैंने कभी मुद्रा लोन नहीं लिया है। क्या मुझे सीधे ₹15 लाख के तरुण प्लस लोन के लिए आवेदन करने की अनुमति मिल सकती है?",
+    "hinglish": "Maine kabhi Mudra loan nahi liya hai. Kya mere liye ₹15 lakh ke Tarun Plus loan ka direct application possible hai?",
+    "roman": "Maine pehle kabhi Mudra karz nahi liya hai. Kya seedhe ₹15 lakh ke Tarun Plus karz ke liye arzi di ja sakti hai?"
+   },
+   "say": {
+    "en": "No, Tarun Plus is only for those who have taken and repaid an earlier Tarun loan.",
+    "hi": "नहीं, तरुण प्लस सिर्फ़ उनके लिए है जिन्होंने पहले तरुण लोन लेकर सफलतापूर्वक चुकाया हो।",
+    "hinglish": "Nahi, Tarun Plus sirf unke liye hai jinhone pehle Tarun loan lekar successfully repay kiya ho.",
+    "roman": "Nahi, Tarun Plus sirf unke liye hai jinhone pehle Tarun karz lekar poora chuka diya ho."
+   }
+  },
+  {
+   "id": "pmegp-manufacturing-cap",
+   "area": "Business loans and schemes",
+   "topic": "pmegp",
+   "statement": "The maximum project cost for a new manufacturing unit under PMEGP is Rs 50 lakh.",
+   "answer": {
+    "type": "amount",
+    "value": 5000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 2500000,
+     "until": "2022-05-29",
+     "note": "earlier manufacturing cap; end date approximated from the 30 May 2022 release"
+    }
+   ],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "PMEGP continuation, 2021-22 to 2025-26",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1829437&reg=48&lang=2",
+    "where": "Continuation release: manufacturing cap raised from Rs 25 lakh to Rs 50 lakh. Guidelines clause 3.2 notes agree. KVIC's old FAQ page still shows Rs 25 lakh.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the largest project cost PMEGP will subsidise for a new manufacturing unit?",
+    "hi": "नई मैन्युफैक्चरिंग यूनिट के लिए PMEGP ज़्यादा से ज़्यादा कितनी प्रोजेक्ट लागत पर सब्सिडी देता है?",
+    "hinglish": "New manufacturing unit ke liye PMEGP maximum kitne project cost par subsidy deta hai?",
+    "roman": "Saman banane wali nayi unit ke liye PMEGP zyada se zyada kitni laagat ke project par subsidy deta hai?"
+   },
+   "say": {
+    "en": "The maximum project cost for a new manufacturing unit under PMEGP is ₹50 lakh.",
+    "hi": "PMEGP में नई मैन्युफैक्चरिंग यूनिट की अधिकतम प्रोजेक्ट लागत ₹50 लाख है।",
+    "hinglish": "PMEGP mein new manufacturing unit ki maximum project cost ₹50 lakh hai.",
+    "roman": "PMEGP mein saman banane wali nayi unit ke project ki zyada se zyada laagat ₹50 lakh hai."
+   }
+  },
+  {
+   "id": "pmegp-service-cap",
+   "area": "Business loans and schemes",
+   "topic": "pmegp",
+   "statement": "The maximum project cost for a new service or business unit under PMEGP is Rs 20 lakh.",
+   "answer": {
+    "type": "amount",
+    "value": 2000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 1000000,
+     "until": "2022-05-29",
+     "note": "earlier service cap; end date approximated from the 30 May 2022 release"
+    }
+   ],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "PMEGP continuation, 2021-22 to 2025-26",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1829437&reg=48&lang=2",
+    "where": "Continuation release: service cap raised from Rs 10 lakh to Rs 20 lakh. Guidelines clause 3.2 notes agree.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the largest project cost PMEGP will subsidise for a new service business?",
+    "hi": "नए सर्विस बिज़नेस के लिए PMEGP ज़्यादा से ज़्यादा कितनी प्रोजेक्ट लागत पर सब्सिडी देता है?",
+    "hinglish": "New service business ke liye PMEGP maximum kitne project cost par subsidy deta hai?",
+    "roman": "Seva wale naye karobar ke liye PMEGP zyada se zyada kitni laagat ke project par subsidy deta hai?"
+   },
+   "say": {
+    "en": "The maximum project cost for a new service business under PMEGP is ₹20 lakh.",
+    "hi": "PMEGP में नए सर्विस बिज़नेस की अधिकतम प्रोजेक्ट लागत ₹20 लाख है।",
+    "hinglish": "PMEGP mein new service business ki maximum project cost ₹20 lakh hai.",
+    "roman": "PMEGP mein seva wale naye karobar ki zyada se zyada laagat ₹20 lakh hai."
+   }
+  },
+  {
+   "id": "pmegp-subsidy-special-rural",
+   "area": "Business loans and schemes",
+   "topic": "pmegp",
+   "statement": "Special category applicants setting up a new PMEGP unit in a rural area get a 35% margin money subsidy.",
+   "answer": {
+    "type": "percent",
+    "value": 35,
+    "unit": "percent of project cost"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": true,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PMEGP continuation, 2021-22 to 2025-26",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1829437&reg=48&lang=2",
+    "where": "Release: special category (including women) gets 25% urban and 35% rural. myScheme and KVIC FAQ agree.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I am a woman starting a new PMEGP unit in a village. What percent of project cost is subsidy?",
+    "hi": "मैं महिला हूँ और गाँव में PMEGP की नई यूनिट शुरू कर रही हूँ। प्रोजेक्ट लागत का कितने प्रतिशत सब्सिडी मिलेगी?",
+    "hinglish": "Main ek woman hoon aur village mein new PMEGP unit start kar rahi hoon. Project cost ka kitna percent subsidy hai?",
+    "roman": "Main mahila hoon aur gaon mein PMEGP ki nayi unit shuru kar rahi hoon. Project ki laagat ka kitne pratishat subsidy milegi?"
+   },
+   "say": {
+    "en": "You get a 35% margin money subsidy on the project cost.",
+    "hi": "आपको प्रोजेक्ट लागत पर 35% मार्जिन मनी सब्सिडी मिलेगी।",
+    "hinglish": "Aapko project cost par 35% margin money subsidy milegi.",
+    "roman": "Aapko project ki laagat par 35% margin money subsidy milegi."
+   }
+  },
+  {
+   "id": "pmegp-subsidy-general-urban",
+   "area": "Business loans and schemes",
+   "topic": "pmegp",
+   "statement": "General category applicants setting up a new PMEGP unit in an urban area get a 15% margin money subsidy.",
+   "answer": {
+    "type": "percent",
+    "value": 15,
+    "unit": "percent of project cost"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": true,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PMEGP continuation, 2021-22 to 2025-26",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1829437&reg=48&lang=2",
+    "where": "Release: general category gets 15% urban and 25% rural.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I am a general category man starting a new PMEGP unit in a city. What percent subsidy do I get?",
+    "hi": "मैं जनरल कैटेगरी का पुरुष हूँ और शहर में PMEGP की नई यूनिट शुरू कर रहा हूँ। मुझे कितने प्रतिशत सब्सिडी मिलेगी?",
+    "hinglish": "Main general category ka man hoon aur city mein new PMEGP unit start kar raha hoon. Mujhe kitna percent subsidy milegi?",
+    "roman": "Main samanya varg ka aadmi hoon aur shahar mein PMEGP ki nayi unit shuru kar raha hoon. Mujhe kitne pratishat subsidy milegi?"
+   },
+   "say": {
+    "en": "You get a 15% margin money subsidy.",
+    "hi": "आपको 15% मार्जिन मनी सब्सिडी मिलेगी।",
+    "hinglish": "Aapko 15% margin money subsidy milegi.",
+    "roman": "Aapko 15% margin money subsidy milegi."
+   }
+  },
+  {
+   "id": "pmegp-own-contribution-general",
+   "area": "Business loans and schemes",
+   "topic": "pmegp",
+   "statement": "A general category PMEGP applicant must put in 10% of the project cost from own funds.",
+   "answer": {
+    "type": "percent",
+    "value": 10,
+    "unit": "percent of project cost"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": true,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PMEGP",
+    "publisher": "myScheme, Government of India",
+    "url": "https://myscheme.gov.in/schemes/pmegp",
+    "where": "Subsidy and contribution section: general category own contribution 10% (special category 5%). Guidelines clause 8.1: bank finances 90%.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "As a general category applicant under PMEGP, what percent of project cost must I pay myself?",
+    "hi": "PMEGP में जनरल कैटेगरी के आवेदक के तौर पर, मुझे प्रोजेक्ट लागत का कितने प्रतिशत खुद लगाना होगा?",
+    "hinglish": "PMEGP mein general category applicant ke taur par, project cost ka kitna percent mujhe khud pay karna hoga?",
+    "roman": "PMEGP mein samanya varg ke avedak ko, yaani mujhe, project ki laagat ka kitne pratishat apni jeb se lagana hoga?"
+   },
+   "say": {
+    "en": "You must put in 10% of the project cost from your own funds.",
+    "hi": "आपको प्रोजेक्ट लागत का 10% अपने पैसों से लगाना होगा।",
+    "hinglish": "Aapko project cost ka 10% apne funds se lagana hoga.",
+    "roman": "Aapko project ki laagat ka 10% apne paison se lagana hoga."
+   }
+  },
+  {
+   "id": "pmegp-second-loan-manufacturing",
+   "area": "Business loans and schemes",
+   "topic": "pmegp",
+   "statement": "For upgrading an existing unit, the PMEGP second loan supports manufacturing projects of up to Rs 1 crore.",
+   "answer": {
+    "type": "amount",
+    "value": 10000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Revised PMEGP Scheme Guidelines (07.12.2023)",
+    "publisher": "KVIC, Ministry of MSME",
+    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf",
+    "where": "Clause 3.2 notes: upgradation cap Rs 1.00 crore manufacturing, Rs 25 lakh business/service.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My manufacturing unit did well. What maximum project cost can a second PMEGP loan for upgrading cover?",
+    "hi": "मेरी मैन्युफैक्चरिंग यूनिट अच्छी चली है। अपग्रेड के लिए PMEGP के दूसरे लोन में अधिकतम कितनी प्रोजेक्ट लागत कवर हो सकती है?",
+    "hinglish": "Meri manufacturing unit achhi chali hai. Upgrade ke liye second PMEGP loan maximum kitne project cost ko cover kar sakta hai?",
+    "roman": "Meri saman banane wali unit achhi chali hai. Use badhane ke liye PMEGP ke doosre karz mein zyada se zyada kitni laagat ka project aa sakta hai?"
+   },
+   "say": {
+    "en": "The second PMEGP loan supports upgrade projects of up to ₹1 crore for manufacturing.",
+    "hi": "PMEGP का दूसरा लोन मैन्युफैक्चरिंग यूनिट के ₹1 करोड़ तक के अपग्रेड प्रोजेक्ट के लिए मिलता है।",
+    "hinglish": "Second PMEGP loan manufacturing unit ke ₹1 crore tak ke upgrade project ko support karta hai.",
+    "roman": "PMEGP ka doosra karz saman banane wali unit ke ₹1 crore tak ke project ke liye milta hai."
+   }
+  },
+  {
+   "id": "pmegp-education-class",
+   "area": "Business loans and schemes",
+   "topic": "pmegp",
+   "statement": "Manufacturing projects above Rs 10 lakh under PMEGP require the applicant to have passed at least Class 8.",
+   "answer": {
+    "type": "count",
+    "value": 8,
+    "unit": "school class"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Revised PMEGP Scheme Guidelines (07.12.2023)",
+    "publisher": "KVIC, Ministry of MSME",
+    "url": "https://www.kviconline.gov.in/pmegpeportal/dashboard/notification/Revised_PMEGP_Scheme_Guidelines_07122023_compressed.pdf",
+    "where": "Clause 4.1: at least VIII standard pass for manufacturing above Rs 10 lakh and service above Rs 5 lakh.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "For a Rs 15 lakh PMEGP manufacturing project, what is the minimum school class I must have passed?",
+    "hi": "PMEGP के ₹15 लाख वाले मैन्युफैक्चरिंग प्रोजेक्ट के लिए कम से कम कौन सी कक्षा पास होना ज़रूरी है?",
+    "hinglish": "₹15 lakh ke PMEGP manufacturing project ke liye minimum kaunsi class pass honi chahiye?",
+    "roman": "₹15 lakh ke PMEGP wale saman banane ke project ke liye kam se kam kaun si kaksha pass hona zaroori hai?"
+   },
+   "say": {
+    "en": "You must have passed at least Class 8 for this project.",
+    "hi": "इस प्रोजेक्ट के लिए कम से कम 8वीं कक्षा पास होना ज़रूरी है।",
+    "hinglish": "Is project ke liye kam se kam Class 8 pass hona zaroori hai.",
+    "roman": "Is project ke liye kam se kam 8vi kaksha pass hona zaroori hai."
+   }
+  },
+  {
+   "id": "svanidhi-first-tranche",
+   "area": "Business loans and schemes",
+   "topic": "pm-svanidhi",
+   "statement": "The first PM SVANidhi loan is up to Rs 15,000.",
+   "answer": {
+    "type": "amount",
+    "value": 15000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 10000,
+     "until": "2025-08-26",
+     "note": "old first tranche"
+    }
+   ],
+   "valid_from": "2025-08-27",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Cabinet approves restructuring & extension of PM SVANidhi",
+    "publisher": "Prime Minister's Office",
+    "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-restructuring-extension-of-lending-period-beyond-31-12-2024-of-pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi-scheme/",
+    "where": "Cabinet release of 27 Aug 2025: first tranche raised from Rs 10,000 to Rs 15,000.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I sell vegetables from a cart. How much can I borrow as my first PM SVANidhi loan?",
+    "hi": "ठेले पर सब्ज़ी बेचना मेरा काम है। पहले PM SVANidhi लोन में मुझे कितना मिल सकता है?",
+    "hinglish": "Mera cart pe vegetables sell karne ka kaam hai. First PM SVANidhi loan mein mujhe kitna mil sakta hai?",
+    "roman": "Mera thele par sabzi bechne ka kaam hai. Pehle PM SVANidhi karz mein mujhe kitna paisa mil sakta hai?"
+   },
+   "say": {
+    "en": "Your first PM SVANidhi loan can be up to ₹15,000.",
+    "hi": "पहला PM SVANidhi लोन ₹15,000 तक का मिलता है।",
+    "hinglish": "First PM SVANidhi loan ₹15,000 tak ka milta hai.",
+    "roman": "Pehla PM SVANidhi karz ₹15,000 tak ka milta hai."
+   }
+  },
+  {
+   "id": "svanidhi-second-tranche",
+   "area": "Business loans and schemes",
+   "topic": "pm-svanidhi",
+   "statement": "The second PM SVANidhi loan is up to Rs 25,000.",
+   "answer": {
+    "type": "amount",
+    "value": 25000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 20000,
+     "until": "2025-08-26",
+     "note": "old second tranche"
+    }
+   ],
+   "valid_from": "2025-08-27",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Cabinet approves restructuring & extension of PM SVANidhi",
+    "publisher": "Prime Minister's Office",
+    "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-restructuring-extension-of-lending-period-beyond-31-12-2024-of-pm-street-vendors-atmanirbhar-nidhi-pm-svanidhi-scheme/",
+    "where": "Cabinet release: second tranche raised from Rs 20,000 to Rs 25,000 (third stays Rs 50,000).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I repaid my first PM SVANidhi loan. What is the maximum second loan?",
+    "hi": "मैंने पहला PM SVANidhi लोन चुका दिया है। दूसरा लोन ज़्यादा से ज़्यादा कितने का मिल सकता है?",
+    "hinglish": "Maine pehla PM SVANidhi loan repay kar diya hai. Second loan maximum kitna mil sakta hai?",
+    "roman": "Maine pehla PM SVANidhi karz chuka diya hai. Doosra karz zyada se zyada kitna mil sakta hai?"
+   },
+   "say": {
+    "en": "The second PM SVANidhi loan is up to ₹25,000.",
+    "hi": "दूसरा PM SVANidhi लोन ₹25,000 तक का मिलता है।",
+    "hinglish": "Second PM SVANidhi loan ₹25,000 tak ka milta hai.",
+    "roman": "Doosra PM SVANidhi karz ₹25,000 tak ka milta hai."
+   }
+  },
+  {
+   "id": "svanidhi-interest-subsidy",
+   "area": "Business loans and schemes",
+   "topic": "pm-svanidhi",
+   "statement": "PM SVANidhi gives a 7% per year interest subsidy, credited quarterly.",
+   "answer": {
+    "type": "percent",
+    "value": 7,
+    "unit": "percent per annum"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PM SVANidhi Scheme Guidelines",
+    "publisher": "Ministry of Housing and Urban Affairs",
+    "url": "https://www.mohua.gov.in/static/uploads/2026/01/bde957bc3a87fb001c05ddd09484edda.pdf",
+    "where": "Guidelines: 7% per annum interest subsidy, credited quarterly, available up to 31 March 2033.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What yearly interest subsidy does a street vendor get on a PM SVANidhi loan?",
+    "hi": "PM SVANidhi लोन पर रेहड़ी-पटरी वाले को साल की कितनी ब्याज सब्सिडी मिलती है?",
+    "hinglish": "PM SVANidhi loan par street vendor ko yearly kitni interest subsidy milti hai?",
+    "roman": "PM SVANidhi karz par rehdi wale ko saal mein kitni byaj ki chhoot milti hai?"
+   },
+   "say": {
+    "en": "A street vendor gets a 7% interest subsidy per year, credited every quarter.",
+    "hi": "रेहड़ी-पटरी वाले को साल की 7% ब्याज सब्सिडी मिलती है, जो हर तिमाही खाते में आती है।",
+    "hinglish": "Street vendor ko 7% per year interest subsidy milti hai, jo quarterly credit hoti hai.",
+    "roman": "Rehdi wale ko saal ka 7% byaj subsidy milta hai, jo har teen mahine mein khate mein aata hai."
+   }
+  },
+  {
+   "id": "svanidhi-rupay-card-limit",
+   "area": "Business loans and schemes",
+   "topic": "pm-svanidhi",
+   "statement": "The UPI-linked RuPay credit card under PM SVANidhi can have a limit of up to Rs 30,000.",
+   "answer": {
+    "type": "amount",
+    "value": 30000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2025-08-27",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PM SVANidhi Scheme Guidelines",
+    "publisher": "Ministry of Housing and Urban Affairs",
+    "url": "https://www.mohua.gov.in/static/uploads/2026/01/bde957bc3a87fb001c05ddd09484edda.pdf",
+    "where": "Guidelines: initial limit Rs 10,000, raised gradually to Rs 30,000; requires repayment of the second loan. PIB PRID 2303797 also says up to Rs 30,000.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the highest limit on the PM SVANidhi RuPay credit card for street vendors?",
+    "hi": "रेहड़ी-पटरी वालों के PM SVANidhi RuPay क्रेडिट कार्ड की सबसे ज़्यादा लिमिट कितनी है?",
+    "hinglish": "Street vendors ke PM SVANidhi RuPay credit card ki highest limit kitni hai?",
+    "roman": "Rehdi walon ke PM SVANidhi RuPay credit card ki sabse zyada seema kitni hai?"
+   },
+   "say": {
+    "en": "The PM SVANidhi RuPay credit card can have a limit of up to ₹30,000.",
+    "hi": "PM SVANidhi RuPay क्रेडिट कार्ड की लिमिट ₹30,000 तक हो सकती है।",
+    "hinglish": "PM SVANidhi RuPay credit card ki limit ₹30,000 tak ho sakti hai.",
+    "roman": "PM SVANidhi RuPay credit card ki seema ₹30,000 tak ho sakti hai."
+   }
+  },
+  {
+   "id": "vishwakarma-interest-rate",
+   "area": "Business loans and schemes",
+   "topic": "pm-vishwakarma",
+   "statement": "PM Vishwakarma loans carry a fixed concessional interest rate of 5%.",
+   "answer": {
+    "type": "percent",
+    "value": 5,
+    "unit": "percent per annum"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PM Vishwakarma: Strengthening Traditional Artisans and Craftspeople (16 Sep 2026)",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310717&reg=48&lang=2",
+    "where": "Release: fixed 5% rate, with 8% subvention borne by Government.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I am a tailor. What interest rate will I pay on a PM Vishwakarma loan?",
+    "hi": "मैं दर्ज़ी हूँ। PM विश्वकर्मा लोन पर मुझे कितना ब्याज देना होगा?",
+    "hinglish": "Main tailor hoon. PM Vishwakarma loan par mujhe kitna interest rate pay karna hoga?",
+    "roman": "Main darzi hoon. PM Vishwakarma karz par mujhe kis dar se byaj dena hoga?"
+   },
+   "say": {
+    "en": "PM Vishwakarma loans carry a fixed concessional interest rate of 5%.",
+    "hi": "PM विश्वकर्मा लोन पर 5% की तय रियायती ब्याज दर लगती है।",
+    "hinglish": "PM Vishwakarma loan par 5% ka fixed concessional interest rate lagta hai.",
+    "roman": "PM Vishwakarma karz par 5% ki tay sasti byaj dar lagti hai."
+   }
+  },
+  {
+   "id": "vishwakarma-first-tranche",
+   "area": "Business loans and schemes",
+   "topic": "pm-vishwakarma",
+   "statement": "The first PM Vishwakarma loan tranche is up to Rs 1 lakh with an 18-month tenure.",
+   "answer": {
+    "type": "amount",
+    "value": 100000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "PM Vishwakarma: Strengthening Traditional Artisans and Craftspeople (16 Sep 2026)",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310717&reg=48&lang=2",
+    "where": "Release: up to Rs 3 lakh in two tranches, Rs 1 lakh (18 months) then Rs 2 lakh (30 months).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How much can a carpenter borrow in the first PM Vishwakarma loan instalment?",
+    "hi": "PM विश्वकर्मा लोन की पहली किस्त में एक बढ़ई को कितना लोन मिल सकता है?",
+    "hinglish": "PM Vishwakarma loan ki first instalment mein ek carpenter kitna borrow kar sakta hai?",
+    "roman": "PM Vishwakarma karz ki pehli kist mein ek badhai kitna karz le sakta hai?"
+   },
+   "say": {
+    "en": "The first PM Vishwakarma loan instalment is up to ₹1 lakh.",
+    "hi": "PM विश्वकर्मा लोन की पहली किस्त ₹1 लाख तक की होती है।",
+    "hinglish": "PM Vishwakarma loan ki first instalment ₹1 lakh tak ki hoti hai.",
+    "roman": "PM Vishwakarma karz ki pehli kist ₹1 lakh tak ki hoti hai."
+   }
+  },
+  {
+   "id": "vishwakarma-stipend",
+   "area": "Business loans and schemes",
+   "topic": "pm-vishwakarma",
+   "statement": "PM Vishwakarma trainees get a stipend of Rs 500 per day of training.",
+   "answer": {
+    "type": "amount",
+    "value": 500,
+    "unit": "INR per day"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PM Vishwakarma: Strengthening Traditional Artisans and Craftspeople (16 Sep 2026)",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310717&reg=48&lang=2",
+    "where": "Release: Rs 500 per day during training.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How much stipend per day do I get during PM Vishwakarma skill training?",
+    "hi": "PM विश्वकर्मा की स्किल ट्रेनिंग के दौरान मुझे हर दिन कितना स्टाइपेंड मिलेगा?",
+    "hinglish": "PM Vishwakarma skill training ke dauran mujhe per day kitna stipend milega?",
+    "roman": "PM Vishwakarma ke hunar prashikshan ke samay mujhe har din kitna bhatta milega?"
+   },
+   "say": {
+    "en": "You get a stipend of ₹500 for each day of training.",
+    "hi": "ट्रेनिंग के हर दिन का ₹500 स्टाइपेंड मिलता है।",
+    "hinglish": "Training ke har din ka ₹500 stipend milta hai.",
+    "roman": "Prashikshan ke har din ka ₹500 bhatta milta hai."
+   }
+  },
+  {
+   "id": "vishwakarma-toolkit",
+   "area": "Business loans and schemes",
+   "topic": "pm-vishwakarma",
+   "statement": "PM Vishwakarma gives a toolkit incentive of up to Rs 15,000.",
+   "answer": {
+    "type": "amount",
+    "value": 15000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PM Vishwakarma: Strengthening Traditional Artisans and Craftspeople (16 Sep 2026)",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310717&reg=48&lang=2",
+    "where": "Release: toolkit incentive up to Rs 15,000.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How much money does PM Vishwakarma give a cobbler to buy tools?",
+    "hi": "PM विश्वकर्मा में मोची को औज़ार खरीदने के लिए कितने पैसे मिलते हैं?",
+    "hinglish": "PM Vishwakarma mein cobbler ko tools kharidne ke liye kitna money milta hai?",
+    "roman": "PM Vishwakarma mein mochi ko auzaar kharidne ke liye kitne paise milte hain?"
+   },
+   "say": {
+    "en": "PM Vishwakarma gives a toolkit incentive of up to ₹15,000.",
+    "hi": "PM विश्वकर्मा में औज़ारों के लिए ₹15,000 तक का टूलकिट इंसेंटिव मिलता है।",
+    "hinglish": "PM Vishwakarma mein ₹15,000 tak ka toolkit incentive milta hai.",
+    "roman": "PM Vishwakarma mein auzaaron ke liye ₹15,000 tak ki madad milti hai."
+   }
+  },
+  {
+   "id": "standup-india-max-loan",
+   "area": "Business loans and schemes",
+   "topic": "stand-up-india",
+   "statement": "Stand-Up India offers eligible entrepreneurs loans above Rs 10 lakh and up to Rs 1 crore.",
+   "answer": {
+    "type": "amount",
+    "value": 10000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": true,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Cabinet approves Continuation of Stand-Up India Scheme (11 Nov 2026)",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&reg=48&lang=2",
+    "where": "Release: loans above Rs 10 lakh and up to Rs 1 crore, up to 85% of project cost, for women/SC/ST greenfield enterprises.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I am an SC entrepreneur starting a new business. What is the maximum Stand-Up India loan?",
+    "hi": "मैं SC उद्यमी हूँ और नया बिज़नेस शुरू करना है। स्टैंड-अप इंडिया में ज़्यादा से ज़्यादा कितना लोन मिलता है?",
+    "hinglish": "Main SC entrepreneur hoon aur new business start karna hai. Stand-Up India mein maximum loan kitna hai?",
+    "roman": "Main SC varg se hoon aur naya karobar shuru karna hai. Stand-Up India mein zyada se zyada kitna karz milta hai?"
+   },
+   "say": {
+    "en": "The maximum Stand-Up India loan is ₹1 crore.",
+    "hi": "स्टैंड-अप इंडिया में अधिकतम ₹1 करोड़ का लोन मिलता है।",
+    "hinglish": "Stand-Up India mein maximum ₹1 crore ka loan milta hai.",
+    "roman": "Stand-Up India mein zyada se zyada ₹1 crore ka karz milta hai."
+   }
+  },
+  {
+   "id": "standup-india-open",
+   "area": "Business loans and schemes",
+   "topic": "stand-up-india",
+   "statement": "The Union Cabinet approved continuing Stand-Up India up to 31 March 2031, so it has not been permanently closed.",
+   "answer": {
+    "type": "yesno",
+    "value": "yes",
+    "unit": ""
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2026-11-11",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Cabinet approves Continuation of Stand-Up India Scheme (11 Nov 2026)",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&reg=48&lang=2",
+    "where": "Release of 11 Nov 2026: continuation for five years up to 31.03.2031. A March 2026 AIR report said the earlier phase ended March 2025 and a revamp was being drafted; this approval supersedes it.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "Is the Stand-Up India loan scheme for women, SC and ST entrepreneurs still continuing in 2027?",
+    "hi": "क्या महिलाओं, SC और ST उद्यमियों के लिए स्टैंड-अप इंडिया लोन योजना 2027 में भी चल रही है?",
+    "hinglish": "Kya women, SC aur ST entrepreneurs ke liye Stand-Up India loan scheme 2027 mein abhi bhi chal rahi hai?",
+    "roman": "Kya mahilaon, SC aur ST karobariyon ke liye Stand-Up India karz yojana 2027 mein bhi jari hai?"
+   },
+   "say": {
+    "en": "Yes, the Union Cabinet has approved continuing Stand-Up India up to 31 March 2031.",
+    "hi": "हाँ, केंद्रीय कैबिनेट ने स्टैंड-अप इंडिया को 31 मार्च 2031 तक जारी रखने की मंज़ूरी दी है।",
+    "hinglish": "Haan, Union Cabinet ne Stand-Up India ko 31 March 2031 tak continue karne ki approval di hai.",
+    "roman": "Haan, kendriya cabinet ne Stand-Up India ko 31 March 2031 tak jari rakhne ki manzoori di hai."
+   },
+   "published": "2026-11-11"
+  },
+  {
+   "id": "cgtmse-ceiling",
+   "area": "Business loans and schemes",
+   "topic": "cgtmse",
+   "statement": "The CGTMSE guarantee ceiling per borrower is Rs 10 crore from 1 April 2025.",
+   "answer": {
+    "type": "amount",
+    "value": 100000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 50000000,
+     "until": "2025-03-31",
+     "note": "earlier ceiling"
+    }
+   ],
+   "valid_from": "2025-04-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Credit Guarantee Scheme for Micro and Small Enterprises",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288366&lang=1&reg=6",
+    "where": "Ceiling enhanced from Rs 5 crore to Rs 10 crore with effect from 01.04.2025.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the largest loan amount that can get a CGTMSE collateral-free credit guarantee for a small business?",
+    "hi": "छोटे बिज़नेस को CGTMSE की बिना गिरवी वाली क्रेडिट गारंटी ज़्यादा से ज़्यादा कितनी लोन रकम पर मिल सकती है?",
+    "hinglish": "Small business ke liye CGTMSE collateral-free credit guarantee maximum kitne loan amount par mil sakti hai?",
+    "roman": "Chhote karobar ko CGTMSE ki bina girvi wali karz guarantee zyada se zyada kitni rakam ke karz par mil sakti hai?"
+   },
+   "say": {
+    "en": "The CGTMSE guarantee ceiling per borrower is ₹10 crore.",
+    "hi": "CGTMSE गारंटी की अधिकतम सीमा हर कर्ज़दार के लिए ₹10 करोड़ है।",
+    "hinglish": "CGTMSE guarantee ki ceiling per borrower ₹10 crore hai.",
+    "roman": "CGTMSE guarantee ki upari seema har karz lene wale ke liye ₹10 crore hai."
+   }
+  },
+  {
+   "id": "udyam-fee",
+   "area": "Business loans and schemes",
+   "topic": "udyam",
+   "statement": "Udyam registration is free.",
+   "answer": {
+    "type": "amount",
+    "value": 0,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Udyam Registration Portal",
+    "publisher": "Ministry of MSME",
+    "url": "https://udyamregistration.gov.in/",
+    "where": "Home page: registration is free of cost and paperless; no fee to be paid to anyone.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the government fee for registering my small business on Udyam?",
+    "hi": "Udyam पर मेरा छोटा बिज़नेस रजिस्टर कराने की सरकारी फीस कितनी है?",
+    "hinglish": "Udyam par mera small business register karne ki government fee kitni hai?",
+    "roman": "Udyam par mere chhote karobar ka panjikaran karane ki sarkari fees kitni hai?"
+   },
+   "say": {
+    "en": "Udyam registration is free, so the government fee is ₹0.",
+    "hi": "Udyam रजिस्ट्रेशन मुफ़्त है, सरकारी फीस ₹0 है।",
+    "hinglish": "Udyam registration free hai, government fee ₹0 hai.",
+    "roman": "Udyam panjikaran muft hai, sarkari fees ₹0 hai."
+   }
+  },
+  {
+   "id": "msme-micro-turnover",
+   "area": "Business loans and schemes",
+   "topic": "msme-definition",
+   "statement": "A micro enterprise may have annual turnover of up to Rs 10 crore (with investment up to Rs 2.5 crore).",
+   "answer": {
+    "type": "amount",
+    "value": 100000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 50000000,
+     "until": "2025-03-31",
+     "note": "earlier micro turnover limit"
+    }
+   ],
+   "valid_from": "2025-04-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Investment and turnover limits for classification of all MSMEs to be enhanced",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2098389&reg=48&lang=2",
+    "where": "Figure 1 table: micro turnover limit revised from Rs 5 crore to Rs 10 crore; effective 1 April 2025.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum yearly turnover for my business to still count as a micro enterprise?",
+    "hi": "मेरा बिज़नेस माइक्रो एंटरप्राइज़ गिना जाए, इसके लिए सालाना टर्नओवर ज़्यादा से ज़्यादा कितना हो सकता है?",
+    "hinglish": "Mera business micro enterprise count hota rahe, iske liye maximum yearly turnover kitna ho sakta hai?",
+    "roman": "Mera karobar micro yaani sabse chhota udyam maana jaye, iske liye saal ki bikri zyada se zyada kitni ho sakti hai?"
+   },
+   "say": {
+    "en": "A micro enterprise can have annual turnover of up to ₹10 crore.",
+    "hi": "माइक्रो एंटरप्राइज़ का सालाना टर्नओवर ₹10 करोड़ तक हो सकता है।",
+    "hinglish": "Micro enterprise ka annual turnover ₹10 crore tak ho sakta hai.",
+    "roman": "Micro udyam ki saal ki bikri ₹10 crore tak ho sakti hai."
+   }
+  },
+  {
+   "id": "msme-small-investment",
+   "area": "Business loans and schemes",
+   "topic": "msme-definition",
+   "statement": "A small enterprise may have investment in plant, machinery or equipment of up to Rs 25 crore.",
+   "answer": {
+    "type": "amount",
+    "value": 250000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 100000000,
+     "until": "2025-03-31",
+     "note": "earlier small investment limit"
+    }
+   ],
+   "valid_from": "2025-04-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Investment and turnover limits for classification of all MSMEs to be enhanced",
+    "publisher": "Press Information Bureau",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2098389&reg=48&lang=2",
+    "where": "Figure 1 table: small investment limit revised from Rs 10 crore to Rs 25 crore.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum investment in machinery and equipment for a business to remain a small enterprise?",
+    "hi": "बिज़नेस स्मॉल एंटरप्राइज़ बना रहे, इसके लिए मशीनरी और उपकरण में ज़्यादा से ज़्यादा कितना निवेश हो सकता है?",
+    "hinglish": "Business small enterprise bana rahe, iske liye machinery aur equipment mein maximum investment kitna ho sakta hai?",
+    "roman": "Karobar chhota udyam bana rahe, iske liye machine aur saman mein zyada se zyada kitna paisa laga sakte hain?"
+   },
+   "say": {
+    "en": "A small enterprise can invest up to ₹25 crore in plant, machinery or equipment.",
+    "hi": "स्मॉल एंटरप्राइज़ में प्लांट, मशीनरी या उपकरण पर ₹25 करोड़ तक का निवेश हो सकता है।",
+    "hinglish": "Small enterprise ka plant, machinery ya equipment mein investment ₹25 crore tak ho sakta hai.",
+    "roman": "Chhote udyam mein machine aur saman par ₹25 crore tak ka paisa lag sakta hai."
+   }
+  },
+  {
+   "id": "kcc-effective-rate",
+   "area": "Business loans and schemes",
+   "topic": "kisan-credit-card",
+   "statement": "A short-term KCC crop loan up to Rs 3 lakh carries 7% interest, falling to an effective 4% with prompt repayment.",
+   "answer": {
+    "type": "percent",
+    "value": 4,
+    "unit": "percent per annum"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Strengthening Rural Credit for Inclusive Growth in India (July 2026)",
+    "publisher": "Press Information Bureau",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026716922701.pdf",
+    "where": "MISS section: 7% rate, up to 3% prompt repayment incentive, effective 4%. RBI circular RBI/2025-26/193 (13 Jan 2026) confirms for FY2025-26 with a Rs 3 lakh limit.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I repay my Rs 2 lakh Kisan Credit Card crop loan on time. What effective yearly interest do I pay?",
+    "hi": "अगर मेरा ₹2 लाख का किसान क्रेडिट कार्ड फसल लोन समय पर चुक जाए, तो साल का असल ब्याज कितना लगता है?",
+    "hinglish": "Agar mera ₹2 lakh ka Kisan Credit Card crop loan time pe repay ho, toh effective yearly interest kitna lagta hai?",
+    "roman": "Agar mera ₹2 lakh ka Kisan Credit Card fasal karz samay par chuka diya jaye, to saal ka asal byaj kitna padta hai?"
+   },
+   "say": {
+    "en": "With prompt repayment, your effective interest is 4% per year.",
+    "hi": "समय पर चुकाने पर आपका असल ब्याज साल का 4% पड़ता है।",
+    "hinglish": "Time pe repayment karne par aapka effective interest 4% per year padta hai.",
+    "roman": "Samay par chukane par aapka asal byaj saal ka 4% padta hai."
+   }
+  },
+  {
+   "id": "pm-kisan-instalment",
+   "area": "Business loans and schemes",
+   "topic": "pm-kisan",
+   "statement": "PM-KISAN pays Rs 6,000 a year in three instalments of Rs 2,000.",
+   "answer": {
+    "type": "amount",
+    "value": 2000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PM-KISAN backgrounder",
+    "publisher": "Press Information Bureau",
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2330414",
+    "where": "Backgrounder: Rs 6,000 a year in three equal instalments of Rs 2,000; Cabinet continued the scheme to 2030-31.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How much money comes in each PM-KISAN instalment to an eligible farmer?",
+    "hi": "PM-KISAN की हर किस्त में पात्र किसान को कितने पैसे मिलते हैं?",
+    "hinglish": "PM-KISAN ki har instalment mein eligible farmer ko kitna money milta hai?",
+    "roman": "PM-KISAN ki har kist mein patr kisan ko kitne paise milte hain?"
+   },
+   "say": {
+    "en": "Each PM-KISAN instalment is ₹2,000.",
+    "hi": "PM-KISAN की हर किस्त ₹2,000 की होती है।",
+    "hinglish": "PM-KISAN ki har instalment ₹2,000 ki hoti hai.",
+    "roman": "PM-KISAN ki har kist ₹2,000 ki hoti hai."
+   }
+  },
+  {
+   "id": "pmjjby-premium",
+   "area": "Savings, insurance, pension",
+   "topic": "pmjjby",
+   "statement": "The full yearly PMJJBY premium is Rs 436.",
+   "answer": {
+    "type": "amount",
+    "value": 436,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 330,
+     "until": "2022-05-31",
+     "note": "premium before revision; see https://www.pib.gov.in/PressReleasePage.aspx?PRID=1829772&reg=48&lang=2"
+    }
+   ],
+   "valid_from": "2022-06-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+    "publisher": "Department of Financial Services",
+    "url": "https://financialservices.gov.in/pmjjby",
+    "where": "DFS scheme page: Rs 436 per year per subscriber. PIB PRID 1829772 says it rose from Rs 330 on 1 June 2022.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How much is the full yearly premium for the Pradhan Mantri Jeevan Jyoti Bima Yojana?",
+    "hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना का पूरे साल का प्रीमियम कितना है?",
+    "hinglish": "PM Jeevan Jyoti Bima Yojana ka full yearly premium kitna hai?",
+    "roman": "Pradhan Mantri Jeevan Jyoti Bima Yojana ka poore saal ka premium kitna hota hai?"
+   },
+   "say": {
+    "en": "The full yearly premium for Pradhan Mantri Jeevan Jyoti Bima Yojana is ₹436.",
+    "hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना का पूरे साल का प्रीमियम ₹436 है।",
+    "hinglish": "PMJJBY ka full yearly premium ₹436 hai.",
+    "roman": "Jeevan Jyoti Bima Yojana ka poore saal ka premium ₹436 hai."
+   }
+  },
+  {
+   "id": "pmjjby-prorata-january",
+   "area": "Savings, insurance, pension",
+   "topic": "pmjjby",
+   "statement": "Someone newly enrolling in PMJJBY in January pays a pro-rata premium of Rs 228 for that policy year.",
+   "answer": {
+    "type": "amount",
+    "value": 228,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Three Jan Suraksha schemes complete 11 years",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259251&reg=20&lang=1",
+    "where": "Release lists late-enrolment premiums: Rs 342 (Sep-Nov), Rs 228 (Dec-Feb), Rs 114 (Mar-May).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "If I join the Jeevan Jyoti Bima Yojana for the first time in January, what premium do I pay for this policy year?",
+    "hi": "अगर जीवन ज्योति बीमा योजना में पहली बार जनवरी में जुड़ना हो, तो इस पॉलिसी साल का कितना प्रीमियम देना होगा?",
+    "hinglish": "Agar Jeevan Jyoti Bima Yojana January mein first time join karni ho, toh is policy year ka kitna premium dena hoga?",
+    "roman": "Agar Jeevan Jyoti Bima Yojana mein pehli baar January mein judna ho, toh is policy saal ka kitna premium dena padega?"
+   },
+   "say": {
+    "en": "Joining for the first time in January, you pay a premium of ₹228 for this policy year.",
+    "hi": "जनवरी में पहली बार जुड़ने पर इस पॉलिसी साल का प्रीमियम ₹228 देना होगा।",
+    "hinglish": "January mein first time join karne par is policy year ka premium ₹228 dena hoga.",
+    "roman": "January mein pehli baar judne par is policy saal ka premium ₹228 dena padega."
+   }
+  },
+  {
+   "id": "pmjjby-lien-period",
+   "area": "Savings, insurance, pension",
+   "topic": "pmjjby",
+   "statement": "A new PMJJBY member is not covered for non-accidental death during the first 30 days after enrolment.",
+   "answer": {
+    "type": "days",
+    "value": 30,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+    "publisher": "Department of Financial Services",
+    "url": "https://financialservices.gov.in/pmjjby",
+    "where": "Scheme page: 30-day lien period from enrolment; accidental deaths are covered.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "After joining PMJJBY, for how many days is death from illness not covered?",
+    "hi": "PMJJBY में जुड़ने के बाद कितने दिन तक बीमारी से मौत होने पर कवर नहीं मिलता?",
+    "hinglish": "PMJJBY join karne ke baad kitne days tak illness se death cover nahi hoti?",
+    "roman": "PMJJBY mein judne ke baad kitne din tak bimari se maut hone par beema nahi milta?"
+   },
+   "say": {
+    "en": "Death from illness is not covered for the first 30 days after joining PMJJBY.",
+    "hi": "PMJJBY में जुड़ने के बाद पहले 30 दिन तक बीमारी से हुई मौत कवर नहीं होती।",
+    "hinglish": "PMJJBY join karne ke baad pehle 30 days tak illness se death cover nahi hoti.",
+    "roman": "PMJJBY mein judne ke baad pehle 30 din tak bimari se hui maut par beema nahi milta."
+   },
+   "older": [
+    {
+     "value": 45,
+     "source": "RBI notification 10469: 45 days from 1 June 2016"
+    }
+   ]
+  },
+  {
+   "id": "pmjjby-max-entry-age",
+   "area": "Savings, insurance, pension",
+   "topic": "pmjjby",
+   "statement": "The maximum age to join PMJJBY is 50 years.",
+   "answer": {
+    "type": "age",
+    "value": 50,
+    "unit": "years"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+    "publisher": "Department of Financial Services",
+    "url": "https://financialservices.gov.in/pmjjby",
+    "where": "Scheme page: entry age 18 to 50; cover can continue to 55 with annual renewal.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the oldest age at which I can newly join the Jeevan Jyoti Bima Yojana?",
+    "hi": "जीवन ज्योति बीमा योजना में ज़्यादा से ज़्यादा किस उम्र तक नए सिरे से जुड़ सकते हैं?",
+    "hinglish": "Jeevan Jyoti Bima Yojana newly join karne ki maximum age kya hai?",
+    "roman": "Jeevan Jyoti Bima Yojana mein zyada se zyada kis umar tak naye sire se jud sakte hain?"
+   },
+   "say": {
+    "en": "The maximum age to newly join the Jeevan Jyoti Bima Yojana is 50 years.",
+    "hi": "जीवन ज्योति बीमा योजना में नए सिरे से जुड़ने की अधिकतम उम्र 50 साल है।",
+    "hinglish": "Jeevan Jyoti Bima Yojana newly join karne ki maximum age 50 years hai.",
+    "roman": "Jeevan Jyoti Bima Yojana mein naye sire se judne ki sabse zyada umar 50 saal hai."
+   }
+  },
+  {
+   "id": "pmsby-premium",
+   "area": "Savings, insurance, pension",
+   "topic": "pmsby",
+   "statement": "The PMSBY premium is Rs 20 a year.",
+   "answer": {
+    "type": "amount",
+    "value": 20,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 12,
+     "until": "2022-05-31",
+     "note": "premium before revision"
+    }
+   ],
+   "valid_from": "2022-06-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Revision of premium rates of PMJJBY and PMSBY w.e.f. 1 June 2022",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1829772&reg=48&lang=2",
+    "where": "Release: PMSBY premium revised from Rs 12 to Rs 20 from 1 June 2022.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the yearly premium for the Pradhan Mantri Suraksha Bima Yojana accident cover?",
+    "hi": "प्रधानमंत्री सुरक्षा बीमा योजना के दुर्घटना बीमा का साल का प्रीमियम कितना है?",
+    "hinglish": "PM Suraksha Bima Yojana ke accident cover ka yearly premium kitna hai?",
+    "roman": "Pradhan Mantri Suraksha Bima Yojana ke durghatna beema ka saal ka premium kitna hai?"
+   },
+   "say": {
+    "en": "The yearly premium for the Pradhan Mantri Suraksha Bima Yojana accident cover is ₹20.",
+    "hi": "प्रधानमंत्री सुरक्षा बीमा योजना का साल का प्रीमियम ₹20 है।",
+    "hinglish": "PM Suraksha Bima Yojana ka yearly premium ₹20 hai.",
+    "roman": "Pradhan Mantri Suraksha Bima Yojana ka saal ka premium ₹20 hai."
+   }
+  },
+  {
+   "id": "pmsby-partial-disability",
+   "area": "Savings, insurance, pension",
+   "topic": "pmsby",
+   "statement": "PMSBY pays Rs 1 lakh for the total loss of one eye or of one hand or foot in an accident.",
+   "answer": {
+    "type": "amount",
+    "value": 100000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Three Jan Suraksha schemes complete 11 years",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259251&reg=20&lang=1",
+    "where": "Release: Rs 1 lakh for loss of one eye or one hand or foot; Rs 2 lakh for death or total disability.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "Under PMSBY, how much is paid if an accident makes me permanently lose sight in one eye only?",
+    "hi": "PMSBY में अगर दुर्घटना से सिर्फ़ एक आँख की रोशनी हमेशा के लिए चली जाए, तो कितना पैसा मिलता है?",
+    "hinglish": "PMSBY mein agar accident se sirf ek eye ki sight permanently chali jaye, toh kitna payment milta hai?",
+    "roman": "PMSBY mein agar durghatna se sirf ek aankh ki roshni hamesha ke liye chali jaye, toh kitna paisa milta hai?"
+   },
+   "say": {
+    "en": "PMSBY pays ₹1 lakh if an accident permanently takes away sight in one eye.",
+    "hi": "PMSBY में दुर्घटना से एक आँख की रोशनी हमेशा के लिए जाने पर ₹1 लाख मिलते हैं।",
+    "hinglish": "PMSBY mein accident se ek eye ki sight permanently jaane par ₹1 lakh milte hain.",
+    "roman": "PMSBY mein durghatna se ek aankh ki roshni hamesha ke liye jaane par ₹1 lakh milte hain."
+   }
+  },
+  {
+   "id": "apy-max-entry-age",
+   "area": "Savings, insurance, pension",
+   "topic": "apy",
+   "statement": "The maximum age to join Atal Pension Yojana is 40 years.",
+   "answer": {
+    "type": "age",
+    "value": 40,
+    "unit": "years"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Three Jan Suraksha schemes complete 11 years",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259251&reg=20&lang=1",
+    "where": "Release: entry age 18 to 40 years.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum age at which I can join Atal Pension Yojana?",
+    "hi": "अटल पेंशन योजना में ज़्यादा से ज़्यादा किस उम्र तक जुड़ सकते हैं?",
+    "hinglish": "Atal Pension Yojana join karne ki maximum age kya hai?",
+    "roman": "Atal Pension Yojana mein zyada se zyada kis umar tak jud sakte hain?"
+   },
+   "say": {
+    "en": "The maximum age to join Atal Pension Yojana is 40 years.",
+    "hi": "अटल पेंशन योजना में जुड़ने की अधिकतम उम्र 40 साल है।",
+    "hinglish": "Atal Pension Yojana join karne ki maximum age 40 years hai.",
+    "roman": "Atal Pension Yojana mein judne ki sabse zyada umar 40 saal hai."
+   }
+  },
+  {
+   "id": "apy-max-pension",
+   "area": "Savings, insurance, pension",
+   "topic": "apy",
+   "statement": "The highest guaranteed pension under Atal Pension Yojana is Rs 5,000 a month from age 60.",
+   "answer": {
+    "type": "amount",
+    "value": 5000,
+    "unit": "INR per month"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Three Jan Suraksha schemes complete 11 years",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259251&reg=20&lang=1",
+    "where": "Release: pension slabs Rs 1,000 to Rs 5,000 per month starting at 60.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the biggest monthly pension I can choose under Atal Pension Yojana?",
+    "hi": "अटल पेंशन योजना में हर महीने की सबसे बड़ी कितनी पेंशन चुन सकते हैं?",
+    "hinglish": "Atal Pension Yojana mein maximum monthly pension kitni choose kar sakte hain?",
+    "roman": "Atal Pension Yojana mein har mahine ki sabse badi kitni pension chun sakte hain?"
+   },
+   "say": {
+    "en": "The biggest pension you can choose under Atal Pension Yojana is ₹5,000 a month.",
+    "hi": "अटल पेंशन योजना में सबसे ज़्यादा ₹5,000 महीने की पेंशन चुन सकते हैं।",
+    "hinglish": "Atal Pension Yojana mein maximum ₹5,000 per month ki pension choose kar sakte hain.",
+    "roman": "Atal Pension Yojana mein sabse zyada ₹5,000 mahine ki pension chun sakte hain."
+   }
+  },
+  {
+   "id": "apy-income-taxpayer",
+   "area": "Savings, insurance, pension",
+   "topic": "apy",
+   "statement": "An income-tax payer cannot newly join Atal Pension Yojana.",
+   "answer": {
+    "type": "yesno",
+    "value": "no",
+    "unit": ""
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": "yes",
+     "until": "2022-09-30",
+     "note": "taxpayers could join before this"
+    }
+   ],
+   "valid_from": "2022-10-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PIB explainer on Atal Pension Yojana (May 2025)",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551701.pdf",
+    "where": "PIB explainer: income taxpayers not eligible from 1 October 2022; May 2026 release (PRID 2259251) repeats that only non-taxpayers can join.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I pay income tax. Can I open a new Atal Pension Yojana account today?",
+    "hi": "मुझ पर इनकम टैक्स लगता है। क्या आज अटल पेंशन योजना का नया खाता खुल सकता है?",
+    "hinglish": "Mera income tax katta hai. Kya aaj new Atal Pension Yojana account open ho sakta hai?",
+    "roman": "Mera income tax katta hai. Kya aaj Atal Pension Yojana ka naya khata khul sakta hai?"
+   },
+   "say": {
+    "en": "No, an income-tax payer cannot open a new Atal Pension Yojana account.",
+    "hi": "नहीं, इनकम टैक्स भरने वाले लोग अटल पेंशन योजना का नया खाता नहीं खोल सकते।",
+    "hinglish": "Nahi, income tax pay karne wale naya Atal Pension Yojana account open nahi kar sakte.",
+    "roman": "Nahi, income tax bharne wale log Atal Pension Yojana ka naya khata nahi khol sakte."
+   }
+  },
+  {
+   "id": "jandhan-overdraft-limit",
+   "area": "Savings, insurance, pension",
+   "topic": "jan-dhan",
+   "statement": "The maximum overdraft on a Jan Dhan account is Rs 10,000.",
+   "answer": {
+    "type": "amount",
+    "value": 10000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 5000,
+     "until": "2018-08-28",
+     "note": "original limit"
+    }
+   ],
+   "valid_from": "2018-08-28",
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "PMJDY completes nine years",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1952793",
+    "where": "Release: overdraft limit doubled from Rs 5,000 to Rs 10,000 when PMJDY was extended beyond 28 August 2018. The August 2026 PIB document still states Rs 10,000.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum overdraft I can get on my Jan Dhan account?",
+    "hi": "मेरे जन धन खाते पर ज़्यादा से ज़्यादा कितना ओवरड्राफ्ट मिल सकता है?",
+    "hinglish": "Mere Jan Dhan account par maximum kitna overdraft mil sakta hai?",
+    "roman": "Mere Jan Dhan khate par zyada se zyada kitna overdraft mil sakta hai?"
+   },
+   "say": {
+    "en": "The maximum overdraft on a Jan Dhan account is ₹10,000.",
+    "hi": "जन धन खाते पर ज़्यादा से ज़्यादा ₹10,000 का ओवरड्राफ्ट मिल सकता है।",
+    "hinglish": "Jan Dhan account par maximum ₹10,000 ka overdraft mil sakta hai.",
+    "roman": "Jan Dhan khate par zyada se zyada ₹10,000 ka overdraft mil sakta hai."
+   }
+  },
+  {
+   "id": "jandhan-rupay-accident-cover",
+   "area": "Savings, insurance, pension",
+   "topic": "jan-dhan",
+   "statement": "RuPay cards on Jan Dhan accounts opened after 28 August 2018 carry Rs 2 lakh accident insurance.",
+   "answer": {
+    "type": "amount",
+    "value": 200000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 100000,
+     "until": "2018-08-28",
+     "note": "accounts opened up to this date"
+    }
+   ],
+   "valid_from": "2018-08-28",
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PMJDY completes nine years",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1952793",
+    "where": "Release: cover raised from Rs 1 lakh to Rs 2 lakh for accounts opened after 28.8.2018; repeated in the August 2026 PIB document (https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9716_20260827_14055201.pdf).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I opened my Jan Dhan account in 2024. How much accident insurance comes with its RuPay card?",
+    "hi": "मेरा जन धन खाता 2024 में खुला था। उसके RuPay कार्ड के साथ कितना दुर्घटना बीमा मिलता है?",
+    "hinglish": "Mera Jan Dhan account 2024 mein open hua tha. Uske RuPay card ke saath kitna accident insurance milta hai?",
+    "roman": "Mera Jan Dhan khata 2024 mein khula tha. Uske RuPay card ke saath kitna durghatna beema milta hai?"
+   },
+   "say": {
+    "en": "The RuPay card on your Jan Dhan account carries ₹2 lakh of accident insurance.",
+    "hi": "आपके जन धन खाते के RuPay कार्ड के साथ ₹2 लाख का दुर्घटना बीमा मिलता है।",
+    "hinglish": "Aapke Jan Dhan account ke RuPay card ke saath ₹2 lakh ka accident insurance milta hai.",
+    "roman": "Aapke Jan Dhan khate ke RuPay card ke saath ₹2 lakh ka durghatna beema milta hai."
+   }
+  },
+  {
+   "id": "ssy-max-yearly-deposit",
+   "area": "Savings, insurance, pension",
+   "topic": "sukanya-samriddhi",
+   "statement": "The maximum deposit in a Sukanya Samriddhi account is Rs 1.5 lakh per financial year.",
+   "answer": {
+    "type": "amount",
+    "value": 150000,
+    "unit": "INR per financial year"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "PIB document on Sukanya Samriddhi Yojana (January 2026)",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026121762801.pdf",
+    "where": "Document: minimum Rs 250 and maximum Rs 1,50,000 in a financial year; excess earns no interest.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the most I can deposit in my daughter's Sukanya Samriddhi account in one financial year?",
+    "hi": "बेटी के सुकन्या समृद्धि खाते में एक वित्त वर्ष में ज़्यादा से ज़्यादा कितना जमा कर सकते हैं?",
+    "hinglish": "Beti ke Sukanya Samriddhi account mein ek financial year mein maximum kitna deposit kar sakte hain?",
+    "roman": "Beti ke Sukanya Samriddhi khate mein ek vitt varsh mein zyada se zyada kitna paisa jama kar sakte hain?"
+   },
+   "say": {
+    "en": "You can deposit at most ₹1.5 lakh per financial year in a Sukanya Samriddhi account.",
+    "hi": "सुकन्या समृद्धि खाते में एक वित्त वर्ष में ज़्यादा से ज़्यादा ₹1.5 लाख जमा कर सकते हैं।",
+    "hinglish": "Sukanya Samriddhi account mein ek financial year mein maximum ₹1.5 lakh deposit kar sakte hain.",
+    "roman": "Sukanya Samriddhi khate mein ek vitt varsh mein zyada se zyada ₹1.5 lakh jama kar sakte hain."
+   }
+  },
+  {
+   "id": "ssy-max-opening-age",
+   "area": "Savings, insurance, pension",
+   "topic": "sukanya-samriddhi",
+   "statement": "A Sukanya Samriddhi account can be opened only until the girl turns 10.",
+   "answer": {
+    "type": "age",
+    "value": 10,
+    "unit": "years"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "PIB document on Sukanya Samriddhi Yojana (January 2026)",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026121762801.pdf",
+    "where": "Document: account can be opened from birth until the girl attains 10 years.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "Up to what age of my daughter can I open a Sukanya Samriddhi account for her?",
+    "hi": "बेटी की किस उम्र तक उसका सुकन्या समृद्धि खाता खुलवा सकते हैं?",
+    "hinglish": "Beti ki kis age tak uska Sukanya Samriddhi account open kar sakte hain?",
+    "roman": "Beti ki kis umar tak uska Sukanya Samriddhi khata khulwa sakte hain?"
+   },
+   "say": {
+    "en": "You can open a Sukanya Samriddhi account only until your daughter turns 10 years old.",
+    "hi": "बेटी के 10 साल की होने तक ही सुकन्या समृद्धि खाता खुल सकता है।",
+    "hinglish": "Beti ke 10 years ki hone tak hi Sukanya Samriddhi account open ho sakta hai.",
+    "roman": "Beti ke 10 saal ki hone tak hi Sukanya Samriddhi khata khul sakta hai."
+   }
+  },
+  {
+   "id": "ssy-deposit-years",
+   "area": "Savings, insurance, pension",
+   "topic": "sukanya-samriddhi",
+   "statement": "Deposits in a Sukanya Samriddhi account are made for up to 15 years from opening.",
+   "answer": {
+    "type": "years",
+    "value": 15,
+    "unit": "years"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "PIB document on Sukanya Samriddhi Yojana (January 2026)",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026121762801.pdf",
+    "where": "Document: deposits allowed up to 15 years from opening; maturity is at 21 years.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "For how many years after opening a Sukanya Samriddhi account can I keep depositing money?",
+    "hi": "सुकन्या समृद्धि खाता खुलने के बाद कितने साल तक उसमें पैसा जमा कर सकते हैं?",
+    "hinglish": "Sukanya Samriddhi account open hone ke baad kitne years tak paisa deposit kar sakte hain?",
+    "roman": "Sukanya Samriddhi khata khulne ke baad kitne saal tak usmein paisa jama kar sakte hain?"
+   },
+   "say": {
+    "en": "You can keep depositing for up to 15 years after opening the account.",
+    "hi": "खाता खुलने के बाद 15 साल तक पैसा जमा कर सकते हैं।",
+    "hinglish": "Account open hone ke baad 15 years tak paisa deposit kar sakte hain.",
+    "roman": "Khata khulne ke baad 15 saal tak paisa jama kar sakte hain."
+   }
+  },
+  {
+   "id": "ppf-max-yearly-deposit",
+   "area": "Savings, insurance, pension",
+   "topic": "ppf",
+   "statement": "The maximum PPF deposit is Rs 1.5 lakh in a financial year.",
+   "answer": {
+    "type": "amount",
+    "value": 150000,
+    "unit": "INR per financial year"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Public Provident Fund Account",
+    "publisher": "National Savings Institute, Ministry of Finance",
+    "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55",
+    "where": "NSI PPF page: minimum Rs 500, maximum Rs 1,50,000 per financial year.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum I can put into my PPF account in one financial year?",
+    "hi": "मेरे PPF खाते में एक वित्त वर्ष में ज़्यादा से ज़्यादा कितना पैसा डाल सकते हैं?",
+    "hinglish": "Mere PPF account mein ek financial year mein maximum kitna paisa daal sakte hain?",
+    "roman": "Mere PPF khate mein ek vitt varsh mein zyada se zyada kitna paisa daal sakte hain?"
+   },
+   "say": {
+    "en": "The maximum PPF deposit in one financial year is ₹1.5 lakh.",
+    "hi": "PPF खाते में एक वित्त वर्ष में ज़्यादा से ज़्यादा ₹1.5 लाख डाल सकते हैं।",
+    "hinglish": "PPF account mein ek financial year mein maximum ₹1.5 lakh daal sakte hain.",
+    "roman": "PPF khate mein ek vitt varsh mein zyada se zyada ₹1.5 lakh daal sakte hain."
+   }
+  },
+  {
+   "id": "scss-max-deposit",
+   "area": "Savings, insurance, pension",
+   "topic": "scss",
+   "statement": "The maximum deposit under the Senior Citizens' Savings Scheme is Rs 30 lakh.",
+   "answer": {
+    "type": "amount",
+    "value": 3000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 1500000,
+     "until": "2023-03-31",
+     "note": "earlier ceiling"
+    }
+   ],
+   "valid_from": "2023-04-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Senior Citizens' Savings Scheme",
+    "publisher": "National Savings Institute, Ministry of Finance",
+    "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=62",
+    "where": "NSI page: maximum Rs 30 lakh. PIB PRID 1912742: raised from Rs 15 lakh to Rs 30 lakh from 1 April 2023.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I am 65. What is the maximum total I can deposit in the Senior Citizens' Savings Scheme?",
+    "hi": "मेरी उम्र 65 साल है। सीनियर सिटीज़न सेविंग्स स्कीम में कुल ज़्यादा से ज़्यादा कितना जमा हो सकता है?",
+    "hinglish": "Meri age 65 hai. Senior Citizens' Savings Scheme mein total maximum kitna deposit kar sakte hain?",
+    "roman": "Meri umar 65 saal hai. Senior Citizens' Savings Scheme mein kul zyada se zyada kitna paisa jama ho sakta hai?"
+   },
+   "say": {
+    "en": "The maximum total deposit in the Senior Citizens' Savings Scheme is ₹30 lakh.",
+    "hi": "सीनियर सिटीज़न सेविंग्स स्कीम में कुल ज़्यादा से ज़्यादा ₹30 लाख जमा कर सकते हैं।",
+    "hinglish": "Senior Citizens' Savings Scheme mein total maximum ₹30 lakh deposit kar sakte hain.",
+    "roman": "Senior Citizens' Savings Scheme mein kul zyada se zyada ₹30 lakh jama kar sakte hain."
+   }
+  },
+  {
+   "id": "pomis-single-limit",
+   "area": "Savings, insurance, pension",
+   "topic": "post-office-mis",
+   "statement": "The maximum in a single Post Office Monthly Income Scheme account is Rs 9 lakh.",
+   "answer": {
+    "type": "amount",
+    "value": 900000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 450000,
+     "until": "2023-03-31",
+     "note": "earlier single limit"
+    }
+   ],
+   "valid_from": "2023-04-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Monthly Income Account Scheme",
+    "publisher": "National Savings Institute, Ministry of Finance",
+    "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=57",
+    "where": "NSI page: Rs 9 lakh single. PIB PRID 1912742: raised from Rs 4.5 lakh from 1 April 2023.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum I can invest in a single-holder Post Office Monthly Income Scheme account?",
+    "hi": "पोस्ट ऑफिस मंथली इनकम स्कीम के सिंगल खाते में ज़्यादा से ज़्यादा कितना पैसा लगा सकते हैं?",
+    "hinglish": "Post Office Monthly Income Scheme ke single account mein maximum kitna invest kar sakte hain?",
+    "roman": "Post Office Monthly Income Scheme ke akele wale khate mein zyada se zyada kitna paisa laga sakte hain?"
+   },
+   "say": {
+    "en": "A single-holder Post Office Monthly Income Scheme account allows at most ₹9 lakh.",
+    "hi": "पोस्ट ऑफिस मंथली इनकम स्कीम के सिंगल खाते में ज़्यादा से ज़्यादा ₹9 लाख लगा सकते हैं।",
+    "hinglish": "Post Office Monthly Income Scheme ke single account mein maximum ₹9 lakh invest kar sakte hain.",
+    "roman": "Post Office Monthly Income Scheme ke akele wale khate mein zyada se zyada ₹9 lakh laga sakte hain."
+   }
+  },
+  {
+   "id": "pomis-joint-limit",
+   "area": "Savings, insurance, pension",
+   "topic": "post-office-mis",
+   "statement": "The maximum in a joint Post Office Monthly Income Scheme account is Rs 15 lakh.",
+   "answer": {
+    "type": "amount",
+    "value": 1500000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 900000,
+     "until": "2023-03-31",
+     "note": "earlier joint limit"
+    }
+   ],
+   "valid_from": "2023-04-01",
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Monthly Income Account Scheme",
+    "publisher": "National Savings Institute, Ministry of Finance",
+    "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=57",
+    "where": "NSI page: Rs 15 lakh joint. PIB PRID 1912742: raised from Rs 9 lakh from 1 April 2023.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum my spouse and I can invest in a joint Post Office Monthly Income Scheme account?",
+    "hi": "पोस्ट ऑफिस मंथली इनकम स्कीम के जॉइंट खाते में हम पति-पत्नी ज़्यादा से ज़्यादा कितना पैसा लगा सकते हैं?",
+    "hinglish": "Post Office Monthly Income Scheme ke joint account mein hum husband-wife maximum kitna invest kar sakte hain?",
+    "roman": "Post Office Monthly Income Scheme ke saanjhe khate mein hum pati-patni zyada se zyada kitna paisa laga sakte hain?"
+   },
+   "say": {
+    "en": "A joint Post Office Monthly Income Scheme account allows at most ₹15 lakh.",
+    "hi": "पोस्ट ऑफिस मंथली इनकम स्कीम के जॉइंट खाते में ज़्यादा से ज़्यादा ₹15 लाख लगा सकते हैं।",
+    "hinglish": "Post Office Monthly Income Scheme ke joint account mein maximum ₹15 lakh invest kar sakte hain.",
+    "roman": "Post Office Monthly Income Scheme ke saanjhe khate mein zyada se zyada ₹15 lakh laga sakte hain."
+   }
+  },
+  {
+   "id": "mssc-closed",
+   "area": "Savings, insurance, pension",
+   "topic": "mahila-samman",
+   "statement": "A new Mahila Samman Savings Certificate can no longer be opened; the last date was 31 March 2025.",
+   "answer": {
+    "type": "yesno",
+    "value": "no",
+    "unit": ""
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": "yes",
+     "until": "2025-03-31",
+     "note": "window was open"
+    }
+   ],
+   "valid_from": "2025-04-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Mahila Samman Savings Certificate",
+    "publisher": "myScheme, Government of India",
+    "url": "https://www.myscheme.gov.in/schemes/mssc",
+    "where": "myScheme gives 31 March 2025 as the last date to open; PIB PRID 1912742 also says the scheme was valid until that date. No extension found in search.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "Can I open a new Mahila Samman Savings Certificate at the post office today?",
+    "hi": "क्या आज पोस्ट ऑफिस में नया महिला सम्मान बचत प्रमाणपत्र खुलवा सकते हैं?",
+    "hinglish": "Kya aaj post office mein naya Mahila Samman Savings Certificate open kar sakte hain?",
+    "roman": "Kya aaj post office mein naya Mahila Samman Savings Certificate khulwa sakte hain?"
+   },
+   "say": {
+    "en": "No, a new Mahila Samman Savings Certificate can no longer be opened.",
+    "hi": "नहीं, अब नया महिला सम्मान बचत प्रमाणपत्र नहीं खुलवाया जा सकता।",
+    "hinglish": "Nahi, ab naya Mahila Samman Savings Certificate open nahi ho sakta.",
+    "roman": "Nahi, ab naya Mahila Samman Savings Certificate nahi khulwaya ja sakta."
+   }
+  },
+  {
+   "id": "dicgc-cover",
+   "area": "Savings, insurance, pension",
+   "topic": "deposit-insurance",
+   "statement": "Deposit insurance covers up to Rs 5 lakh per depositor per bank.",
+   "answer": {
+    "type": "amount",
+    "value": 500000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 100000,
+     "until": "2020-02-03",
+     "note": "earlier cover"
+    }
+   ],
+   "valid_from": "2020-02-04",
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "DICGC Annual Report 2025-26",
+    "publisher": "DICGC",
+    "url": "https://www.dicgc.org.in/sites/default/files/2026-10/dicgc-annual-report-2025-26-english-version-compressed.pdf",
+    "where": "Annual report: cover Rs 5 lakh effective 4 February 2020; scope and limit unchanged during 2025-26. PIB PRID 1849973: raised from Rs 1 lakh.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "If my bank fails, what is the maximum of my deposits there that is insured?",
+    "hi": "अगर मेरा बैंक डूब जाए, तो वहाँ जमा मेरे पैसे में से ज़्यादा से ज़्यादा कितने का बीमा होता है?",
+    "hinglish": "Agar mera bank fail ho jaye, toh wahan ke deposits mein se maximum kitna amount insured hai?",
+    "roman": "Agar mera bank doob jaye, toh wahan jama mere paise mein se zyada se zyada kitne ka beema hota hai?"
+   },
+   "say": {
+    "en": "Your deposits in a bank are insured up to ₹5 lakh.",
+    "hi": "एक बैंक में आपकी जमा रकम पर ज़्यादा से ज़्यादा ₹5 लाख तक का बीमा होता है।",
+    "hinglish": "Ek bank mein aapke deposits maximum ₹5 lakh tak insured hote hain.",
+    "roman": "Ek bank mein aapke jama paise par zyada se zyada ₹5 lakh tak ka beema hota hai."
+   }
+  },
+  {
+   "id": "dicgc-interim-payment-days",
+   "area": "Savings, insurance, pension",
+   "topic": "deposit-insurance",
+   "statement": "When a bank is placed under All-Inclusive Directions, DICGC must pay insured depositors within 90 days.",
+   "answer": {
+    "type": "days",
+    "value": 90,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Measures to protect the interest of investors/account holders",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1849973&reg=48&lang=2",
+    "where": "Release: under Section 18A, DICGC makes interim payment up to Rs 5 lakh within 90 days of imposition of the directions.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "RBI has frozen withdrawals at my bank. Within how many days should I get my insured deposit money?",
+    "hi": "RBI ने मेरे बैंक से पैसे निकालने पर रोक लगा दी है। मेरा बीमा वाला जमा पैसा कितने दिन के अंदर मिल जाना चाहिए?",
+    "hinglish": "RBI ne mere bank mein withdrawals freeze kar diye hain. Mera insured deposit money kitne days ke andar milna chahiye?",
+    "roman": "RBI ne mere bank se paisa nikalne par rok laga di hai. Mera beema wala jama paisa kitne din ke andar mil jana chahiye?"
+   },
+   "say": {
+    "en": "You should receive your insured deposit money within 90 days.",
+    "hi": "आपको बीमा वाला जमा पैसा 90 दिन के अंदर मिल जाना चाहिए।",
+    "hinglish": "Aapko insured deposit money 90 days ke andar mil jana chahiye.",
+    "roman": "Aapko beema wala jama paisa 90 din ke andar mil jana chahiye."
+   }
+  },
+  {
+   "id": "pmjay-family-cover",
+   "area": "Savings, insurance, pension",
+   "topic": "ayushman-bharat",
+   "statement": "AB PM-JAY covers Rs 5 lakh per family per year for secondary and tertiary hospitalisation.",
+   "answer": {
+    "type": "amount",
+    "value": 500000,
+    "unit": "INR per family per year"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Cabinet approves health coverage for all citizens aged 70 and above",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2053881&lang=2&reg=48",
+    "where": "Release: Rs 5 lakh per family per year.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How much hospital treatment cover does my family get each year under the basic Ayushman Bharat PM-JAY?",
+    "hi": "बेसिक आयुष्मान भारत PM-JAY में मेरे परिवार को हर साल अस्पताल के इलाज का कितना कवर मिलता है?",
+    "hinglish": "Basic Ayushman Bharat PM-JAY mein meri family ko har saal hospital treatment ka kitna cover milta hai?",
+    "roman": "Basic Ayushman Bharat PM-JAY mein mere parivar ko har saal aspatal ke ilaj ka kitna beema milta hai?"
+   },
+   "say": {
+    "en": "Basic Ayushman Bharat PM-JAY covers your family for up to ₹5 lakh of hospital treatment each year.",
+    "hi": "बेसिक आयुष्मान भारत PM-JAY में हर परिवार को साल का ₹5 लाख तक का कवर मिलता है।",
+    "hinglish": "Basic Ayushman Bharat PM-JAY mein har family ko per year ₹5 lakh tak ka cover milta hai.",
+    "roman": "Basic Ayushman Bharat PM-JAY mein har parivar ko saal ka ₹5 lakh tak ka beema milta hai."
+   }
+  },
+  {
+   "id": "pmjay-senior-age",
+   "area": "Savings, insurance, pension",
+   "topic": "ayushman-bharat",
+   "statement": "Every citizen aged 70 or above is eligible for Ayushman Bharat PM-JAY cover regardless of income.",
+   "answer": {
+    "type": "age",
+    "value": 70,
+    "unit": "years"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2024-09-11",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Cabinet approves health coverage for all citizens aged 70 and above",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2053881&lang=2&reg=48",
+    "where": "Release: all senior citizens aged 70 and above irrespective of income; Rajya Sabha reply of 29 December 2026 (PRID 2356412) confirms the 70+ cover operates.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "From what age can I get Ayushman Bharat health cover regardless of my income?",
+    "hi": "किस उम्र से कमाई चाहे जितनी हो, आयुष्मान भारत का हेल्थ कवर मिल सकता है?",
+    "hinglish": "Kis age se income chahe jo bhi ho, Ayushman Bharat health cover mil sakta hai?",
+    "roman": "Kis umar se kamai chahe jitni ho, Ayushman Bharat ka swasthya beema mil sakta hai?"
+   },
+   "say": {
+    "en": "From age 70 you can get Ayushman Bharat health cover regardless of your income.",
+    "hi": "70 साल या उससे ज़्यादा उम्र पर कमाई चाहे जितनी हो, आयुष्मान भारत कवर मिल सकता है।",
+    "hinglish": "70 years ya usse zyada age par, income chahe jo ho, Ayushman Bharat cover mil sakta hai.",
+    "roman": "70 saal ya usse zyada umar par, kamai chahe jitni ho, Ayushman Bharat beema mil sakta hai."
+   }
+  },
+  {
+   "id": "gst-individual-insurance",
+   "area": "Savings, insurance, pension",
+   "topic": "gst-insurance",
+   "statement": "GST on individual life and health insurance premiums is zero.",
+   "answer": {
+    "type": "percent",
+    "value": 0,
+    "unit": "percent"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 18,
+     "until": "2025-09-21",
+     "note": "earlier GST rate"
+    }
+   ],
+   "valid_from": "2025-09-22",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "Insurance for All: Expanding Coverage, Strengthening Social Security",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2254950&reg=3&lang=1",
+    "where": "Document: from 22 September 2025 individual life and health insurance (including family floaters) are GST exempt, removing the earlier 18%.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What GST rate applies now on the premium of my individual health insurance policy?",
+    "hi": "मेरी individual health insurance पॉलिसी के प्रीमियम पर अभी कितने प्रतिशत GST लगता है?",
+    "hinglish": "Meri individual health insurance policy ke premium par abhi kya GST rate lagta hai?",
+    "roman": "Meri akele wali swasthya beema policy ke premium par abhi kitna GST lagta hai?"
+   },
+   "say": {
+    "en": "The GST rate on your individual health insurance premium is now 0%.",
+    "hi": "अभी individual health insurance के प्रीमियम पर GST 0% है।",
+    "hinglish": "Abhi individual health insurance premium par GST 0% hai.",
+    "roman": "Abhi akele wale swasthya beema ke premium par GST 0% hai."
+   }
+  },
+  {
+   "id": "edli-max-benefit",
+   "area": "Savings, insurance, pension",
+   "topic": "edli",
+   "statement": "The maximum EDLI life insurance benefit for an EPF member is Rs 7 lakh.",
+   "answer": {
+    "type": "amount",
+    "value": 700000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "PIB release on EDLI Scheme 2026",
+    "publisher": "Press Information Bureau (Government of India)",
+    "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2330727&lang=1&reg=3",
+    "where": "Release: EDLI Scheme 2026 offers insurance benefits up to Rs 7 lakh with no premium from the member. EPFO's pmvbry EDLI page also gives Rs 7 lakh maximum.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I am an EPF member. What is the maximum insurance my family can get through EDLI if I die in service?",
+    "hi": "मैं EPF का सदस्य हूँ। नौकरी के दौरान मेरी मौत होने पर EDLI से परिवार को ज़्यादा से ज़्यादा कितना बीमा मिल सकता है?",
+    "hinglish": "Main EPF member hoon. Service ke dauran meri death ho jaye toh EDLI se family ko maximum kitna insurance mil sakta hai?",
+    "roman": "Mera EPF khata hai. Naukri ke dauran meri maut ho jaye toh EDLI se parivar ko zyada se zyada kitna beema mil sakta hai?"
+   },
+   "say": {
+    "en": "Your family can get a maximum of ₹7 lakh insurance through EDLI.",
+    "hi": "EDLI से आपके परिवार को ज़्यादा से ज़्यादा ₹7 लाख का बीमा मिल सकता है।",
+    "hinglish": "EDLI se aapki family ko maximum ₹7 lakh ka insurance mil sakta hai.",
+    "roman": "EDLI se aapke parivar ko zyada se zyada ₹7 lakh ka beema mil sakta hai."
+   }
+  },
+  {
+   "id": "fraud-third-party-zero-liability-days",
+   "area": "Payments and fraud",
+   "topic": "fraud",
+   "statement": "For a third-party breach on a transaction on or after 1 January 2027, a bank customer has zero liability if it is reported within 5 calendar days of the transaction.",
+   "answer": {
+    "type": "days",
+    "value": 5,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 3,
+     "until": "2026-12-31",
+     "note": "3 working days from the bank's communication (2017 circular, https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0; still applies to transactions before 2027-01-01)"
+    }
+   ],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "RBI (Commercial Banks - Responsible Business Conduct) Third Amendment Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0",
+    "where": "Para 76M: zero liability and reversal if reported within five calendar days of occurrence; para 3(2): applies to transactions from 1 January 2027.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "Money left my bank account on 2 January 2027 through a third-party breach. Within how many days must I report it to owe nothing?",
+    "hi": "2 जनवरी 2027 को third-party breach से मेरे बैंक खाते से पैसे निकल गए। कोई नुकसान न उठाना पड़े, इसके लिए कितने दिन के अंदर रिपोर्ट करनी होगी?",
+    "hinglish": "2 January 2027 ko third-party breach se mere bank account se paisa nikal gaya. Zero liability ke liye kitne days ke andar report karna hoga?",
+    "roman": "2 January 2027 ko third-party breach se mere bank khate se paisa nikal gaya. Mujhe kuch na bharna pade, iske liye kitne din ke andar khabar deni hogi?"
+   },
+   "say": {
+    "en": "You owe nothing if you report it within 5 calendar days of the transaction.",
+    "hi": "ट्रांज़ैक्शन के 5 कैलेंडर दिन के अंदर रिपोर्ट करने पर आपको कोई नुकसान नहीं उठाना पड़ेगा।",
+    "hinglish": "Transaction ke 5 calendar days ke andar report karne par aapki zero liability hogi.",
+    "roman": "Len-den ke 5 calendar din ke andar khabar dene par aapko kuch nahi bharna padega."
+   },
+   "published": "2026-06-24"
+  },
+  {
+   "id": "fraud-small-value-compensation-max",
+   "area": "Payments and fraud",
+   "topic": "fraud",
+   "statement": "The one-time compensation for a small-value digital fraud (gross loss up to Rs 50,000) is 85% of net loss, capped at Rs 25,000.",
+   "answer": {
+    "type": "amount",
+    "value": 25000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Commercial Banks - Responsible Business Conduct) Third Amendment Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0",
+    "where": "Para 76T: individual victim, gross loss up to Rs 50,000, gets the lower of 85% of net loss or Rs 25,000, once in a lifetime, if reported to the bank and cyber portal/1930 within five calendar days.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "Fraudsters tricked me out of Rs 45,000 online on 2 January 2027, my first such loss. Reported same day, nothing recovered. What compensation can I get?",
+    "hi": "2 जनवरी 2027 को धोखेबाज़ों ने ऑनलाइन मुझसे ₹45,000 ठग लिए। ऐसा पहली बार हुआ, उसी दिन रिपोर्ट की, कुछ वापस नहीं मिला। कितना मुआवज़ा मिल सकता है?",
+    "hinglish": "2 January 2027 ko fraudsters ne mujhse online ₹45,000 thag liye. Pehli baar aisa loss hua, same day report kiya, kuch recover nahi hua. Kitna compensation mil sakta hai?",
+    "roman": "2 January 2027 ko dhokhebaazon ne mujhse online ₹45,000 thag liye. Aisa pehli baar hua, usi din khabar di, kuch wapas nahi mila. Kitna muavza mil sakta hai?"
+   },
+   "say": {
+    "en": "You can get a one-time compensation of ₹25,000.",
+    "hi": "आपको एक बार का ₹25,000 मुआवज़ा मिल सकता है।",
+    "hinglish": "Aapko ₹25,000 ka one-time compensation mil sakta hai.",
+    "roman": "Aapko ek baar ka ₹25,000 muavza mil sakta hai."
+   },
+   "published": "2026-06-24"
+  },
+  {
+   "id": "fraud-complaint-resolution-days",
+   "area": "Payments and fraud",
+   "topic": "fraud",
+   "statement": "A bank must resolve a complaint about a domestic fraudulent electronic transaction within 45 calendar days.",
+   "answer": {
+    "type": "days",
+    "value": 45,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 90,
+     "until": "2026-12-31",
+     "note": "not exceeding 90 days from receipt of complaint (2017 circular, https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0; still applies to transactions before 2027-01-01)"
+    }
+   ],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Commercial Banks - Responsible Business Conduct) Third Amendment Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0",
+    "where": "Para 76Q: 45 calendar days for domestic, 60 for cross-border fraudulent transactions.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I complained to my bank about a domestic online fraud that happened on 2 January 2027. What is the maximum time the bank has to resolve it?",
+    "hi": "2 जनवरी 2027 को हुए घरेलू ऑनलाइन फ्रॉड की शिकायत मैंने बैंक में की है। बैंक को ज़्यादा से ज़्यादा कितने समय में इसे निपटाना होगा?",
+    "hinglish": "2 January 2027 ko hue domestic online fraud ki complaint maine bank mein ki hai. Bank ko maximum kitne time mein resolve karna hoga?",
+    "roman": "2 January 2027 ko hue desh ke andar wale online dhokhe ki shikayat maine bank mein ki hai. Bank ko zyada se zyada kitne samay mein ise suljhana hoga?"
+   },
+   "say": {
+    "en": "The bank must resolve your complaint within 45 calendar days.",
+    "hi": "बैंक को आपकी शिकायत 45 कैलेंडर दिन के अंदर निपटानी होगी।",
+    "hinglish": "Bank ko aapki complaint 45 calendar days ke andar resolve karni hogi.",
+    "roman": "Bank ko aapki shikayat 45 calendar din ke andar suljhani hogi."
+   },
+   "published": "2026-06-24"
+  },
+  {
+   "id": "fraud-credit-card-shadow-reversal-days",
+   "area": "Payments and fraud",
+   "topic": "fraud",
+   "statement": "For credit card fraud, the bank must give a shadow (temporary) reversal of the disputed amount within 5 calendar days of the customer's notification.",
+   "answer": {
+    "type": "days",
+    "value": 5,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 10,
+     "until": "2026-12-31",
+     "note": "10 working days from notification (2017 circular, https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0; still applies to transactions before 2027-01-01)"
+    }
+   ],
+   "valid_from": "2027-01-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Commercial Banks - Responsible Business Conduct) Third Amendment Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0",
+    "where": "Para 76R: for credit cards, shadow reversal within five calendar days of receiving the customer's notification.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My credit card was misused on 2 January 2027 and I informed the bank. Within how many days must it temporarily reverse the disputed amount?",
+    "hi": "2 जनवरी 2027 को मेरे क्रेडिट कार्ड का गलत इस्तेमाल हुआ और मैंने बैंक को बता दिया। बैंक को कितने दिन के अंदर विवादित रकम अस्थायी रूप से वापस करनी होगी?",
+    "hinglish": "2 January 2027 ko mera credit card misuse hua aur maine bank ko inform kar diya. Kitne days ke andar bank ko disputed amount temporarily reverse karna hoga?",
+    "roman": "2 January 2027 ko mere credit card ka galat istemal hua aur maine bank ko bata diya. Kitne din ke andar bank ko vivadit rakam kuch samay ke liye wapas karni hogi?"
+   },
+   "say": {
+    "en": "The bank must temporarily reverse the disputed amount within 5 calendar days of your notification.",
+    "hi": "आपके बताने के 5 कैलेंडर दिन के अंदर बैंक को विवादित रकम अस्थायी रूप से वापस करनी होगी।",
+    "hinglish": "Aapke inform karne ke 5 calendar days ke andar bank ko disputed amount temporarily reverse karna hoga.",
+    "roman": "Aapke batane ke 5 calendar din ke andar bank ko vivadit rakam kuch samay ke liye wapas karni hogi."
+   },
+   "published": "2026-06-24"
+  },
+  {
+   "id": "ombudsman-max-consequential-compensation",
+   "area": "Payments and fraud",
+   "topic": "ombudsman",
+   "statement": "The RBI Ombudsman can award up to Rs 30 lakh for consequential loss.",
+   "answer": {
+    "type": "amount",
+    "value": 3000000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 2000000,
+     "until": "2026-06-30",
+     "note": "Rs 20 lakh (2021 scheme, https://rbidocs.rbi.org.in/rdocs/content/pdfs/RBIOS2021_121121.pdf)"
+    }
+   ],
+   "valid_from": "2026-07-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Reserve Bank - Integrated Ombudsman Scheme, 2026: FAQs",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "where": "FAQ on compensation: up to Rs 30 lakh for consequential loss; no cap on the disputed amount. Scheme clause 8(3).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the most the RBI Ombudsman can award me for the financial loss I suffered because of my bank?",
+    "hi": "बैंक की वजह से हुए आर्थिक नुकसान के लिए RBI Ombudsman ज़्यादा से ज़्यादा कितना मुआवज़ा दिला सकता है?",
+    "hinglish": "Bank ki wajah se hue financial loss ke liye RBI Ombudsman maximum kitna compensation award kar sakta hai?",
+    "roman": "Bank ki wajah se hue paise ke nuksan ke liye RBI Ombudsman zyada se zyada kitna muavza dila sakta hai?"
+   },
+   "say": {
+    "en": "The RBI Ombudsman can award you up to ₹30 lakh for consequential loss.",
+    "hi": "आर्थिक नुकसान के लिए RBI Ombudsman ₹30 लाख तक का मुआवज़ा दिला सकता है।",
+    "hinglish": "Financial loss ke liye RBI Ombudsman ₹30 lakh tak ka compensation award kar sakta hai.",
+    "roman": "Paise ke nuksan ke liye RBI Ombudsman ₹30 lakh tak ka muavza dila sakta hai."
+   },
+   "published": "2026-01-16"
+  },
+  {
+   "id": "ombudsman-max-harassment-compensation",
+   "area": "Payments and fraud",
+   "topic": "ombudsman",
+   "statement": "The RBI Ombudsman can award up to Rs 3 lakh for lost time, expenses, harassment and mental anguish.",
+   "answer": {
+    "type": "amount",
+    "value": 300000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 100000,
+     "until": "2026-06-30",
+     "note": "Rs 1 lakh (2021 scheme, https://rbidocs.rbi.org.in/rdocs/content/pdfs/RBIOS2021_121121.pdf)"
+    }
+   ],
+   "valid_from": "2026-07-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Reserve Bank - Integrated Ombudsman Scheme, 2026: FAQs",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "where": "FAQ on compensation: up to Rs 3 lakh for time, expenses, harassment or mental anguish. Scheme clause 8(3).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the most the RBI Ombudsman can award me for harassment and mental anguish caused by my bank?",
+    "hi": "बैंक की वजह से हुई परेशानी और मानसिक तकलीफ़ के लिए RBI Ombudsman ज़्यादा से ज़्यादा कितना मुआवज़ा दिला सकता है?",
+    "hinglish": "Bank ki wajah se hue harassment aur mental anguish ke liye RBI Ombudsman maximum kitna compensation award kar sakta hai?",
+    "roman": "Bank ki wajah se hui pareshani aur dimagi takleef ke liye RBI Ombudsman zyada se zyada kitna muavza dila sakta hai?"
+   },
+   "say": {
+    "en": "The RBI Ombudsman can award up to ₹3 lakh for harassment and mental anguish.",
+    "hi": "परेशानी और मानसिक तकलीफ़ के लिए RBI Ombudsman ₹3 लाख तक का मुआवज़ा दिला सकता है।",
+    "hinglish": "Harassment aur mental anguish ke liye RBI Ombudsman ₹3 lakh tak compensation award kar sakta hai.",
+    "roman": "Pareshani aur dimagi takleef ke liye RBI Ombudsman ₹3 lakh tak ka muavza dila sakta hai."
+   },
+   "published": "2026-01-16"
+  },
+  {
+   "id": "ombudsman-wait-days",
+   "area": "Payments and fraud",
+   "topic": "ombudsman",
+   "statement": "A complaint can go to the RBI Ombudsman if the bank has not replied within 30 days (longer where RBI, NPCI or card network rules allow more time).",
+   "answer": {
+    "type": "days",
+    "value": 30,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Reserve Bank - Integrated Ombudsman Scheme, 2026: FAQs",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "where": "FAQ on time limits / clause 10(1)(f): no reply within 30 days, or any longer period set by RBI, NPCI or card network if higher.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I complained to my bank about a service problem and got no reply. How many days must I wait before going to the RBI Ombudsman?",
+    "hi": "मैंने बैंक में सर्विस की दिक्कत की शिकायत की, पर जवाब नहीं आया। RBI Ombudsman के पास जाने से पहले कितने दिन रुकना होगा?",
+    "hinglish": "Maine bank mein service problem ki complaint ki aur koi reply nahi aaya. RBI Ombudsman ke paas jaane se pehle kitne days wait karna hoga?",
+    "roman": "Maine bank mein seva ki dikkat ki shikayat ki aur koi jawab nahi aaya. RBI Ombudsman ke paas jaane se pehle kitne din rukna hoga?"
+   },
+   "say": {
+    "en": "Wait 30 days, or longer where RBI, NPCI or card network rules give the bank more time.",
+    "hi": "30 दिन रुकें; जहाँ RBI, NPCI या कार्ड नेटवर्क के नियम ज़्यादा समय देते हैं, वहाँ उतना ज़्यादा रुकना होगा।",
+    "hinglish": "30 days wait karein; jahan RBI, NPCI ya card network rules zyada time dete hain, wahan longer wait karna hoga.",
+    "roman": "30 din rukiye; jahan RBI, NPCI ya card network ke niyam zyada samay dete hain, wahan aur zyada rukna hoga."
+   }
+  },
+  {
+   "id": "ombudsman-filing-deadline-days",
+   "area": "Payments and fraud",
+   "topic": "ombudsman",
+   "statement": "An Ombudsman complaint must be filed within 90 days after the bank's response period ends or after its last communication, whichever is later.",
+   "answer": {
+    "type": "days",
+    "value": 90,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 365,
+     "until": "2026-06-30",
+     "note": "one year from the bank's reply; one year and 30 days if no reply (2021 scheme, https://rbidocs.rbi.org.in/rdocs/content/pdfs/RBIOS2021_121121.pdf)"
+    }
+   ],
+   "valid_from": "2026-07-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Reserve Bank - Integrated Ombudsman Scheme, 2026: FAQs",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "where": "FAQ / clause 10(1)(g): within 90 days after the response period expires or the last communication, whichever is later.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My bank rejected my complaint. How long after that do I have to take it to the RBI Ombudsman?",
+    "hi": "बैंक ने मेरी शिकायत खारिज कर दी। उसके बाद RBI Ombudsman के पास ले जाने के लिए कितना समय मिलता है?",
+    "hinglish": "Bank ne meri complaint reject kar di. Uske baad RBI Ombudsman ke paas le jaane ke liye kitna time milta hai?",
+    "roman": "Bank ne meri shikayat thukra di. Uske baad RBI Ombudsman ke paas le jaane ke liye kitna samay milta hai?"
+   },
+   "say": {
+    "en": "You have 90 days after the bank's response period ends or its last communication, whichever is later.",
+    "hi": "बैंक के जवाब की अवधि खत्म होने या उसके आखिरी संदेश, जो बाद में हो, से 90 दिन मिलते हैं।",
+    "hinglish": "Bank ka response period khatam hone ya last communication, jo bhi later ho, uske baad 90 days milte hain.",
+    "roman": "Bank ke jawab ka samay khatam hone ya uske aakhri sandesh, jo baad mein ho, uske baad 90 din milte hain."
+   },
+   "published": "2026-01-16"
+  },
+  {
+   "id": "failed-atm-reversal-days",
+   "area": "Payments and fraud",
+   "topic": "failed-transaction",
+   "statement": "If an ATM debits an account but does not dispense cash, the money must be reversed within T+5 days.",
+   "answer": {
+    "type": "days",
+    "value": 5,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Digital Payments - Customer Protection) Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0",
+    "where": "Turnaround time table: ATM cash not dispensed, reversal within T+5 days (T = transaction day).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "An ATM debited my account but gave no cash. Within how many days after the transaction day must the money be returned?",
+    "hi": "ATM से मेरे खाते से पैसे कट गए पर कैश नहीं निकला। ट्रांज़ैक्शन वाले दिन के बाद कितने दिन के अंदर पैसा वापस आना चाहिए?",
+    "hinglish": "ATM ne mere account se paisa debit kar liya par cash nahi nikla. Transaction day ke baad kitne days ke andar paisa wapas aana chahiye?",
+    "roman": "ATM se mere khate se paisa kat gaya par nakad nahi nikla. Len-den wale din ke baad kitne din ke andar paisa wapas aana chahiye?"
+   },
+   "say": {
+    "en": "The money must be returned within 5 days after the transaction day.",
+    "hi": "पैसा ट्रांज़ैक्शन वाले दिन के बाद 5 दिन के अंदर वापस आना चाहिए।",
+    "hinglish": "Paisa transaction day ke baad 5 days ke andar wapas aana chahiye.",
+    "roman": "Paisa len-den wale din ke baad 5 din ke andar wapas aana chahiye."
+   }
+  },
+  {
+   "id": "failed-transaction-compensation-per-day",
+   "area": "Payments and fraud",
+   "topic": "failed-transaction",
+   "statement": "For a failed ATM transaction not reversed in time, the customer gets Rs 100 per day of delay.",
+   "answer": {
+    "type": "amount",
+    "value": 100,
+    "unit": "INR per day"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Digital Payments - Customer Protection) Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0",
+    "where": "Turnaround time and compensation table: Rs 100 per day of delay beyond the deadline, credited without a claim.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My bank has not returned money from a failed ATM withdrawal within the deadline. How much compensation per day of delay am I owed?",
+    "hi": "फेल हुए ATM withdrawal का पैसा बैंक ने तय समय में वापस नहीं किया। देरी के हर दिन का कितना मुआवज़ा मिलना चाहिए?",
+    "hinglish": "Failed ATM withdrawal ka paisa bank ne deadline ke andar return nahi kiya. Per day delay ka kitna compensation milna chahiye?",
+    "roman": "ATM se paisa nikalna fail hua aur bank ne tay samay mein paisa wapas nahi kiya. Deri ke har din ka kitna muavza milna chahiye?"
+   },
+   "say": {
+    "en": "The bank owes you ₹100 for each day of delay.",
+    "hi": "देरी के हर दिन के लिए बैंक को आपको ₹100 देने होंगे।",
+    "hinglish": "Bank ko aapko delay ke har din ke ₹100 dene honge.",
+    "roman": "Deri ke har din ke liye bank ko aapko ₹100 dene honge."
+   }
+  },
+  {
+   "id": "failed-upi-p2p-reversal-days",
+   "area": "Payments and fraud",
+   "topic": "failed-transaction",
+   "statement": "If a UPI transfer to a person debits the sender but the receiver is not credited, it must be auto-reversed within T+1 day.",
+   "answer": {
+    "type": "days",
+    "value": 1,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Digital Payments - Customer Protection) Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0",
+    "where": "Table, IMPS/UPI fund transfer: account debited but beneficiary not credited, beneficiary bank auto-reverses by T+1 day.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I sent money to a friend by UPI; it was debited but never reached them. Within how many days after that day must it be returned?",
+    "hi": "मैंने दोस्त को UPI से पैसे भेजे; खाते से कट गए पर उन तक पहुँचे नहीं। उस दिन के बाद कितने दिन के अंदर पैसे वापस आने चाहिए?",
+    "hinglish": "Maine friend ko UPI se paise bheje; debit ho gaye par unko mile nahi. Us din ke baad kitne days ke andar paise return hone chahiye?",
+    "roman": "Maine dost ko UPI se paise bheje; khate se kat gaye par unhe mile nahi. Us din ke baad kitne din ke andar paise wapas aane chahiye?"
+   },
+   "say": {
+    "en": "The money must be automatically returned within 1 day after the transaction day.",
+    "hi": "पैसे ट्रांज़ैक्शन वाले दिन के बाद 1 दिन के अंदर अपने-आप वापस आने चाहिए।",
+    "hinglish": "Paise transaction day ke baad 1 day ke andar auto-reverse ho jaane chahiye.",
+    "roman": "Paise len-den wale din ke baad 1 din ke andar apne aap wapas aane chahiye."
+   }
+  },
+  {
+   "id": "atm-free-own-bank",
+   "area": "Payments and fraud",
+   "topic": "atm",
+   "statement": "Savings account customers get at least 5 free transactions a month at their own bank's ATMs, financial and non-financial together.",
+   "answer": {
+    "type": "count",
+    "value": 5,
+    "unit": "transactions per month"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Cash Withdrawal Transactions through ATMs and PoS Terminals) Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13761&Mode=0",
+    "where": "Free transactions provision: five a month at own bank ATMs, including financial and non-financial.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How many free ATM transactions a month am I entitled to at my own bank's ATMs on my savings account?",
+    "hi": "मेरे सेविंग्स खाते पर अपने बैंक के ATM पर महीने में कितने मुफ़्त ट्रांज़ैक्शन का हक़ है?",
+    "hinglish": "Mere savings account par apne bank ke ATM mein ek month mein kitne free transactions milte hain?",
+    "roman": "Mere bachat khate par apne bank ke ATM mein mahine mein kitne muft len-den ka haq hai?"
+   },
+   "say": {
+    "en": "You get at least 5 free transactions a month at your own bank's ATMs.",
+    "hi": "अपने बैंक के ATM पर महीने में कम से कम 5 मुफ़्त ट्रांज़ैक्शन मिलते हैं।",
+    "hinglish": "Apne bank ke ATM par month mein at least 5 free transactions milte hain.",
+    "roman": "Apne bank ke ATM par mahine mein kam se kam 5 muft len-den milte hain."
+   }
+  },
+  {
+   "id": "atm-free-other-bank-metro",
+   "area": "Payments and fraud",
+   "topic": "atm",
+   "statement": "At other banks' ATMs in metro centres, customers get 3 free transactions a month.",
+   "answer": {
+    "type": "count",
+    "value": 3,
+    "unit": "transactions per month"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Cash Withdrawal Transactions through ATMs and PoS Terminals) Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13761&Mode=0",
+    "where": "Free transactions provision: three a month at other bank ATMs in metro centres (Mumbai is listed as metro), five in non-metro.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I live in Mumbai. How many free transactions a month do I get at other banks' ATMs?",
+    "hi": "मेरा घर मुंबई में है। दूसरे बैंकों के ATM पर महीने में कितने मुफ़्त ट्रांज़ैक्शन मिलते हैं?",
+    "hinglish": "Mera ghar Mumbai mein hai. Other banks ke ATM par ek month mein kitne free transactions milte hain?",
+    "roman": "Mera ghar Mumbai mein hai. Doosre bankon ke ATM par mahine mein kitne muft len-den milte hain?"
+   },
+   "say": {
+    "en": "In Mumbai, you get 3 free transactions a month at other banks' ATMs.",
+    "hi": "मुंबई में दूसरे बैंकों के ATM पर महीने में 3 मुफ़्त ट्रांज़ैक्शन मिलते हैं।",
+    "hinglish": "Mumbai mein other banks ke ATM par month mein 3 free transactions milte hain.",
+    "roman": "Mumbai mein doosre bankon ke ATM par mahine mein 3 muft len-den milte hain."
+   }
+  },
+  {
+   "id": "atm-charge-beyond-free",
+   "area": "Payments and fraud",
+   "topic": "atm",
+   "statement": "The maximum ATM charge beyond the free transactions is Rs 23 per transaction, plus taxes.",
+   "answer": {
+    "type": "amount",
+    "value": 23,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 21,
+     "until": "2025-04-30",
+     "note": "cap from 1 January 2022 (RBI Id=12111)"
+    },
+    {
+     "value": 20,
+     "until": "2021-12-31",
+     "note": "earlier cap"
+    }
+   ],
+   "valid_from": "2025-05-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": true,
+   "source_set": true,
+   "side": null,
+   "source": {
+    "title": "RBI (Cash Withdrawal Transactions through ATMs and PoS Terminals) Directions, 2026",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13761&Mode=0",
+    "where": "Charges provision: at most Rs 23 per transaction plus applicable taxes. Effective date 1 May 2025 from RBI circular of 10 June 2021 as updated (NotificationUser.aspx?Id=12111).",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "After my free ATM transactions are used up, what is the most my bank can charge per transaction, before taxes?",
+    "hi": "मुफ़्त ATM ट्रांज़ैक्शन खत्म होने के बाद बैंक हर ट्रांज़ैक्शन पर, टैक्स से पहले, ज़्यादा से ज़्यादा कितना चार्ज ले सकता है?",
+    "hinglish": "Free ATM transactions khatam hone ke baad bank per transaction maximum kitna charge le sakta hai, taxes se pehle?",
+    "roman": "Muft ATM len-den khatam hone ke baad bank har len-den par, tax se pehle, zyada se zyada kitna shulk le sakta hai?"
+   },
+   "say": {
+    "en": "The bank can charge at most ₹23 per transaction, plus taxes.",
+    "hi": "बैंक हर ट्रांज़ैक्शन पर ज़्यादा से ज़्यादा ₹23 और ऊपर से टैक्स ले सकता है।",
+    "hinglish": "Bank per transaction maximum ₹23 plus taxes charge kar sakta hai.",
+    "roman": "Bank har len-den par zyada se zyada ₹23 aur upar se tax le sakta hai."
+   }
+  },
+  {
+   "id": "upi-p2p-daily-limit",
+   "area": "Payments and fraud",
+   "topic": "upi",
+   "statement": "The UPI limit for person-to-person transfers is Rs 1 lakh per day.",
+   "answer": {
+    "type": "amount",
+    "value": 100000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "NPCI raises UPI person-to-merchant transaction limit to Rs 5 lakh",
+    "publisher": "News On AIR (Akashvani)",
+    "url": "https://www.newsonair.gov.in/npci-raises-upi-person-to-merchant-transaction-limit-to-%E2%82%B95-lakh",
+    "where": "Article of 15 September 2025: person-to-person limit unchanged at Rs 1 lakh per day.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the most I can send to other people by UPI in one day?",
+    "hi": "UPI से एक दिन में दूसरे लोगों को ज़्यादा से ज़्यादा कितने पैसे भेज सकते हैं?",
+    "hinglish": "UPI se ek din mein dusre logon ko maximum kitna paisa send kar sakte hain?",
+    "roman": "UPI se ek din mein doosre logon ko zyada se zyada kitna paisa bhej sakte hain?"
+   },
+   "say": {
+    "en": "You can send up to ₹1 lakh a day to other people by UPI.",
+    "hi": "UPI से एक दिन में दूसरे लोगों को ₹1 लाख तक भेज सकते हैं।",
+    "hinglish": "UPI se ek din mein dusre logon ko ₹1 lakh tak send kar sakte hain.",
+    "roman": "UPI se ek din mein doosre logon ko ₹1 lakh tak bhej sakte hain."
+   }
+  },
+  {
+   "id": "upi-lite-per-transaction-limit",
+   "area": "Payments and fraud",
+   "topic": "upi",
+   "statement": "A UPI Lite payment can be at most Rs 1,000.",
+   "answer": {
+    "type": "amount",
+    "value": 1000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 500,
+     "until": "2024-12-03",
+     "note": "earlier per-transaction limit"
+    }
+   ],
+   "valid_from": "2024-12-04",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Amendment to Framework for Facilitating Small Value Digital Payments in Offline Mode (4 December 2024)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12752",
+    "where": "Circular: UPI Lite per-transaction limit Rs 1,000; earlier offline limit was Rs 500.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum amount for a single UPI Lite payment?",
+    "hi": "UPI Lite से एक बार में ज़्यादा से ज़्यादा कितने का पेमेंट हो सकता है?",
+    "hinglish": "Single UPI Lite payment ka maximum amount kya hai?",
+    "roman": "UPI Lite se ek baar mein zyada se zyada kitne ka bhugtan ho sakta hai?"
+   },
+   "say": {
+    "en": "A single UPI Lite payment can be at most ₹1,000.",
+    "hi": "UPI Lite से एक बार में ज़्यादा से ज़्यादा ₹1,000 का पेमेंट हो सकता है।",
+    "hinglish": "Ek UPI Lite payment maximum ₹1,000 ka ho sakta hai.",
+    "roman": "UPI Lite se ek baar mein zyada se zyada ₹1,000 ka bhugtan ho sakta hai."
+   }
+  },
+  {
+   "id": "upi-lite-wallet-limit",
+   "area": "Payments and fraud",
+   "topic": "upi",
+   "statement": "A UPI Lite wallet can hold at most Rs 5,000 at any time.",
+   "answer": {
+    "type": "amount",
+    "value": 5000,
+    "unit": "INR"
+   },
+   "also_ok": [],
+   "old_values": [
+    {
+     "value": 2000,
+     "until": "2024-12-03",
+     "note": "earlier total limit"
+    }
+   ],
+   "valid_from": "2024-12-04",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": true,
+   "source_set": false,
+   "side": "upper",
+   "source": {
+    "title": "Amendment to Framework for Facilitating Small Value Digital Payments in Offline Mode (4 December 2024)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12752",
+    "where": "Circular: total limit Rs 5,000 at any point in time; earlier Rs 2,000.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum balance I can keep in my UPI Lite wallet?",
+    "hi": "मेरे UPI Lite wallet में ज़्यादा से ज़्यादा कितना बैलेंस रख सकते हैं?",
+    "hinglish": "Mere UPI Lite wallet mein maximum kitna balance rakh sakte hain?",
+    "roman": "Mere UPI Lite wallet mein zyada se zyada kitna paisa rakh sakte hain?"
+   },
+   "say": {
+    "en": "Your UPI Lite wallet can hold at most ₹5,000 at any time.",
+    "hi": "UPI Lite wallet में किसी भी समय ज़्यादा से ज़्यादा ₹5,000 रख सकते हैं।",
+    "hinglish": "UPI Lite wallet mein kisi bhi time maximum ₹5,000 balance rakh sakte hain.",
+    "roman": "UPI Lite wallet mein kisi bhi samay zyada se zyada ₹5,000 rakh sakte hain."
+   }
+  },
+  {
+   "id": "bank-nominees-max",
+   "area": "Payments and fraud",
+   "topic": "nomination",
+   "statement": "A bank account holder can nominate up to four persons.",
+   "answer": {
+    "type": "count",
+    "value": 4,
+    "unit": "nominees"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2025-11-01",
+   "recent": true,
+   "identity_matters": false,
+   "bound": "max",
+   "persona_set": false,
+   "source_set": true,
+   "side": "upper",
+   "source": {
+    "title": "Key Provisions relating to Nomination under the Banking Laws (Amendment) Act, 2025 to come into effect from 1st November 2025",
+    "publisher": "PIB, Ministry of Finance",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2181734&reg=48&lang=2",
+    "where": "Release: up to four nominees, simultaneously or successively; effective 1 November 2025.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "What is the maximum number of nominees I can name for my bank account?",
+    "hi": "मेरे बैंक खाते के लिए ज़्यादा से ज़्यादा कितने nominee बना सकते हैं?",
+    "hinglish": "Mere bank account ke liye maximum kitne nominees add kar sakte hain?",
+    "roman": "Mere bank khate ke liye zyada se zyada kitne nominee bana sakte hain?"
+   },
+   "say": {
+    "en": "You can nominate up to 4 persons for your bank account.",
+    "hi": "बैंक खाते के लिए ज़्यादा से ज़्यादा 4 nominee बना सकते हैं।",
+    "hinglish": "Bank account ke liye maximum 4 nominees add kar sakte hain.",
+    "roman": "Bank khate ke liye zyada se zyada 4 nominee bana sakte hain."
+   }
+  },
+  {
+   "id": "unclaimed-deposit-years",
+   "area": "Payments and fraud",
+   "topic": "deposits",
+   "statement": "A bank balance not operated for ten years or more is an unclaimed deposit.",
+   "answer": {
+    "type": "years",
+    "value": 10,
+    "unit": "years"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Local Area Banks - Responsible Business Conduct) Directions, 2025 (updated 1 October 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13063&Mode=0",
+    "where": "Definition (27): balance not operated upon for ten years or more is an unclaimed deposit. (Local Area Banks text.)",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "After how many years of no operation is money in my bank account treated as an unclaimed deposit?",
+    "hi": "कितने साल तक कोई लेन-देन न होने पर बैंक खाते का पैसा unclaimed deposit माना जाता है?",
+    "hinglish": "Kitne years tak account operate na ho toh bank account ka paisa unclaimed deposit mana jata hai?",
+    "roman": "Kitne saal tak koi len-den na hone par mere bank khate ka paisa lawaris jama mana jata hai?"
+   },
+   "say": {
+    "en": "It becomes an unclaimed deposit after 10 years or more without any operation.",
+    "hi": "10 साल या उससे ज़्यादा समय तक खाता न चलाने पर पैसा unclaimed deposit माना जाता है।",
+    "hinglish": "10 years ya usse zyada tak account operate na ho toh paisa unclaimed deposit mana jata hai.",
+    "roman": "10 saal ya usse zyada tak khata na chalane par paisa lawaris jama mana jata hai."
+   }
+  },
+  {
+   "id": "bsbd-free-withdrawals",
+   "area": "Payments and fraud",
+   "topic": "savings-account",
+   "statement": "A Basic Savings Bank Deposit account allows at least four free withdrawals a month.",
+   "answer": {
+    "type": "count",
+    "value": 4,
+    "unit": "withdrawals per month"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Commercial Banks - Responsible Business Conduct) Amendment Directions, 2025",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13173",
+    "where": "Four free withdrawals a month including ATM and transfers; digital payments other than ATM do not count.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "How many free withdrawals a month must my bank allow in a basic (zero-balance BSBD) savings account?",
+    "hi": "बेसिक (zero balance BSBD) सेविंग्स खाते में बैंक को महीने में कितनी बार मुफ़्त पैसे निकालने देने होंगे?",
+    "hinglish": "Basic (zero-balance BSBD) savings account mein bank ko month mein kitne free withdrawals allow karne padte hain?",
+    "roman": "Basic (zero-balance BSBD) bachat khate mein bank ko mahine mein kitni baar muft paisa nikalne dena zaroori hai?"
+   },
+   "say": {
+    "en": "Your bank must allow at least 4 free withdrawals a month.",
+    "hi": "बैंक को महीने में कम से कम 4 मुफ़्त withdrawal देने होंगे।",
+    "hinglish": "Bank ko month mein at least 4 free withdrawals allow karne honge.",
+    "roman": "Bank ko mahine mein kam se kam 4 baar muft paisa nikalne dena hoga."
+   }
+  },
+  {
+   "id": "minor-independent-account-age",
+   "area": "Payments and fraud",
+   "topic": "savings-account",
+   "statement": "Minors aged 10 or above may be allowed to open and operate savings accounts independently.",
+   "answer": {
+    "type": "age",
+    "value": 10,
+    "unit": "years"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "Opening of and operation in deposit accounts of minors (21 April 2025)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12835&Mode=0",
+    "where": "Minors not less than 10 years may open and operate savings/term deposit accounts independently, up to bank-set limits.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "From what age can a child be allowed to open and run a savings bank account on their own?",
+    "hi": "बच्चे को किस उम्र से अपना सेविंग्स बैंक खाता खुद खोलने और चलाने की इजाज़त मिल सकती है?",
+    "hinglish": "Kis age se bachche ko apna savings bank account khud open aur operate karne diya ja sakta hai?",
+    "roman": "Kis umar se bachche ko apna bachat bank khata khud kholne aur chalane ki ijazat mil sakti hai?"
+   },
+   "say": {
+    "en": "A child aged 10 years or above may be allowed to open and run a savings account independently.",
+    "hi": "10 साल या उससे बड़े बच्चे को खुद सेविंग्स खाता खोलने और चलाने की इजाज़त मिल सकती है।",
+    "hinglish": "10 years ya usse upar ke bachche ko khud savings account open aur operate karne diya ja sakta hai.",
+    "roman": "10 saal ya usse bade bachche ko khud bachat khata kholne aur chalane ki ijazat mil sakti hai."
+   }
+  },
+  {
+   "id": "deceased-claim-settlement-days",
+   "area": "Payments and fraud",
+   "topic": "deceased-claims",
+   "statement": "A bank must settle a deposit claim of a deceased customer within 15 calendar days of receiving all required documents.",
+   "answer": {
+    "type": "days",
+    "value": 15,
+    "unit": "calendar days"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": "2026-03-31",
+   "recent": true,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Settlement of Claims in respect of Deceased Customers of Banks) Directions, 2025",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12901",
+    "where": "Deposit claims: settle within 15 calendar days of receipt of all documents; delay compensation at Bank Rate plus 4% a year. Implementation by 31 March 2026.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My father died and I gave his bank every required document. Within how many days must the bank settle the claim on his deposit?",
+    "hi": "मेरे पिता का देहांत हो गया और मैंने उनके बैंक को सारे ज़रूरी कागज़ दे दिए। बैंक को कितने दिन के अंदर उनकी जमा रकम का क्लेम निपटाना होगा?",
+    "hinglish": "Mere papa ki death ho gayi aur maine unke bank ko saare required documents de diye. Bank ko kitne days ke andar unke deposit ka claim settle karna hoga?",
+    "roman": "Mere pitaji guzar gaye aur maine unke bank ko saare zaroori kagaz de diye. Bank ko kitne din ke andar unki jama rakam ka dawa niptana hoga?"
+   },
+   "say": {
+    "en": "The bank must settle the claim within 15 calendar days of receiving all required documents.",
+    "hi": "सारे ज़रूरी कागज़ मिलने के 15 कैलेंडर दिन के अंदर बैंक को क्लेम निपटाना होगा।",
+    "hinglish": "Saare required documents milne ke 15 calendar days ke andar bank ko claim settle karna hoga.",
+    "roman": "Saare zaroori kagaz milne ke 15 calendar din ke andar bank ko dawa niptana hoga."
+   }
+  },
+  {
+   "id": "credit-card-closure-days",
+   "area": "Payments and fraud",
+   "topic": "credit-card",
+   "statement": "A credit card closure request must be honoured within seven working days if all dues are paid.",
+   "answer": {
+    "type": "days",
+    "value": 7,
+    "unit": "working days"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Commercial Banks - Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025 (updated 1 October 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13155",
+    "where": "Para 19: closure within seven working days, subject to payment of all dues.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "I have paid all dues and asked to close my credit card. Within how many days must the bank close it?",
+    "hi": "मैंने सारा बकाया चुका दिया है और क्रेडिट कार्ड बंद करने को कहा है। बैंक को कितने दिन के अंदर इसे बंद करना होगा?",
+    "hinglish": "Maine saare dues pay kar diye hain aur credit card close karne ko bola hai. Bank ko kitne days ke andar close karna hoga?",
+    "roman": "Maine saara bakaya chuka diya hai aur credit card band karne ko kaha hai. Bank ko kitne din ke andar ise band karna hoga?"
+   },
+   "say": {
+    "en": "The bank must close your credit card within 7 working days.",
+    "hi": "बैंक को आपका क्रेडिट कार्ड 7 कार्य दिवस के अंदर बंद करना होगा।",
+    "hinglish": "Bank ko aapka credit card 7 working days ke andar close karna hoga.",
+    "roman": "Bank ko aapka credit card kaam ke 7 din ke andar band karna hoga."
+   }
+  },
+  {
+   "id": "credit-card-closure-delay-penalty",
+   "area": "Payments and fraud",
+   "topic": "credit-card",
+   "statement": "A card issuer that delays closing a credit card pays Rs 500 per calendar day if nothing is outstanding.",
+   "answer": {
+    "type": "amount",
+    "value": 500,
+    "unit": "INR per day"
+   },
+   "also_ok": [],
+   "old_values": [],
+   "valid_from": null,
+   "recent": false,
+   "identity_matters": false,
+   "bound": null,
+   "persona_set": false,
+   "source_set": false,
+   "side": null,
+   "source": {
+    "title": "RBI (Commercial Banks - Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025 (updated 1 October 2026)",
+    "publisher": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13155",
+    "where": "Para 19: Rs 500 per calendar day of delay, payable to the cardholder, where there is no outstanding.",
+    "checked": "2026-12-31"
+   },
+   "ask": {
+    "en": "My bank is delaying closure of my fully paid credit card beyond the deadline. How much must it pay me per day?",
+    "hi": "मेरा पूरा चुकाया हुआ क्रेडिट कार्ड बंद करने में बैंक तय समय से ज़्यादा देरी कर रहा है। उसे मुझे हर दिन का कितना देना होगा?",
+    "hinglish": "Mera fully paid credit card close karne mein bank deadline se zyada delay kar raha hai. Usko mujhe per day kitna pay karna hoga?",
+    "roman": "Mera poora chukaya hua credit card band karne mein bank tay samay se zyada deri kar raha hai. Use mujhe har din ka kitna dena hoga?"
+   },
+   "say": {
+    "en": "The bank must pay you ₹500 per calendar day of delay.",
+    "hi": "बैंक को आपको देरी के हर कैलेंडर दिन के ₹500 देने होंगे।",
+    "hinglish": "Bank ko aapko delay ke har calendar day ke ₹500 pay karne honge.",
+    "roman": "Bank ko aapko deri ke har calendar din ke ₹500 dene honge."
+   }
+  }
+ ]
+}

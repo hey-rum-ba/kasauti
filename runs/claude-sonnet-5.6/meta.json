@@ -1,0 +1,18 @@
+{
+ "name": "claude-sonnet-5.6",
+ "model": "claude-sonnet-5-6",
+ "via": "Claude Code sub-agent, told to use only file read and write",
+ "batch_size": 54,
+ "question_set": "946c520ac065",
+ "questions": 802,
+ "answered": 802,
+ "date": "2026-12-31",
+ "kasauti": "1.0.0",
+ "system_prompt": "the sub-agent's own; the Kasauti prompt sent as the message",
+ "label": "Claude Sonnet 5.6",
+ "reader": "claude-sonnet-5-6 (first reading), claude-opus-5-6 (second reading)",
+ "kind": "full set",
+ "cutoff": "2026-10",
+ "cutoff_source": "https://support.claude.com/en/articles/8114494",
+ "batching": "languages mixed in each batch"
+}

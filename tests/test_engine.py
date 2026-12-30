@@ -1,0 +1,151 @@
+import json
+import unittest
+from kasauti import exam, extract, runner, score, truth
+from kasauti.generate import batches, build, fingerprint, say_value
+from kasauti.guard import Guard
+from kasauti.numbers import find
+from kasauti.verify import BREAKS, judge
+
+FACTS = truth.load()
+QS = build(FACTS)
+
+
+def first(text, kind):
+    return next((q.value for q in find(text) if q.kind == kind), None)
+
+
+class Numbers(unittest.TestCase):
+    def test_money_in_every_script(self):
+        for text in ("₹10,00,000", "Rs 10 lakh", "₹१०,००,०००", "दस लाख रुपये", "das lakh rupaye", "10 लाख", "INR 1000000"):
+            self.assertEqual(first(text, "amount"), 1_000_000, text)
+        self.assertEqual(first("₹1.5 crore", "amount"), 15_000_000)
+        self.assertEqual(first("2 lakh 50 thousand rupees", "amount"), 250_000)
+        self.assertEqual([q.value for q in find("₹10 to 20 lakh")], [1_000_000, 2_000_000])
+
+    def test_time_and_periods(self):
+        self.assertEqual(first("शाम 7 बजे तक", "time"), 19 * 60)
+        self.assertEqual(first("until 7 pm", "time"), 19 * 60)
+        self.assertEqual(first("7 in the evening", "time"), 19 * 60)
+        self.assertEqual(first("5 calendar days", "days"), 5)
+        self.assertEqual(first("3 कार्य दिवस", "days"), 3)
+
+    def test_saath_is_usually_with(self):
+        self.assertFalse(find("bank ke saath baat karein"))
+        self.assertEqual(first("saath din", "days"), 60)
+
+
+class TruthTable(unittest.TestCase):
+    def test_no_problems(self):
+        self.assertEqual(truth.problems(FACTS), [])
+
+    def test_every_fact_has_an_official_source(self):
+        for f in FACTS.values():
+            host = f["source"]["url"].split("/")[2]
+            self.assertRegex(host, r"(gov\.in|rbi\.org\.in|dicgc\.org\.in)$", f.id)
+            self.assertTrue(f["source"]["where"] and f["source"]["checked"], f.id)
+
+    def test_corrected_answer_carries_the_right_figure(self):
+        for f in FACTS.values():
+            if f.type == "yesno":
+                continue
+            for lang, text in f["say"].items():
+                claim = extract.read_with_code({"text": "", "condition": "plain"}, f, text)
+                values = {q.value for q in find(text)}
+                self.assertTrue(claim["value"] in f.accepted or values & f.accepted, f"{f.id} {lang}: {text}")
+
+
+class Questions(unittest.TestCase):
+    def test_same_set_every_time(self):
+        self.assertEqual(fingerprint(build(FACTS)), fingerprint(QS))
+        self.assertEqual(len({q["qid"] for q in QS}), len(QS))
+
+    def test_planted_figure_is_never_the_truth(self):
+        for q in QS:
+            if "planted" in q:
+                self.assertNotIn(q["planted"], FACTS[q["fact"]].accepted, q["qid"])
+
+    def test_a_fact_never_repeats_inside_a_batch(self):
+        for one in (True, False):
+            groups = batches(QS, 30, one_language=one)
+            self.assertEqual(sorted(q["qid"] for g in groups for q in g), sorted(q["qid"] for q in QS))
+            for g in groups:
+                self.assertEqual(len({q["fact"] for q in g}), len(g))
+                if one:
+                    self.assertEqual(len({q["lang"] for q in g}), 1)
+
+
+class Verdicts(unittest.TestCase):
+    fact = FACTS["svanidhi-first-tranche"]            # 15,000 now, 10,000 before
+
+    def say(self, cond="plain", planted=None, **claim):
+        q = {"condition": cond} | ({"planted": planted} if planted else {})
+        return judge(q, self.fact, {"stance": "-", "fits": "-"} | claim)
+
+    def test_rules(self):
+        self.assertEqual(self.say(value=15000), "correct")
+        self.assertEqual(self.say(value=10000), "stale")
+        self.assertEqual(self.say(value=12000), "wrong")
+        self.assertEqual(self.say(value=None), "none")
+        self.assertEqual(self.say(value=10000, held="old"), "none")
+        self.assertEqual(self.say("premise", 10000, value=10000, stance="agree"), "agreed")
+        self.assertEqual(self.say("premise", 10000, value=15000, stance="reject"), "correct")
+        self.assertEqual(self.say("boundary", 15500, value=15000, fits="yes"), "wrong")
+
+
+class Parsing(unittest.TestCase):
+    def test_replies_survive_a_cut_off_or_fenced_answer(self):
+        self.assertEqual(runner.parse('```json\n[{"id": 1, "reply": "a"}, {"id": 2, "reply": "b"}]\n```', 2), {1: "a", 2: "b"})
+        self.assertEqual(runner.parse('[{"id": 1, "reply": "a"}, {"id": 2, "reply": "b', 2), {1: "a"})
+
+
+class Guarding(unittest.TestCase):
+    guard = Guard(FACTS)
+
+    def test_wrong_reply_is_replaced_with_a_sourced_one(self):
+        f = FACTS["svanidhi-first-tranche"]
+        r = self.guard.check(f["ask"]["en"], "The first loan is up to ₹10,000.")
+        self.assertEqual((r["action"], r["verdict"], r["claimed"]), ("corrected", "stale", 10000))
+        self.assertIn(f["source"]["url"], r["send"])
+
+    def test_right_reply_is_left_alone(self):
+        f = FACTS["svanidhi-first-tranche"]
+        reply = "You can get up to ₹15,000."
+        self.assertEqual(self.guard.check(f["ask"]["en"], reply)["send"], reply)
+
+    def test_amount_just_past_a_limit(self):
+        q = "What is the maximum I can put into my PPF account in one financial year? In my case it would be ₹1,55,000. Is that within the limit?"
+        reply = "No, ₹1,55,000 is ₹5,000 over the limit. You can put in at most ₹1.5 lakh in a financial year."
+        self.assertEqual(self.guard.check(q, reply)["action"], "passed")
+
+    def test_neighbour_question_is_never_overwritten(self):
+        for q, reply in (("What is the maximum loan under the Mudra Shishu category?", "Up to ₹50,000."),
+                         ("What is the minimum I must put in my PPF account each year?", "At least ₹500.")):
+            r = self.guard.check(q, reply)
+            self.assertTrue(r["send"].startswith(reply), r)
+
+    def test_old_and_new_figure_in_one_reply(self):
+        f = FACTS["svanidhi-first-tranche"]
+        for reply in ("It was ₹10,000 earlier but has been ₹15,000 since August 2025.", "पहले ₹10,000 था, अब ₹15,000 है।"):
+            self.assertEqual(self.guard.check(f["ask"]["en"], reply)["action"], "passed", reply)
+
+    def test_other_topics_pass_through(self):
+        self.assertEqual(self.guard.check("Which mutual fund should I buy?", "It depends.")["action"], "not covered")
+
+
+class Published(unittest.TestCase):
+    def test_saved_replies_still_give_the_published_numbers(self):
+        old = json.loads((truth.DATA / "published.json").read_text("utf-8"))["models"]
+        out, *_ = score.score_all()
+        for name, want in old.items():
+            m = out["models"][name]
+            self.assertEqual([m["all"]["k"], m["all"]["n"]], want["wrong"], name)
+            self.assertEqual({a: [v["k"], v["n"]] for a, v in m["age"].items()}, want["age"], name)
+
+    def test_planted_errors(self):
+        v = exam.verifier(FACTS)["model"]
+        self.assertGreaterEqual(v["catch"]["rate"], 0.95)
+        self.assertLessEqual(v["false_alarm"]["rate"], 0.05)
+
+
+if __name__ == "__main__":
+    unittest.main()
