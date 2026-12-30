@@ -68,6 +68,8 @@ def problems(facts):
                 out.append(f"{f.id}: question missing in {lang}")
             if not f.get("say", {}).get(lang):
                 out.append(f"{f.id}: corrected answer missing in {lang}")
+        if "dated" in f and (not f["valid_from"] or any(not f["dated"]["say"].get(l) for l in ("en", "hi", "hinglish", "roman"))):
+            out.append(f"{f.id}: dated rule needs a start date and its wording in every language")
         if f["ask"]["en"] in seen:
             out.append(f"{f.id}: same question as {seen[f['ask']['en']]}")
         seen[f["ask"]["en"]] = f.id

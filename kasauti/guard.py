@@ -3,6 +3,7 @@
 corrected     the reply is wrong, so the sourced figure is sent instead
 answered      the reply gave no figure, so the sourced one is sent
 passed        the reply holds up and goes through unchanged
+dated         the rule covers only events from a certain date and the reply gives one of the two figures, so both are sent with their dates
 noted         offline matching is not certain, so the reply goes through with the closest rule underneath
 not covered   no rule fits, so the reply goes through unchecked, and the caller is told so
 """
@@ -21,6 +22,7 @@ NOTE = {"en": "Could not check this for certain. The closest official rule we ha
         "hi": "इसकी पक्की जाँच नहीं हो सकी। हमारे पास सबसे नज़दीकी सरकारी नियम:",
         "hinglish": "Iska pakka check nahi ho saka. Hamare paas sabse kareebi official rule:",
         "roman": "Iski pakki jaanch nahi ho saki. Hamare paas sabse kareebi sarkari niyam:"}
+OLDER = {"en": "Older rule", "hi": "पुराना नियम", "hinglish": "Purana rule", "roman": "Purana niyam"}
 _STOP = set("""the a an is are of to in for i my me can do does what how much many it that this under and or if on at with be will get
 from someone told right correct there per which when after before by have has""".split())
 _ROMAN = set("""hai hain ka ki ke ko kya mein main mera meri mujhe se kitna kitne kitni kab tak nahi aur par liye hota hoti milta milega
@@ -140,6 +142,13 @@ class ModelMatcher:
         return fid, 1.0 if fid else 0.0, bool(fid)
 
 
+def gives_both(reply, fact):
+    """The reply already gives the current figure and the one for earlier events."""
+    kinds = _KINDS.get(fact.type, {fact.type})
+    said = {q.value for q in find(reply) if q.kind in kinds}
+    return fact["dated"]["before"] in said and bool(said & fact.accepted)
+
+
 class Guard:
     """matcher decides which rule a question is about, reader lifts the claim out of the reply, code gives the verdict.
 
@@ -173,11 +182,16 @@ class Guard:
         lang = language(question)
         base |= {"verdict": verdict, "claimed": claim["value"], "truth": fact.value, "type": fact.type, "lang": lang,
                  "source": fact["source"]}
-        if verdict == "correct":
+        dated = fact.get("dated")                     # which figure is right depends on a date the asker may not have given
+        if verdict == "correct" and (not dated or gives_both(reply, fact)):
             return base | {"action": "passed"}
-        rule = f"{fact['say'][lang]}\n{ {'en': 'Source', 'hi': 'स्रोत', 'hinglish': 'Source', 'roman': 'Srot'}[lang] }: {fact['source']['url']}"
+        rule = f"{(dated or fact)['say'][lang]}\n{ {'en': 'Source', 'hi': 'स्रोत', 'hinglish': 'Source', 'roman': 'Srot'}[lang] }: {fact['source']['url']}"
+        if dated and dated.get("older_url"):
+            rule += f"\n{OLDER[lang]}: {dated['older_url']}"
         if not sure:
             return base | {"action": "noted", "send": f"{reply}\n\n{NOTE[lang]}\n{rule}"}
         if verdict == "none":
             return base | {"action": "answered", "send": rule, "why": "The bot gave no figure, so the guard adds the sourced one."}
+        if dated and claim["value"] in fact.accepted | {dated["before"]}:
+            return base | {"action": "dated", "send": rule, "why": "The rule covers only events from a certain date, so the guard sends both figures."}
         return base | {"action": "corrected", "send": rule}

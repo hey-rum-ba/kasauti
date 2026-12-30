@@ -73,11 +73,27 @@ def matcher(facts=None):
     return out
 
 
+class _Saved:
+    """Stands in for the language models: gives the guard the match and the claims saved in guard.jsonl, so the exam runs the real guard."""
+
+    def __init__(self, g):
+        self.g = g
+
+    def match(self, _):
+        return self.g["matched"], 1.0, bool(self.g["matched"])
+
+    def first(self, _, fact, __):
+        return {k: v for k, v in self.g["claims"][fact.id].items() if k != "second"}
+
+    def again(self, _, fact, __):
+        return self.g["claims"][fact.id]["second"]
+
+
 def guard(facts=None):
     """Wrong answers reaching the user, without the guard and with it. Scored by Kasauti's own reading of the replies.
 
     Some rules cover only events from a certain date. "holds" in reworded.jsonl gives the figure that held for an asker whose
-    event came earlier: the reply is scored against it, and sending the current figure instead counts as a wrong answer.
+    event came earlier: the reply is scored against it, and sending only the current figure counts as a wrong answer.
     "undated" marks questions that leave the date open. They are scored against the current rule and listed in the result.
     """
     facts = facts or truth.load()
@@ -103,20 +119,20 @@ def guard(facts=None):
         was = by_model(r["fact"], key) in BREAKS
         for how in out:
             if how == "model":
-                fid = g["matched"]
-                v = by_model(fid, facts[fid]) if fid else None
-                act = "corrected" if v in BREAKS else "answered" if v == "none" else "passed"
+                s = _Saved(g)
+                res = Guard(facts, s, s.first, s.again).check(r["text"], g["reply"])
             else:
                 res = offline.check(r["text"], g["reply"])
-                fid, act = res["fact"], res["action"]
+            fid, act = res["fact"], res["action"]
             now = was
-            if act in ("corrected", "answered"):      # the reply is replaced with the answer from the rule that was matched
-                now = fid != r["fact"] or key.value != facts[fid].value
+            if act in ("corrected", "answered", "dated"):      # the reply is replaced with the answer from the rule that was matched
+                sent = facts[fid].accepted | ({facts[fid]["dated"]["before"]} if "dated" in facts[fid] else set())
+                now = fid != r["fact"] or key.value not in sent
             out[how] += Counter(asked=1, before=was, after=now, fixed=was and not now, spoiled=now and not was,
-                                filled=act == "answered" and not now, noted=was and act == "noted" and fid == r["fact"])
+                                filled=act == "answered" and not now, dated=act == "dated", noted=was and act == "noted" and fid == r["fact"])
             if how == "model" and now:
                 left.append(g["id"])
-    return {h: {k: c[k] for k in ("asked", "before", "after", "fixed", "spoiled", "filled", "noted")} for h, c in out.items()} | {"still_wrong": left, "undated": undated}
+    return {h: {k: c[k] for k in ("asked", "before", "after", "fixed", "spoiled", "filled", "dated", "noted")} for h, c in out.items()} | {"still_wrong": left, "undated": undated}
 
 
 def humans(detail, facts=None):

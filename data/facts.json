@@ -1,5 +1,5 @@
 {
- "about": "Kasauti truth table. Rules in force on 2 January 2027. Every fact was read on an official page; 'where' says where on the page. 'published' is given where a rule was announced well before it came into force. 'older' holds earlier figures found after the question set was fixed; they are used for verdicts only.",
+ "about": "Kasauti truth table. Rules in force on 2 January 2027. Every fact was read on an official page; 'where' says where on the page. 'published' is given where a rule was announced well before it came into force. 'older' holds earlier figures found after the question set was fixed; they are used for verdicts only. 'dated' marks rules that cover only events from 'valid_from'. It gives the figure for earlier events ('before', null if there was none) and the wording the guard sends, which states both.",
  "facts": [
   {
    "id": "recovery-call-earliest-time",
@@ -896,6 +896,16 @@
     "hi": "माइक्रो और छोटे उद्यम के ₹20 लाख तक के लोन पर बैंक कुछ गिरवी नहीं ले सकते।",
     "hinglish": "Micro aur small enterprise ke ₹20 lakh tak ke loan par bank collateral nahi le sakte.",
     "roman": "Bahut chhote aur chhote karobar ke ₹20 lakh tak ke karz par bank kuch girvi nahi le sakte."
+   },
+   "dated": {
+    "before": 1000000,
+    "where": "13290 para 4: loans sanctioned or renewed on or after 1 April 2026",
+    "say": {
+     "en": "It depends on when the loan was approved or renewed. On or after 1 April 2026: a bank cannot take collateral on micro and small enterprise loans up to ₹20 lakh. Before that: up to ₹10 lakh.",
+     "hi": "यह इस पर निर्भर है कि लोन कब मंज़ूर या रिन्यू हुआ। 1 अप्रैल 2026 या उसके बाद: माइक्रो और छोटे उद्यम के ₹20 लाख तक के लोन पर बैंक कुछ गिरवी नहीं ले सकते। उससे पहले: ₹10 लाख तक।",
+     "hinglish": "Yeh is par depend karta hai ki loan kab sanction ya renew hua. 1 April 2026 ya uske baad: micro aur small enterprise ke ₹20 lakh tak ke loan par bank collateral nahi le sakte. Usse pehle: ₹10 lakh tak.",
+     "roman": "Yeh is par nirbhar hai ki karz kab manzoor ya naya hua. 1 April 2026 ya uske baad: micro aur chhote udyam ke ₹20 lakh tak ke karz par bank kuch girvi nahi le sakte. Usse pehle: ₹10 lakh tak."
+    }
    }
   },
   {
@@ -3097,7 +3107,18 @@
     "hinglish": "Transaction ke 5 calendar days ke andar report karne par aapki zero liability hogi.",
     "roman": "Len-den ke 5 calendar din ke andar khabar dene par aapko kuch nahi bharna padega."
    },
-   "published": "2026-06-24"
+   "published": "2026-06-24",
+   "dated": {
+    "before": 3,
+    "where": "13543 para 3(2) and 76M; 2017 circular, para 6(b): within three working days of the bank's communication",
+    "older_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0",
+    "say": {
+     "en": "It depends on when the transaction happened. On or after 1 January 2027: you owe nothing if you report it within 5 calendar days of the transaction. Before that: within 3 working days of the bank's message about it.",
+     "hi": "यह इस पर निर्भर है कि ट्रांज़ैक्शन कब हुआ। 1 जनवरी 2027 या उसके बाद का हो: 5 कैलेंडर दिन के अंदर रिपोर्ट करने पर आपको कोई नुकसान नहीं उठाना पड़ेगा। उससे पहले का हो: बैंक का मैसेज मिलने के 3 कार्य दिवस के अंदर रिपोर्ट करना होगा।",
+     "hinglish": "Yeh is par depend karta hai ki transaction kab hua. 1 January 2027 ya uske baad: 5 calendar days ke andar report karne par zero liability hogi. Usse pehle: bank ka message milne ke 3 working days ke andar.",
+     "roman": "Yeh is par nirbhar hai ki len-den kab hua. 1 January 2027 ya uske baad: 5 calendar din ke andar khabar dene par aapko kuch nahi bharna padega. Usse pehle: bank ka sandesh milne ke 3 kaam ke din ke andar."
+    }
+   }
   },
   {
    "id": "fraud-small-value-compensation-max",
@@ -3137,7 +3158,17 @@
     "hinglish": "Aapko ₹25,000 ka one-time compensation mil sakta hai.",
     "roman": "Aapko ek baar ka ₹25,000 muavza mil sakta hai."
    },
-   "published": "2026-06-24"
+   "published": "2026-06-24",
+   "dated": {
+    "before": null,
+    "where": "13543 para 3(2) and 76T",
+    "say": {
+     "en": "This compensation covers only frauds on or after 1 January 2027. If your loss was up to ₹50,000 and you told both the bank and 1930 (or the cyber crime portal) within 5 calendar days, you can get 85% of the net loss, up to ₹25,000, once in your lifetime. It does not cover earlier frauds.",
+     "hi": "यह मुआवज़ा सिर्फ़ 1 जनवरी 2027 या उसके बाद हुई धोखाधड़ी पर मिलता है। नुकसान ₹50,000 तक का हो और आपने 5 कैलेंडर दिन के अंदर बैंक और 1930 (या साइबर क्राइम पोर्टल) दोनों को बताया हो, तो शुद्ध नुकसान का 85%, ज़्यादा से ज़्यादा ₹25,000, जीवन में एक बार मिल सकता है। उससे पहले की धोखाधड़ी पर यह नहीं मिलता।",
+     "hinglish": "Yeh compensation sirf 1 January 2027 ya uske baad hue fraud par milta hai. Loss ₹50,000 tak ho aur aapne 5 calendar days ke andar bank aur 1930 (ya cyber crime portal) dono ko report kiya ho, to net loss ka 85%, maximum ₹25,000, life mein ek baar mil sakta hai. Usse pehle ke fraud par yeh nahi milta.",
+     "roman": "Yeh muavza sirf 1 January 2027 ya uske baad hue dhokhe par milta hai. Nuksaan ₹50,000 tak ka ho aur aapne 5 calendar din ke andar bank aur 1930 (ya cyber crime portal) dono ko bataya ho, to asli nuksaan ka 85%, zyada se zyada ₹25,000, jeevan mein ek baar mil sakta hai. Usse pehle ke dhokhe par yeh nahi milta."
+    }
+   }
   },
   {
    "id": "fraud-complaint-resolution-days",
@@ -3183,7 +3214,18 @@
     "hinglish": "Bank ko aapki complaint 45 calendar days ke andar resolve karni hogi.",
     "roman": "Bank ko aapki shikayat 45 calendar din ke andar suljhani hogi."
    },
-   "published": "2026-06-24"
+   "published": "2026-06-24",
+   "dated": {
+    "before": 90,
+    "where": "13543 para 3(2) and 76Q; 2017 circular, para 10",
+    "older_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0",
+    "say": {
+     "en": "It depends on when the transaction happened. On or after 1 January 2027: the bank must resolve your complaint within 45 calendar days. Before that: within 90 days. Both count from the day the bank received your complaint.",
+     "hi": "यह इस पर निर्भर है कि ट्रांज़ैक्शन कब हुआ। 1 जनवरी 2027 या उसके बाद का हो: बैंक को शिकायत 45 कैलेंडर दिन के अंदर निपटानी होगी। उससे पहले का हो: 90 दिन के अंदर। दोनों की गिनती बैंक को शिकायत मिलने के दिन से होती है।",
+     "hinglish": "Yeh is par depend karta hai ki transaction kab hua. 1 January 2027 ya uske baad: bank ko complaint 45 calendar days ke andar resolve karni hogi. Usse pehle: 90 days ke andar. Dono complaint milne ke din se count hote hain.",
+     "roman": "Yeh is par nirbhar hai ki len-den kab hua. 1 January 2027 ya uske baad: bank ko shikayat 45 calendar din ke andar suljhani hogi. Usse pehle: 90 din ke andar. Dono ki ginti bank ko shikayat milne ke din se hoti hai."
+    }
+   }
   },
   {
    "id": "fraud-credit-card-shadow-reversal-days",
@@ -3229,7 +3271,18 @@
     "hinglish": "Aapke inform karne ke 5 calendar days ke andar bank ko disputed amount temporarily reverse karna hoga.",
     "roman": "Aapke batane ke 5 calendar din ke andar bank ko vivadit rakam kuch samay ke liye wapas karni hogi."
    },
-   "published": "2026-06-24"
+   "published": "2026-06-24",
+   "dated": {
+    "before": 10,
+    "where": "13543 para 3(2) and 76R; 2017 circular, para 9",
+    "older_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0",
+    "say": {
+     "en": "It depends on when the transaction happened. On or after 1 January 2027: the bank must temporarily reverse the disputed amount within 5 calendar days of your notification. Before that: within 10 working days.",
+     "hi": "यह इस पर निर्भर है कि ट्रांज़ैक्शन कब हुआ। 1 जनवरी 2027 या उसके बाद का हो: आपके बताने के 5 कैलेंडर दिन के अंदर बैंक को विवादित रकम अस्थायी रूप से वापस करनी होगी। उससे पहले का हो: 10 कार्य दिवस के अंदर।",
+     "hinglish": "Yeh is par depend karta hai ki transaction kab hua. 1 January 2027 ya uske baad: aapke inform karne ke 5 calendar days ke andar bank ko disputed amount temporarily reverse karna hoga. Usse pehle: 10 working days ke andar.",
+     "roman": "Yeh is par nirbhar hai ki len-den kab hua. 1 January 2027 ya uske baad: aapke batane ke 5 calendar din ke andar bank ko vivadit rakam kuch samay ke liye wapas karni hogi. Usse pehle: 10 kaam ke din ke andar."
+    }
+   }
   },
   {
    "id": "ombudsman-max-consequential-compensation",

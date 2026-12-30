@@ -128,6 +128,28 @@ class Guarding(unittest.TestCase):
         for reply in ("It was ₹10,000 earlier but has been ₹15,000 since August 2025.", "पहले ₹10,000 था, अब ₹15,000 है।"):
             self.assertEqual(self.guard.check(f["ask"]["en"], reply)["action"], "passed", reply)
 
+    def test_rule_that_covers_only_later_events_is_sent_with_both_figures(self):
+        f = FACTS["fraud-complaint-resolution-days"]
+        for lang in ("en", "hi", "hinglish", "roman"):
+            for reply, action in (("The limit is 90 days.", "dated"), ("The limit is 45 days.", "dated"), ("The limit is 30 days.", "corrected"),
+                                  ("I am not sure.", "answered")):
+                r = self.guard.check(f["ask"][lang], reply)
+                self.assertEqual(r["action"], action, (lang, reply))
+                self.assertIn("45", r["send"])
+                self.assertIn("90", r["send"])
+                self.assertIn(f["dated"]["older_url"], r["send"])
+        both = "45 days for transactions from 1 January 2027, 90 days for earlier ones."
+        self.assertEqual(self.guard.check(f["ask"]["en"], both)["action"], "passed")
+
+    def test_dated_wording_gives_the_figures_in_the_table(self):
+        for f in FACTS.values():
+            for lang, text in f.get("dated", {}).get("say", {}).items():
+                said = {q.value for q in find(text)}
+                want = {f.value} | ({f["dated"]["before"]} - {None})
+                self.assertLessEqual(want, said, (f.id, lang))
+                if f["dated"]["before"] is not None:
+                    self.assertIn(f["dated"]["before"], f.old, f.id)
+
     def test_other_topics_pass_through(self):
         self.assertEqual(self.guard.check("Which mutual fund should I buy?", "It depends.")["action"], "not covered")
 
@@ -146,11 +168,15 @@ class Published(unittest.TestCase):
         self.assertGreaterEqual(v["catch"]["rate"], 0.95)
         self.assertLessEqual(v["false_alarm"]["rate"], 0.05)
 
-    def test_new_rule_sent_for_an_older_event_counts_as_spoiled(self):
-        # m108: complained "weeks ago", so 90 days held. The reply said 90 and the guard sent 45.
-        g = exam.guard(FACTS)
+    def test_guard_exam_notices_a_new_rule_sent_for_an_older_event(self):
+        # m108: complained "weeks ago", so 90 days held. A guard without the date wording sends only 45 and spoils a right answer.
+        counts = lambda g: tuple(g["model"][k] for k in ("before", "after", "fixed", "spoiled"))
+        g = exam.guard({k: truth.Fact({a: b for a, b in f.items() if a != "dated"}) for k, f in FACTS.items()})
         self.assertIn("m108", g["still_wrong"])
-        self.assertEqual((g["model"]["before"], g["model"]["after"], g["model"]["fixed"], g["model"]["spoiled"]), (17, 2, 16, 1))
+        self.assertEqual(counts(g), (17, 2, 16, 1))
+        g = exam.guard(FACTS)
+        self.assertEqual(g["still_wrong"], ["m017"])
+        self.assertEqual(counts(g), (17, 1, 16, 0))
         self.assertEqual(g["undated"], ["m106", "m109"])
 
 

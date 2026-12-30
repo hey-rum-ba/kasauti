@@ -50,7 +50,7 @@ def present(g, facts):
     f = facts.get(g["fact"])
     if f:
         g = g | {"statement": f["statement"], "claimed_text": shown(f, g["claimed"]), "truth_text": shown(f, f.value),
-                 "verdict_text": VERDICTS[g["verdict"]]}
+                 "verdict_text": "Depends on when it happened" if g["action"] == "dated" else VERDICTS[g["verdict"]]}
     return g
 
 
