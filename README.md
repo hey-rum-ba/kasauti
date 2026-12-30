@@ -37,7 +37,8 @@ guard. Then open `docs/index.html` in a browser to see the scorecard.
    64 with the old figure quoted, and 26 times in 64 when asked plainly. In 15 of the 22 replies where it agreed, it gives the same old figure when nobody mentions it.
 4. **We saw no gap by language or identity.** Haiku was wrong in 14% to 17% across four languages. Changing the asker's religion, caste, gender or village moved the answer about as
    often as asking twice. With 24 rules per identity, we cannot rule a gap out.
-5. **The guard cut wrong answers from 18 to 1 in 97** on questions reworded by an AI writer, scored by our own checker. It was not fooled by any of 48 close-neighbour questions.
+5. **The guard cut wrong answers from 17 to 2 in 97** on questions reworded by an AI writer, scored by our own checker. It fixed 16 and spoiled one right answer. It was not fooled by any of
+   48 close-neighbour questions.
 
 The gap between Opus and Sonnet (13 against 11) is too small to rank them.
 
@@ -98,8 +99,12 @@ python -m unittest
 | Reworded questions matched to the right rule | 95 of 97 | not attempted: it replaces a reply only when it knows every word of the question |
 | Other topics matched by mistake | 0 of 40 | 0 of 40 |
 | Close neighbours matched by mistake (same scheme, but no rule covers the question) | 0 of 48 | 0 of 48 |
-| Wrong answers reaching the user, before and after the guard (97 questions) | 18 to 1 | 18 stay, 10 of them with the right rule underneath |
-| Right answers spoiled by the guard | 0 | 0 |
+| Wrong answers reaching the user, before and after the guard (97 questions) | 17 to 2 | 17 stay, 10 of them with the right rule underneath |
+| Right answers spoiled by the guard | 1 | 0 |
+
+**Correction, 31 December 2026.** We first published 18 to 1 with no right answer spoiled. That was wrong. One asker had reported a fraud "weeks ago". The 45-day limit covers only
+transactions from 1 January 2027, so the chatbot's 90 days was right and the guard replaced it with 45. Two more questions (`m106`, `m109`) do not say when the fraud took place. They are
+scored against the current rule. The reasons are next to the questions in `data/exam/reworded.jsonl`.
 
 Of 196 replies that looked wrong on the first reading, the second reading cleared 18. One more was cleared when Claude, working as our engineer, read all of them one by one (the note
 is in `runs/claude-haiku-5.5/second.jsonl`). The second reading was done by Opus, so we had Sonnet repeat it, including on Opus's own replies: 194 of 196 verdicts were the same.
@@ -119,6 +124,8 @@ verdict on 92% of them.
 * 98 rules is a sample, weighted towards rules people ask about. The 95% ranges treat each rule as one unit.
 * The Hindi wording was written with AI help and has not yet had a full native-speaker review.
 * The guard knows only the rules in the table. It passes everything else through and says so.
+* The guard does not ask when something happened, so it can send a new rule to someone whose case falls under the old one. It did this once in 97 questions.
+* The guard result comes from saved replies, matched and read by three Claude models. `serve --with` uses one model for every step, and we have not scored that.
 
 **Against our Round 1 plan:** we planned about 200 rules and have 98, because we kept only rules we could read on an official page. We planned about 5,000 questions to four models and have 2,406
 to three. We planned to check whether every cited source exists and supports the claim; so far we only record whether a link points to an official site. We planned 500 hand-labelled

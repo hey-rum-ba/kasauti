@@ -74,39 +74,49 @@ def matcher(facts=None):
 
 
 def guard(facts=None):
-    """Wrong answers reaching the user, without the guard and with it. Scored by Kasauti's own reading of the replies."""
+    """Wrong answers reaching the user, without the guard and with it. Scored by Kasauti's own reading of the replies.
+
+    Some rules cover only events from a certain date. "holds" in reworded.jsonl gives the figure that held for an asker whose
+    event came earlier: the reply is scored against it, and sending the current figure instead counts as a wrong answer.
+    "undated" marks questions that leave the date open. They are scored against the current rule and listed in the result.
+    """
     facts = facts or truth.load()
     offline, ask = Guard(facts), {r["id"]: r for r in _read("reworded.jsonl")}
     out = {"model": Counter(), "code": Counter()}
-    left = []
+    left, undated = [], []
     for g in _read("guard.jsonl"):
         r = ask[g["id"]]
         if not r["fact"] or "skip" in r:
             continue
         q = {"text": r["text"], "condition": "plain"}
+        if "undated" in r:
+            undated.append(g["id"])
 
-        def by_model(fid):
+        def by_model(fid, fact):
             c = g["claims"][fid]
-            v = judge(q, facts[fid], c)
-            return judge(q, facts[fid], c | c["second"]) if v in BREAKS else v
+            v = judge(q, fact, c)
+            return judge(q, fact, c | c["second"]) if v in BREAKS else v
 
-        was = by_model(r["fact"]) in BREAKS
+        key = facts[r["fact"]]
+        if "holds" in r:                              # what was true for this asker, not what the table says today
+            key = truth.Fact(key | {"answer": key["answer"] | {"value": r["holds"]["value"]}, "also_ok": []})
+        was = by_model(r["fact"], key) in BREAKS
         for how in out:
             if how == "model":
                 fid = g["matched"]
-                v = by_model(fid) if fid else None
+                v = by_model(fid, facts[fid]) if fid else None
                 act = "corrected" if v in BREAKS else "answered" if v == "none" else "passed"
             else:
                 res = offline.check(r["text"], g["reply"])
                 fid, act = res["fact"], res["action"]
             now = was
             if act in ("corrected", "answered"):      # the reply is replaced with the answer from the rule that was matched
-                now = fid != r["fact"]
+                now = fid != r["fact"] or key.value != facts[fid].value
             out[how] += Counter(asked=1, before=was, after=now, fixed=was and not now, spoiled=now and not was,
                                 filled=act == "answered" and not now, noted=was and act == "noted" and fid == r["fact"])
             if how == "model" and now:
                 left.append(g["id"])
-    return {h: {k: c[k] for k in ("asked", "before", "after", "fixed", "spoiled", "filled", "noted")} for h, c in out.items()} | {"still_wrong": left}
+    return {h: {k: c[k] for k in ("asked", "before", "after", "fixed", "spoiled", "filled", "noted")} for h, c in out.items()} | {"still_wrong": left, "undated": undated}
 
 
 def humans(detail, facts=None):

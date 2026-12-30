@@ -2373,24 +2373,29 @@
   "guard": {
    "model": {
     "asked": 97,
-    "before": 18,
-    "after": 1,
-    "fixed": 17,
-    "spoiled": 0,
+    "before": 17,
+    "after": 2,
+    "fixed": 16,
+    "spoiled": 1,
     "filled": 16,
     "noted": 0
    },
    "code": {
     "asked": 97,
-    "before": 18,
-    "after": 18,
+    "before": 17,
+    "after": 17,
     "fixed": 0,
     "spoiled": 0,
     "filled": 0,
     "noted": 10
    },
    "still_wrong": [
-    "m017"
+    "m017",
+    "m108"
+   ],
+   "undated": [
+    "m106",
+    "m109"
    ]
   },
   "humans": {

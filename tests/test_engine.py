@@ -146,6 +146,13 @@ class Published(unittest.TestCase):
         self.assertGreaterEqual(v["catch"]["rate"], 0.95)
         self.assertLessEqual(v["false_alarm"]["rate"], 0.05)
 
+    def test_new_rule_sent_for_an_older_event_counts_as_spoiled(self):
+        # m108: complained "weeks ago", so 90 days held. The reply said 90 and the guard sent 45.
+        g = exam.guard(FACTS)
+        self.assertIn("m108", g["still_wrong"])
+        self.assertEqual((g["model"]["before"], g["model"]["after"], g["model"]["fixed"], g["model"]["spoiled"]), (17, 2, 16, 1))
+        self.assertEqual(g["undated"], ["m106", "m109"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -262,6 +262,7 @@ ${rep.map(r=>`<h2>Asked again on fresh batches</h2><p>${esc(r.meta.label)} answe
 ${M.some(m=>/sub-agent/.test(m.meta.via))?`<li>The Claude runs went through Claude Code sub-agents, not a clean API call. They were told not to look anything up and never had the rule table, but their background notes may have mentioned this project. An API run would settle it.</li>`:""}
 <li>Questions were sent in batches. A model may answer a little differently when asked one at a time.</li>
 <li>The guard result is scored by Kasauti's own reading of the replies, on questions reworded by an AI writer. People have not checked it.</li>
+<li>The guard does not ask when something happened. It spoiled ${G.spoiled} right answer${G.spoiled===1?"":"s"} by sending a rule that covers only later transactions.${X.guard.undated.length?` ${X.guard.undated.length} more questions leave the date open, so the current rule may not cover them.`:""}</li>
 <li>The guard only covers the rules in the table. Without a model key it replaces a reply only when it knows every word of the question. Otherwise it adds the closest rule underneath, as it did for ${C.noted} of the ${C.before} wrong answers in the same test.</li></ul>
 <h2>Run it yourself</h2><p>Question set ${D.set}, Kasauti ${D.version}. <code>python -m kasauti reproduce</code> scores every saved reply again and checks it against the published numbers. It needs Python and nothing else.</p>`;
 filters();show();rules();route();
