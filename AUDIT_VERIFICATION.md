@@ -162,8 +162,39 @@ Suggested sentence for the deck: "We set the date to 2 January 2027, the day we 
 | 2 | The date is mentioned in a footnote but not explained | `slides.py:24` |
 | all | The guard result has no fresh, held-out evidence behind it | section 5 |
 
-## 8. What is blocked
+## 8. What was blocked at the time of the audit
 
-* **No API key** for Gemini, Sarvam, Groq, OpenAI or Anthropic is set, and there is no `.env`. That blocks the multi-company runs, scoring the live guard, latency and real cost, the model side of the injection test, a search-based comparison, and re-reading the 196.
-* **No human labels.** `data/labels/` holds only a README.
-* `python -m kasauti score`, `report` and `human-eval` do not exist yet. `reproduce` scores and rebuilds the pages today.
+At `8bbad21` there was no API key, no human label, and no `score`, `report` or `human-eval` command. Sarvam, Gemini and Groq keys arrived later the same day, so sections 9 to 11 replace this one.
+
+## 9. After: what Phase 2 changed
+
+Line numbers here are from the `claude/round2-audit` branch. Counts are from `docs/results.json`.
+
+| Brief item | Done | Where |
+|---|---|---|
+| 1. Clean API runs | Sarvam 105B, Gemini 3.5 Flash-Lite, gpt-oss 120B: 802 of 802. Gemini 3.8 Flash: 753 of 802, stopped by a limit of 20 requests a day | `runs/*/meta.json`, `kasauti/runner.py:50` |
+| 1. Claude over the API | **Not done.** No Anthropic key | |
+| 2. Live guard on held-out questions, cost, time | Done, on two sets | `kasauti/heldout.py`, section 11 |
+| 3. Replies written to fool the guard | 30 cases | `data/exam/adversarial.jsonl`, `tests/test_guard_adversarial.py` |
+| 4. Web search comparison | 20 rules: 16 right, 3 old, 1 undecided | `SEARCH_COMPARISON.md` |
+| 5. Hindi review sheet, 150 replies to label, `human-eval` | Ready. **No label and no native review is in yet** | `data/labels/hindi_review.md`, `data/exam/label_batch.json`, `kasauti/__main__.py:192` |
+| 6. One source of truth | `reproduce` compares every published count with a fresh scoring | `kasauti/__main__.py:54` |
+
+Closed from the summary table: item 3 (live guard scored), 5 (seven rules now carry `dated` in `data/facts.json`), 6 (the logged time leaves out the wait for free-plan limits). Item 4 is closed except one case, `a30`.
+
+## 10. Faults found while running, and fixed
+
+| Fault | Effect | Fix |
+|---|---|---|
+| Our parser dropped any matcher line that repeated the message before the rule, which Flash-Lite does often | The live guard matched only 55 of 103 held-out questions, and 11 of 30 trick replies got through | `kasauti/guard.py:124` and `:143`. Found on older development questions, tested in `MatcherAnswers` |
+| An unreadable matcher answer counted as "no rule" | A wrong reply passed without a word | One retry, then the offline matcher, which may only add a note (`guard.py:149`) |
+| gpt-oss groups digits with a thin space, `₹5 000` | Read as ₹5. Four right answers were marked wrong once the zero fix below was in | `kasauti/numbers.py:113`, tested in `ThinSpaces` |
+| Readers drop a zero when copying crore amounts | An old figure was filed as another wrong one. No verdict moved between right and wrong | `kasauti/extract.py:215`, tested in `Slips` |
+| Scorecard page: the grey "same person, twice" bar had another scale than the red bars beside it, the headline counted 6 models of 7, and a note said part runs compare on the plain questions | Misleading page | `kasauti/pages/index.html` |
+
+**Is gpt-oss really wrong 67.5% of the time?** I read 16 random wrong replies on unchanged rules against the rule. Fourteen are plainly wrong (seven days for an ATM reversal, 9 am for the first recovery call). Two are arguable:
+"₹4.5 lakh per person, so together ₹9 lakh" and "₹2 crore (₹20 lakh)", though neither gives the right figure. Its training ends in June 2024 and it ran at low reasoning effort.
+
+## 11. The live guard on held-out questions
+
+@AUDIT_HELD

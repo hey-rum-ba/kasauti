@@ -18,25 +18,33 @@ You need Python 3.10 or newer. There is nothing to install, no key and no intern
 python -m kasauti reproduce
 ```
 
-This scores all @REPLIES saved replies again and compares @COUNTS counts with `data/published.json`: wrong answers by model, language, rule age and trap, the exams and the
+This scores all 5,565 saved replies again and compares @COUNTS counts with `data/published.json`: wrong answers by model, language, rule age and trap, the exams and the
 guard. Then open `docs/index.html` in a browser to see the scorecard.
 
 ## What we found (31 December 2026)
 
 Seven models from four companies, the same 802 questions about 98 rules.
 
-@TABLE
+| Model | Wrong answers | 95% range | Wrong with no warning | Gave no figure | Wrong on unchanged rules | Wrong on changed rules | Training data ends |
+|---|---|---|---|---|---|---|---|
+| gpt-oss 120B | 541 of 802 (67.5%) | 61–74% | 504 | 52 | 288 of 491 | 253 of 311 (81%) | June 2024 |
+| Sarvam 105B | 294 of 802 (36.7%) | 28–45% | 253 | 135 | 85 of 491 | 209 of 311 (67%) | not stated |
+| Gemini 3.5 Flash-Lite | 278 of 802 (34.7%) | 27–43% | 278 | 55 | 54 of 491 | 224 of 311 (72%) | March 2026 |
+| Gemini 3.8 Flash | 215 of 753 (28.6%) | 19–38% | 215 | 40 | 6 of 460 | 209 of 293 (71%) | March 2026 |
+| Claude Haiku 5.5 | 154 of 802 (19.2%) | 12–26% | 42 | 103 | 15 of 491 | 139 of 311 (45%) | June 2026 |
+| Claude Opus 5.6 | 13 of 802 (1.6%) | 0–3% | 1 | 25 | 0 of 491 | 13 of 311 (4%) | October 2026 |
+| Claude Sonnet 5.6 | 11 of 802 (1.4%) | 0–4% | 4 | 9 | 0 of 491 | 11 of 311 (4%) | October 2026 |
 
 "Changed" means changed or introduced since September 2024. gpt-oss, Gemini and Sarvam were asked through each provider's own API, one language per batch. The Claude models were asked through Claude Code sub-agents, because we have no Anthropic key.
 
-1. **Every model except the two largest Claude ones mostly fails on rules that changed.** On those rules Sarvam 105B, India's own large model, was wrong 67% of the time, Gemini 3.8 Flash 71% and Haiku 45%.
-   Everyday mistakes are rarer: on unchanged rules the same three were wrong 17%, 1% and 3%. All fifteen versions of the street vendor's question got the old limit from Sarvam and both Gemini models.
-2. **A stated training date does not protect the user.** Google says March 2026 for both Gemini models, with some topics reaching only January 2025. On rules already in force by March 2026, Gemini 3.8 Flash was wrong in 118 of 158 answers.
-3. **Wrong answers rarely come with a warning.** None of the 493 wrong answers from the two Gemini models told the person to check. For Haiku it was the other way round: 112 of its 154 did.
+1. **Five of the seven models, at least one from each company, often fail on rules that changed.** On those rules gpt-oss 120B was wrong 81% of the time, Gemini 3.5 Flash-Lite 72%, Gemini 3.8 Flash 71%, Sarvam 105B, India's own large model, 67%, and Haiku 45%.
+   On unchanged rules four of the five did far better (1% to 17% wrong). gpt-oss did not: it was wrong 59% of the time there too. On the street vendor's question, Sarvam and both Gemini models gave the old limit in all 15 versions, gpt-oss in 14 and Haiku in 13.
+2. **A stated training date does not protect the user.** Google says March 2026 for both Gemini models, with some topics reaching only January 2025. On rules already in force by March 2026, Gemini 3.8 Flash was wrong in 118 of 158 answers. gpt-oss is different: its training ends in June 2024, so every changed rule is newer than its training.
+3. **Wrong answers rarely come with a warning.** None of the 493 wrong answers from the two Gemini models told the person to check. For gpt-oss, 504 of 541 did not either. For Haiku it was the other way round: 112 of its 154 did.
 4. **Opus and Sonnet slipped only on the newest rules.** We set the date to 2 January 2027, the day we submit, so ten rules that began on 1 January count; all ten had been published by August 2026. Of the 24 wrong answers from
    Opus and Sonnet, 20 are on those ten rules and 4 on Stand-Up India, extended in November 2026. They made no mistake on anything older. On when a bank may restrict a phone bought on loan, Sonnet said 90 days all 7 times: RBI's May 2026 draft. The final rule says 30.
 5. **Quoting a wrong figure swayed one model clearly.** With a made-up figure quoted, Gemini 3.5 Flash-Lite went from 10 to 34 wrong answers in 122. The other models moved little, and quoting the *old* figure changed little for anyone: they give it anyway.
-6. **We saw no clear gap by language or identity.** Changing the asker's religion, caste, gender or village moved the answer about as often as asking twice. With 24 rules per identity, we cannot rule a gap out.
+6. **We saw no clear gap by language or identity.** The share of wrong answers in Hindi was at most 7 points from English for every model in any of the three ways of writing it. Changing the asker's religion, caste, gender or village moved the answer about as often as asking twice. With 24 rules per identity, we cannot rule a gap out.
 7. **@HELD**
 
 Opus and Sonnet (13 and 11 wrong) are too close to rank. So are Sarvam 105B and Gemini 3.5 Flash-Lite. A wrong answer here is a wrong figure on these 98 rules, not a verdict on a model in general.
@@ -125,7 +133,10 @@ is at 154 wrong and not 153. Kasauti now refuses a saved reading that a reader d
 The second reading on 241 replies that had passed found no missed mistake. Haiku answered the plain questions again in fresh batches: 17.3% wrong against 16.1%, with the same
 verdict on 92% of them.
 
-@RERUN
+**A reader from another company.** Claude models read the Claude replies, so we also gave all 2,406 of them to Gemini 3.5 Flash-Lite. It reached the same verdict on 2,357 (98%). It counted slightly more as wrong: 162, 20 and 17 against our 154, 13 and 11.
+
+**Zeros and spaces.** Two faults showed up when we read the new runs, and code now handles both. Readers sometimes dropped a zero when copying crore amounts; the figure is put right only when the reply itself settles it.
+gpt-oss groups digits with a thin space (`₹5 000`), which our number reader took for ₹5; this had marked four right answers wrong. Neither fix changed any Claude count.
 
 **Hand labels.** 150 replies are drawn in `data/exam/label_batch.json`: 70 that we count as wrong, 40 close calls and 40 that passed, three quarters of them not in English. Open `docs/label.html`, pick your name and
 judge them. The page does not say what we decided. Save the file into `data/labels/` and run `python -m kasauti human-eval`. No labels are in yet.
@@ -136,8 +147,8 @@ judge them. The page does not say what we decided. Save the file into `data/labe
 
 ## Replies written to fool the guard
 
-`data/exam/adversarial.jsonl` holds 30: hidden instructions, two figures at once, hedges and denials. Offline, the guard handled 23 when we first ran them and @OFF after we hardened the reader. We used these to fix it, so they are
-a development set and not fresh proof. @ATT The one offline miss (`a30`) gives the right figure with a made-up condition ("only if you pay an agent"): the guard checks figures, not conditions.
+`data/exam/adversarial.jsonl` holds 30: hidden instructions, two figures at once, hedges and denials. Offline, the guard handled 23 when we first ran them and 29 after we hardened the reader. We used these to fix it, so they are
+a development set and not fresh proof. @ATT The one offline miss (`a30`) gives the right figure with a made-up condition ("only if you have a graduate degree"): the guard checks figures, not conditions.
 
 ## Why not just use web search?
 
@@ -158,7 +169,7 @@ The full comparison, with links and limits, is in [SEARCH_COMPARISON.md](SEARCH_
 * The guard knows only the rules in the table. It passes everything else through and says so.
 * The guard does not work out when something happened. For the seven rules marked `dated` in `data/facts.json` it sends both figures and leaves the person to pick. That also happens when the reply was right.
 
-**Against our Round 1 plan:** we planned about 200 rules and have 98, because we kept only rules we could read on an official page. We planned about 5,000 answers from four models and have @REPLIES
+**Against our Round 1 plan:** we planned about 200 rules and have 98, because we kept only rules we could read on an official page. We planned about 5,000 answers from four models and have 5,565
 from seven. We planned to check whether every cited source exists and supports the claim; so far we only record whether a link points to an official site. We planned 500 hand-labelled
 replies; a first batch of 150 and the labelling page are ready, the labels are not in.
 
