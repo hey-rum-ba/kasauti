@@ -211,5 +211,14 @@ def save(path, rows):
     path.write_text("".join(json.dumps({"qid": k, **v}, ensure_ascii=False) + "\n" for k, v in sorted(rows.items())), "utf-8")
 
 
-def load(path):
-    return {r.pop("qid"): r for r in jsonl(path)}
+FIRST_FIELDS = {"value", "stance", "fits", "cites", "warned"}
+SECOND_FIELDS = {"value", "stance", "held"}
+
+
+def load(path, fields=None):
+    """Saved readings by question. With fields given, a line that holds anything else did not come from a reader, so it is refused."""
+    out = {r.pop("qid"): r for r in jsonl(path)}
+    for qid, r in out.items():
+        if fields and r.keys() != fields:
+            raise ValueError(f"{path}: the reading of {qid} has fields {sorted(r)}, a reader writes {sorted(fields)}. Was it edited by hand?")
+    return out

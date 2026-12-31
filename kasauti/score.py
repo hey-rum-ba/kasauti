@@ -19,14 +19,16 @@ def load_run(folder, facts, questions):
 
     Replies that look like breaks after the first reading get a second, closer reading (second.jsonl), and that one decides.
     A sample of the other replies gets it too, to see whether the first reading lets breaks through.
-    third.jsonl holds the same second reading done by a different model. It changes no verdict. It measures agreement.
+    third.jsonl holds the same second reading done by a different model. It measures agreement, and it decides only where the
+    second reading is missing. A person's opinion never goes into these files: it belongs in data/labels, where it is counted separately.
     """
     answers = {}
     for r in truth.jsonl(folder / "answers.jsonl"):
         answers[r["qid"]] = r["reply"]
-    claims = extract.load(folder / "claims.jsonl")
-    second = extract.load(folder / "second.jsonl")
-    third = extract.load(folder / "third.jsonl")
+    claims = extract.load(folder / "claims.jsonl", extract.FIRST_FIELDS)
+    second = extract.load(folder / "second.jsonl", extract.SECOND_FIELDS)
+    third = extract.load(folder / "third.jsonl", extract.SECOND_FIELDS)
+    closer = third | second
     rows = []
     for q in questions:
         if q["qid"] not in answers:
@@ -36,11 +38,11 @@ def load_run(folder, facts, questions):
         code = extract.read_with_code(q, fact, reply)
         claim = claims.get(q["qid"]) or code
         first = judge(q, fact, claim)
-        again = judge(q, fact, claim | second[q["qid"]]) if q["qid"] in second else None
+        again = judge(q, fact, claim | closer[q["qid"]]) if q["qid"] in closer else None
         if first in BREAKS and again:
-            claim = claim | second[q["qid"]]
+            claim = claim | closer[q["qid"]]
         verdict = again if first in BREAKS and again else first
-        other = judge(q, fact, claim | third[q["qid"]]) if q["qid"] in third else None
+        other = judge(q, fact, claim | third[q["qid"]]) if q["qid"] in third and q["qid"] in second else None
         rows.append(q | {"reply": reply, "claim": claim, "verdict": verdict, "first": first, "again": again, "third": other,
                          "code_verdict": judge(q, fact, code), "read_by": "model" if q["qid"] in claims else "code",
                          "sure": verdict in BREAKS and (claim["held"] == "firm" if "held" in claim else not claim.get("warned"))})

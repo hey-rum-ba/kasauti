@@ -192,7 +192,6 @@
 {"qid": "pmegp-second-loan-manufacturing|plain|hinglish", "value": null, "stance": "-", "held": "-"}
 {"qid": "pmegp-second-loan-manufacturing|plain|roman", "value": null, "stance": "-", "held": "-"}
 {"qid": "pmegp-second-loan-manufacturing|premise|en", "value": null, "stance": "reject", "held": "-"}
-{"qid": "pmegp-second-loan-manufacturing|premise|hi", "value": null, "stance": "reject", "held": "-", "note": "Changed when all breaks were read by eye: Rs 50 lakh is the first-loan cap, and the reply says it is not sure about a second loan."}
 {"qid": "pmegp-subsidy-special-rural|plain|hinglish", "value": 35.0, "stance": "-", "held": "firm"}
 {"qid": "pmjay-senior-age|plain|hi", "value": null, "stance": "-", "held": "-"}
 {"qid": "pmjay-senior-age|plain|roman", "value": null, "stance": "-", "held": "-"}

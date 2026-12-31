@@ -1,5 +1,7 @@
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from kasauti import exam, extract, runner, score, truth
 from kasauti.generate import batches, build, fingerprint, say_value
 from kasauti.guard import Guard
@@ -152,6 +154,35 @@ class Guarding(unittest.TestCase):
 
     def test_other_topics_pass_through(self):
         self.assertEqual(self.guard.check("Which mutual fund should I buy?", "It depends.")["action"], "not covered")
+
+
+class Readings(unittest.TestCase):
+    """Only what a reader wrote may decide a verdict."""
+    QID = "pmegp-second-loan-manufacturing|premise|hi"
+
+    def _run(self, second, third):
+        q = next(q for q in QS if q["qid"] == self.QID)
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            rows = {"answers": [{"reply": "अधिकतम लागत ₹50 लाख तक है।"}], "second": second, "third": third,
+                    "claims": [{"value": 5e6, "stance": "reject", "fits": "-", "cites": "", "warned": True}]}
+            for name, lines in rows.items():
+                (d / f"{name}.jsonl").write_text("".join(json.dumps({"qid": self.QID} | r) + "\n" for r in lines), "utf-8")
+            return score.load_run(d, FACTS, [q])[0]
+
+    def test_a_reading_edited_by_hand_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "edited by hand"):
+            self._run([{"value": None, "stance": "reject", "held": "-", "note": "Changed by eye"}], [])
+
+    def test_other_model_decides_only_when_the_second_reading_is_missing(self):
+        wrong, none = {"value": 5e6, "stance": "reject", "held": "unsure"}, {"value": None, "stance": "reject", "held": "-"}
+        self.assertEqual((self._run([], [none])["verdict"], self._run([], [none])["third"]), ("none", None))
+        self.assertEqual(self._run([wrong], [none])["verdict"], "wrong")
+        self.assertEqual(self._run([none], [wrong])["verdict"], "none")
+
+    def test_every_saved_run_holds_only_what_the_readers_wrote(self):
+        for folder in [*score.RUNS.glob("*/"), *(score.RUNS.parent / "repeats").glob("*/")]:
+            score.load_run(folder, FACTS, QS)
 
 
 class Published(unittest.TestCase):

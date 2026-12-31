@@ -25,7 +25,7 @@ guard. Then open `docs/index.html` in a browser to see the scorecard.
 
 | Model | Wrong answers | 95% range | Wrong with no warning | Rules unchanged since before Sep 2024 | In force before its training data ended | Came into force later |
 |---|---|---|---|---|---|---|
-| Claude Haiku 5.5 | 153 of 802 (19.1%) | 12.3–26.4% | 42 | 14 of 491 | 94 of 214 | 45 of 97 |
+| Claude Haiku 5.5 | 154 of 802 (19.2%) | 12.4–26.3% | 42 | 15 of 491 | 94 of 214 | 45 of 97 |
 | Claude Opus 5.6 | 13 of 802 (1.6%) | 0.3–3.3% | 1 | 0 of 491 | 0 of 246 | 13 of 65 |
 | Claude Sonnet 5.6 | 11 of 802 (1.4%) | 0–3.6% | 4 | 0 of 491 | 0 of 246 | 11 of 65 |
 
@@ -109,8 +109,9 @@ We then fixed the guard. Five rules in the table cover only events from a certai
 guard code on the saved readings, where it used to repeat the guard's decisions separately. The result is 17 to 1. Two more questions (`m106`, `m109`) do not say when the fraud took place. They are scored against
 the current rule, and the guard's answer to them now covers both cases.
 
-Of 196 replies that looked wrong on the first reading, the second reading cleared 18. One more was cleared when Claude, working as our engineer, read all of them one by one (the note
-is in `runs/claude-haiku-5.5/second.jsonl`). The second reading was done by Opus, so we had Sonnet repeat it, including on Opus's own replies: 194 of 196 verdicts were the same.
+Of 196 replies that looked wrong on the first reading, the second reading cleared 18. The second reading was done by Opus, so we had Sonnet repeat it, including on Opus's own replies: 194 of 195 verdicts were the same. The 196th has no
+second reading any more. Claude, working as our engineer, had overwritten it by hand to clear the reply, and we removed that on 31 December 2026. Sonnet's blind reading decides it, so Haiku
+is at 154 wrong and not 153. Kasauti now refuses a saved reading that a reader did not write.
 The second reading on 241 replies that had passed found no missed mistake. Haiku answered the plain questions again in fresh batches: 17.3% wrong against 16.1%, with the same
 verdict on 92% of them.
 
