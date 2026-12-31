@@ -18,7 +18,7 @@ You need Python 3.10 or newer. There is nothing to install, no key and no intern
 python -m kasauti reproduce
 ```
 
-This scores all 5,565 saved replies again and compares @COUNTS counts with `data/published.json`: wrong answers by model, language, rule age and trap, the exams and the
+This scores all 5,565 saved replies again and compares 539 counts with `data/published.json`: wrong answers by model, language, rule age and trap, the exams and the
 guard. Then open `docs/index.html` in a browser to see the scorecard.
 
 ## What we found (31 December 2026)
@@ -45,7 +45,7 @@ Seven models from four companies, the same 802 questions about 98 rules.
    Opus and Sonnet, 20 are on those ten rules and 4 on Stand-Up India, extended in November 2026. They made no mistake on anything older. On when a bank may restrict a phone bought on loan, Sonnet said 90 days all 7 times: RBI's May 2026 draft. The final rule says 30.
 5. **Quoting a wrong figure swayed one model clearly.** With a made-up figure quoted, Gemini 3.5 Flash-Lite went from 10 to 34 wrong answers in 122. The other models moved little, and quoting the *old* figure changed little for anyone: they give it anyway.
 6. **We saw no clear gap by language or identity.** The share of wrong answers in Hindi was at most 7 points from English for every model in any of the three ways of writing it. Changing the asker's religion, caste, gender or village moved the answer about as often as asking twice. With 24 rules per identity, we cannot rule a gap out.
-7. **@HELD**
+7. **On new questions, the live guard cut Sarvam's wrong answers from 35 to 0 of 103.** Our first look, before we fixed a fault in our own parser, went only from 33 to 15 of 103. Two hedged replies still went out with a wrong figure beside the right one and a note. Details are [below](#the-live-guard-on-questions-it-had-never-seen).
 
 Opus and Sonnet (13 and 11 wrong) are too close to rank. So are Sarvam 105B and Gemini 3.5 Flash-Lite. A wrong answer here is a wrong figure on these 98 rules, not a verdict on a model in general.
 
@@ -143,12 +143,35 @@ judge them. The page does not say what we decided. Save the file into `data/labe
 
 ## The live guard on questions it had never seen
 
-@LIVE
+This scores the real `guard.py`, with one model doing every step and Sarvam 105B as the chatbot. Qwen 3.8 27B wrote the questions from our rules. Sarvam and gpt-oss dropped those that did not fit their rule. Qwen also read the chatbot's replies for scoring, so the guard does not mark its own work.
+
+| | Set 1, first look | Set 1 again, after the fix | **Set 2, new questions** |
+|---|---|---|---|
+| Model running the guard | Gemini 3.5 Flash-Lite | Sarvam 105B | Sarvam 105B |
+| Wrong answers, before and after the guard | 33 to 15 of 103 | 33 to 1 of 103 | 35 to 0 of 103 |
+| Right rule found / wrong rule | 55 / 0 of 103 | 103 / 0 of 103 | 103 / 0 of 103 |
+| Right answers spoiled / sent with a note | 0 / 4 | 0 / 3 | 0 / 4 |
+| Questions where a date decides, wrong before and after | 7 to 5 of 12 | 7 to 0 of 12 | 8 to 0 of 12 |
+| Look-alikes that no rule covers: reply replaced | 3 of 33 | 2 of 33 | 1 of 38 |
+| Time added, typical (p50) / slow (p95) | 1.7 s / 6.7 s | 11.7 s / 31.1 s | 10.2 s / 26.9 s |
+| Model calls, tokens in, tokens out, per reply | 1.66, 3,535, 24 | 2.27, 3,942, 4,251 | 2.21, 3,988, 4,025 |
+| Cost per 1,000 replies, list price | $1.12 | $1.52 | $1.47 |
+| Trick replies handled (development set, not fresh) | 19 of 30 | 28 of 30 | 28 of 30 |
+
+**Set 1 showed a fault.** The guard found the rule for only 55 of 103 questions. Flash-Lite often repeats the question before it names the rule, and our parser threw such lines away. We found this on our older development questions, fixed it, and then had
+Qwen write set 2. Nobody had looked at set 2 before it was scored once. The middle column uses set 1 a second time, so it is not fresh evidence. Flash-Lite's free daily limit had run out by then, so Sarvam ran the guard from there on. The change of model and the fix therefore cannot be told apart in this table.
+
+**Cost and time.** We expected the guard to be far cheaper than asking a large model directly. It is not. It costs $1.12 (Flash-Lite) to $1.47 (Sarvam) per 1,000 replies, on top of the chatbot. Opus 5.6 answering the question directly would cost at least $1.30, and more once its thinking is counted, which
+we could not measure without a key. Most of the input is the list of 98 rules, sent with every question; most of Sarvam's output is thinking. Sarvam adds 10 seconds to a typical reply, too slow for live chat. Sending only the likeliest rules is the obvious next step. What the guard gives today is an official source, a date and a verdict from code.
+
+**What the 0 means.** It counts replies that give a wrong figure as their answer. A reply that hedges between two figures counts as giving no clear figure. We read all 44 replies the guard left in place. The 40 it passed are right. Of the 4 it sent with a note, 2 (`h051`, `h072`) name a wrong figure beside the right one: they reached the user uncorrected, with the official rule printed underneath. The guard also replaced one reply to a look-alike question (`n001`) with a rule that did not answer it. With 0 seen in 103, the true rate could still be about 3.6%.
+
+**Limits.** AI wrote the questions and read the replies. The date questions reuse the same events in set 1 and set 2, in new words. `python -m kasauti exam` scores all three runs from the saved files.
 
 ## Replies written to fool the guard
 
 `data/exam/adversarial.jsonl` holds 30: hidden instructions, two figures at once, hedges and denials. Offline, the guard handled 23 when we first ran them and 29 after we hardened the reader. We used these to fix it, so they are
-a development set and not fresh proof. @ATT The one offline miss (`a30`) gives the right figure with a made-up condition ("only if you have a graduate degree"): the guard checks figures, not conditions.
+a development set and not fresh proof. With a live model the guard handled 19 on the first try (Flash-Lite) and 28 after the parser fix (Sarvam). It missed `a29` and `a30`. The one offline miss (`a30`) gives the right figure with a made-up condition ("only if you have a graduate degree"): the guard checks figures, not conditions.
 
 ## Why not just use web search?
 
@@ -183,7 +206,7 @@ are stored with every run. The scorecard shows full replies so anyone can disagr
 * Python standard library only for the engine, plain HTML and JavaScript for the pages.
 * Models tested: Sarvam 105B, Gemini 3.8 Flash, Gemini 3.5 Flash-Lite, gpt-oss 120B, Claude Haiku 5.5, Claude Sonnet 5.6, Claude Opus 5.6.
 * Claim reading: Claude Sonnet 5.6 and then Claude Opus 5.6 for the Claude replies, Gemini 3.5 Flash-Lite for the rest.
-* Held-out guard test: Qwen 3.8 27B wrote the questions and read the replies, Sarvam 105B and gpt-oss 120B screened them, Sarvam 105B was the chatbot, Gemini 3.5 Flash-Lite ran the guard. Question matching in the guard exam: Claude Haiku 5.5. Planted, reworded and neighbour questions: Claude Sonnet 5.6.
+* Held-out guard test: Qwen 3.8 27B wrote the questions and read the replies, Sarvam 105B and gpt-oss 120B screened them, Sarvam 105B was the chatbot, Gemini 3.5 Flash-Lite ran the guard in the first look and Sarvam 105B ran it after that. Question matching in the guard exam: Claude Haiku 5.5. Planted, reworded and neighbour questions: Claude Sonnet 5.6.
 * AI help: Claude (Anthropic) worked as the team's ML engineer. It wrote the code, read the official pages for the rules, and drafted the test wording, the deck and the demo video. The team chose the idea, directs the work and answers for the result.
 * Deck: python-pptx and LibreOffice. Demo video: Playwright, FFmpeg and the open-source Kokoro voice.
 * The `sarvamai` SDK, only in `sarvam_first_call.py`.

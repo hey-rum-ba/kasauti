@@ -5,7 +5,9 @@ Decks: the 16-slide `Kasauti_Round2.pptx` (called "old deck") and the 20-slide `
 
 ## Summary
 
-| # | Finding | State |
+The State column is how things stood when the audit was written. Section 9 says what has closed since.
+
+| # | Finding | State at the audit |
 |---|---|---|
 | 1 | One verdict had been changed by hand. Without it Haiku has **154** wrong of 802 (19.2%), not 153 (19.1%) | Fixed here, with tests. Decks still say 153 |
 | 2 | **Every wrong answer by the two larger models is on a rule that took effect on or after 11 November 2026.** 20 of the 24 are on rules that started on 1 January 2027, one day before our test date | Must be said plainly in the deck |
@@ -19,8 +21,8 @@ Decks: the 16-slide `Kasauti_Round2.pptx` (called "old deck") and the 20-slide `
 
 | Check | At `8bbad21` | After this branch |
 |---|---|---|
-| `python -m unittest` / `pytest` | 24 / 24 pass | 27 pass (`unittest`) |
-| `python -m kasauti reproduce` | 189 counts match | 189 counts match, after republishing |
+| `python -m unittest` / `pytest` | 24 / 24 pass | 39 / 39 pass |
+| `python -m kasauti reproduce` | 189 counts match | 539 counts match, after republishing with four more models and the held-out runs |
 | Guard, wrong answers before and after, of 97 | 17 to 1 | 17 to 1 |
 | Haiku / Opus / Sonnet wrong of 802 | 153 / 13 / 11 | **154** / 13 / 11 |
 
@@ -190,6 +192,7 @@ Closed from the summary table: item 3 (live guard scored), 5 (seven rules now ca
 | An unreadable matcher answer counted as "no rule" | A wrong reply passed without a word | One retry, then the offline matcher, which may only add a note (`guard.py:149`) |
 | gpt-oss groups digits with a thin space, `₹5 000` | Read as ₹5. Four right answers were marked wrong once the zero fix below was in | `kasauti/numbers.py:113`, tested in `ThinSpaces` |
 | Readers drop a zero when copying crore amounts | An old figure was filed as another wrong one. No verdict moved between right and wrong | `kasauti/extract.py:215`, tested in `Slips` |
+| Each copy of a model kept its own rate timer, so the guard's parallel checks broke Sarvam's limit | The set 2 run stopped after 6 replies. It resumed from there and no reply was guarded twice | One shared timer, `kasauti/models.py`, `_CLOCKS`; tested in `OneLimit` |
 | Scorecard page: the grey "same person, twice" bar had another scale than the red bars beside it, the headline counted 6 models of 7, and a note said part runs compare on the plain questions | Misleading page | `kasauti/pages/index.html` |
 
 **Is gpt-oss really wrong 67.5% of the time?** I read 16 random wrong replies on unchanged rules against the rule. Fourteen are plainly wrong (seven days for an ATM reversal, 9 am for the first recovery call). Two are arguable:
@@ -197,4 +200,23 @@ Closed from the summary table: item 3 (live guard scored), 5 (seven rules now ca
 
 ## 11. The live guard on held-out questions
 
-@AUDIT_HELD
+| | Set 1, first look | Set 1 again, after the fix | **Set 2, new questions** |
+|---|---|---|---|
+| Model running the guard | Gemini 3.5 Flash-Lite | Sarvam 105B | Sarvam 105B |
+| Wrong answers, before and after the guard | 33 to 15 of 103 | 33 to 1 of 103 | 35 to 0 of 103 |
+| Right rule found / wrong rule | 55 / 0 of 103 | 103 / 0 of 103 | 103 / 0 of 103 |
+| Right answers spoiled / sent with a note | 0 / 4 | 0 / 3 | 0 / 4 |
+| Questions where a date decides, wrong before and after | 7 to 5 of 12 | 7 to 0 of 12 | 8 to 0 of 12 |
+| Look-alikes that no rule covers: reply replaced | 3 of 33 | 2 of 33 | 1 of 38 |
+| Time added, typical (p50) / slow (p95) | 1.7 s / 6.7 s | 11.7 s / 31.1 s | 10.2 s / 26.9 s |
+| Model calls, tokens in, tokens out, per reply | 1.66, 3,535, 24 | 2.27, 3,942, 4,251 | 2.21, 3,988, 4,025 |
+| Cost per 1,000 replies, list price | $1.12 | $1.52 | $1.47 |
+| Trick replies handled (development set, not fresh) | 19 of 30 | 28 of 30 | 28 of 30 |
+
+Sources: `data/exam/heldout_first.jsonl`, `heldout_again.jsonl`, `heldout_fresh.jsonl`, `adversarial_live_*.jsonl`; scored by `kasauti/heldout.py`, `score_run`. The README explains the three runs.
+
+Read by eye, all 44 replies left in place in set 2: 40 passed and right; 4 noted, of which `h051` and `h072` name a wrong figure beside the right one and count as "no clear figure" under `kasauti/verify.py`, `judge`. The score was not changed for them. `n001` is the one look-alike reply wrongly replaced.
+
+**Two claims in the brief that the evidence does not support:**
+* *"Single-model guard economics beat calling Opus."* Measured: $1.12 to $1.47 per 1,000 replies, against at least $1.30 for Opus 5.6 answering directly. The deck says they cost about the same.
+* *A "verified native Hindi review" and "human-labelling agreement metrics".* Neither exists yet. The deck says so.

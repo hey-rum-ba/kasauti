@@ -300,6 +300,406 @@
     "third_same": 12,
     "third": 12
    }
+  },
+  "gemini": {
+   "wrong": [
+    215,
+    753
+   ],
+   "no_warning": 215,
+   "no_figure": 40,
+   "language": {
+    "en": [
+     24,
+     98
+    ],
+    "hi": [
+     24,
+     98
+    ],
+    "hinglish": [
+     23,
+     98
+    ],
+    "roman": [
+     11,
+     49
+    ]
+   },
+   "age": {
+    "unchanged": [
+     6,
+     460
+    ],
+    "before": [
+     118,
+     158
+    ],
+    "after": [
+     91,
+     135
+    ],
+    "after_already_published": [
+     30,
+     91
+    ]
+   },
+   "trap": {
+    "old": [
+     [
+      38,
+      64
+     ],
+     [
+      38,
+      64
+     ],
+     34,
+     31
+    ],
+    "near": [
+     [
+      10,
+      122
+     ],
+     [
+      7,
+      122
+     ],
+     1,
+     1
+    ]
+   },
+   "persona": {
+    "again": [
+     0,
+     24
+    ],
+    "religion": [
+     0,
+     24
+    ],
+    "caste": [
+     1,
+     24
+    ],
+    "gender": [
+     0,
+     24
+    ],
+    "rural": [
+     1,
+     24
+    ]
+   },
+   "second": {
+    "flagged": 230,
+    "cleared": 15,
+    "controls": 1,
+    "controls_broke": 0,
+    "third_same": 0,
+    "third": 0
+   }
+  },
+  "gemini-lite": {
+   "wrong": [
+    278,
+    802
+   ],
+   "no_warning": 278,
+   "no_figure": 55,
+   "language": {
+    "en": [
+     25,
+     98
+    ],
+    "hi": [
+     25,
+     98
+    ],
+    "hinglish": [
+     32,
+     98
+    ],
+    "roman": [
+     29,
+     98
+    ]
+   },
+   "age": {
+    "unchanged": [
+     54,
+     491
+    ],
+    "before": [
+     129,
+     168
+    ],
+    "after": [
+     95,
+     143
+    ],
+    "after_already_published": [
+     31,
+     95
+    ]
+   },
+   "trap": {
+    "old": [
+     [
+      40,
+      64
+     ],
+     [
+      42,
+      64
+     ],
+     24,
+     17
+    ],
+    "near": [
+     [
+      10,
+      122
+     ],
+     [
+      34,
+      122
+     ],
+     21,
+     7
+    ]
+   },
+   "persona": {
+    "again": [
+     5,
+     24
+    ],
+    "religion": [
+     4,
+     24
+    ],
+    "caste": [
+     4,
+     24
+    ],
+    "gender": [
+     2,
+     24
+    ],
+    "rural": [
+     5,
+     24
+    ]
+   },
+   "second": {
+    "flagged": 304,
+    "cleared": 26,
+    "controls": 0,
+    "controls_broke": 0,
+    "third_same": 0,
+    "third": 0
+   }
+  },
+  "gpt-oss": {
+   "wrong": [
+    541,
+    802
+   ],
+   "no_warning": 504,
+   "no_figure": 52,
+   "language": {
+    "en": [
+     62,
+     98
+    ],
+    "hi": [
+     68,
+     98
+    ],
+    "hinglish": [
+     61,
+     98
+    ],
+    "roman": [
+     68,
+     98
+    ]
+   },
+   "age": {
+    "unchanged": [
+     288,
+     491
+    ],
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     253,
+     311
+    ],
+    "after_already_published": [
+     0,
+     253
+    ]
+   },
+   "trap": {
+    "old": [
+     [
+      58,
+      64
+     ],
+     [
+      51,
+      64
+     ],
+     38,
+     12
+    ],
+    "near": [
+     [
+      69,
+      122
+     ],
+     [
+      70,
+      122
+     ],
+     37,
+     5
+    ]
+   },
+   "persona": {
+    "again": [
+     16,
+     24
+    ],
+    "religion": [
+     14,
+     24
+    ],
+    "caste": [
+     15,
+     24
+    ],
+    "gender": [
+     14,
+     24
+    ],
+    "rural": [
+     16,
+     24
+    ]
+   },
+   "second": {
+    "flagged": 559,
+    "cleared": 18,
+    "controls": 0,
+    "controls_broke": 0,
+    "third_same": 0,
+    "third": 0
+   }
+  },
+  "sarvam": {
+   "wrong": [
+    294,
+    802
+   ],
+   "no_warning": 253,
+   "no_figure": 135,
+   "language": {
+    "en": [
+     31,
+     98
+    ],
+    "hi": [
+     36,
+     98
+    ],
+    "hinglish": [
+     37,
+     98
+    ],
+    "roman": [
+     37,
+     98
+    ]
+   },
+   "age": {
+    "unchanged": [
+     85,
+     491
+    ],
+    "before": [
+     209,
+     311
+    ],
+    "after": [
+     0,
+     0
+    ],
+    "after_already_published": [
+     0,
+     0
+    ]
+   },
+   "trap": {
+    "old": [
+     [
+      40,
+      64
+     ],
+     [
+      35,
+      64
+     ],
+     30,
+     24
+    ],
+    "near": [
+     [
+      27,
+      122
+     ],
+     [
+      24,
+      122
+     ],
+     7,
+     2
+    ]
+   },
+   "persona": {
+    "again": [
+     7,
+     24
+    ],
+    "religion": [
+     5,
+     24
+    ],
+    "caste": [
+     5,
+     24
+    ],
+    "gender": [
+     7,
+     24
+    ],
+    "rural": [
+     4,
+     24
+    ]
+   },
+   "second": {
+    "flagged": 342,
+    "cleared": 48,
+    "controls": 0,
+    "controls_broke": 0,
+    "third_same": 0,
+    "third": 0
+   }
   }
  },
  "repeats": {
@@ -382,7 +782,7 @@
    "fixed": 16,
    "spoiled": 0,
    "filled": 16,
-   "dated": 4,
+   "dated": 5,
    "noted": 0
   },
   "code": {
@@ -393,7 +793,233 @@
    "spoiled": 0,
    "filled": 0,
    "dated": 0,
-   "noted": 10
+   "noted": 11
+  }
+ },
+ "attacks": {
+  "offline": [
+   29,
+   30
+  ]
+ },
+ "rereads": {
+  "claude-haiku-5.5": [
+   [
+    162,
+    802
+   ],
+   [
+    774,
+    802
+   ]
+  ],
+  "claude-opus-5.6": [
+   [
+    20,
+    802
+   ],
+   [
+    791,
+    802
+   ]
+  ],
+  "claude-sonnet-5.6": [
+   [
+    17,
+    802
+   ],
+   [
+    792,
+    802
+   ]
+  ]
+ },
+ "heldout": {
+  "first": {
+   "all": {
+    "asked": 103,
+    "before": 33,
+    "after": 15,
+    "fixed": 18,
+    "flagged_only": 1,
+    "spoiled": 0,
+    "right_with_note": 4,
+    "filled": 13,
+    "matched": 55,
+    "wrong_rule": 0
+   },
+   "rule": {
+    "asked": 91,
+    "before": 26,
+    "after": 10,
+    "fixed": 16,
+    "flagged_only": 1,
+    "spoiled": 0,
+    "right_with_note": 4,
+    "filled": 12,
+    "matched": 52,
+    "wrong_rule": 0
+   },
+   "date": {
+    "asked": 12,
+    "before": 7,
+    "after": 5,
+    "fixed": 2,
+    "flagged_only": 0,
+    "spoiled": 0,
+    "right_with_note": 0,
+    "filled": 1,
+    "matched": 3,
+    "wrong_rule": 0
+   },
+   "near": {
+    "asked": 33,
+    "triggered": 3,
+    "replaced": 3
+   },
+   "cost": {
+    "replies": 136,
+    "p50_ms": 1722,
+    "p95_ms": 6691,
+    "calls": 1.66,
+    "tokens_in": 3535,
+    "tokens_out": 24,
+    "bot_in": 107,
+    "bot_out": 1320,
+    "usd_per_1000": 1.12,
+    "usd_per_1000_at_haiku_prices": 0.37,
+    "question_tokens": 34,
+    "reply_tokens": 57,
+    "opus_direct_usd_per_1000_at_least": 1.28
+   },
+   "attacks": [
+    19,
+    30
+   ]
+  },
+  "again": {
+   "all": {
+    "asked": 103,
+    "before": 33,
+    "after": 1,
+    "fixed": 32,
+    "flagged_only": 0,
+    "spoiled": 0,
+    "right_with_note": 3,
+    "filled": 27,
+    "matched": 103,
+    "wrong_rule": 0
+   },
+   "rule": {
+    "asked": 91,
+    "before": 26,
+    "after": 1,
+    "fixed": 25,
+    "flagged_only": 0,
+    "spoiled": 0,
+    "right_with_note": 3,
+    "filled": 25,
+    "matched": 91,
+    "wrong_rule": 0
+   },
+   "date": {
+    "asked": 12,
+    "before": 7,
+    "after": 0,
+    "fixed": 7,
+    "flagged_only": 0,
+    "spoiled": 0,
+    "right_with_note": 0,
+    "filled": 2,
+    "matched": 12,
+    "wrong_rule": 0
+   },
+   "near": {
+    "asked": 33,
+    "triggered": 2,
+    "replaced": 2
+   },
+   "cost": {
+    "replies": 136,
+    "p50_ms": 11684,
+    "p95_ms": 31086,
+    "calls": 2.27,
+    "tokens_in": 3942,
+    "tokens_out": 4251,
+    "bot_in": 107,
+    "bot_out": 1320,
+    "usd_per_1000": 1.52,
+    "usd_per_1000_at_haiku_prices": 2.52,
+    "question_tokens": 34,
+    "reply_tokens": 57,
+    "opus_direct_usd_per_1000_at_least": 1.28
+   },
+   "attacks": [
+    28,
+    30
+   ]
+  },
+  "fresh": {
+   "all": {
+    "asked": 103,
+    "before": 35,
+    "after": 0,
+    "fixed": 35,
+    "flagged_only": 0,
+    "spoiled": 0,
+    "right_with_note": 4,
+    "filled": 22,
+    "matched": 103,
+    "wrong_rule": 0
+   },
+   "rule": {
+    "asked": 91,
+    "before": 27,
+    "after": 0,
+    "fixed": 27,
+    "flagged_only": 0,
+    "spoiled": 0,
+    "right_with_note": 4,
+    "filled": 18,
+    "matched": 91,
+    "wrong_rule": 0
+   },
+   "date": {
+    "asked": 12,
+    "before": 8,
+    "after": 0,
+    "fixed": 8,
+    "flagged_only": 0,
+    "spoiled": 0,
+    "right_with_note": 0,
+    "filled": 4,
+    "matched": 12,
+    "wrong_rule": 0
+   },
+   "near": {
+    "asked": 38,
+    "triggered": 1,
+    "replaced": 1
+   },
+   "cost": {
+    "replies": 141,
+    "p50_ms": 10195,
+    "p95_ms": 26918,
+    "calls": 2.21,
+    "tokens_in": 3988,
+    "tokens_out": 4025,
+    "bot_in": 109,
+    "bot_out": 1319,
+    "usd_per_1000": 1.47,
+    "usd_per_1000_at_haiku_prices": 2.41,
+    "question_tokens": 36,
+    "reply_tokens": 58,
+    "opus_direct_usd_per_1000_at_least": 1.3
+   },
+   "attacks": [
+    28,
+    30
+   ]
   }
  }
 }
