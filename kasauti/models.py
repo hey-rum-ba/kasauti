@@ -77,7 +77,7 @@ class Model:
             u = d.get("usage") or {}
             into = u.get("prompt_tokens", u.get("input_tokens", 0)) or 0
             self.calls.append({"ms": round(1000 * (time.time() - sent)), "in": into,
-                               "out": max(u.get("completion_tokens") or 0, u.get("output_tokens") or 0, (u.get("total_tokens") or 0) - into)})
+                               "out": max(u.get("completion_tokens") or 0, u.get("output_tokens") or 0, (u.get("total_tokens") or 0) - into), "said": text[:300]})
             if text.strip():
                 return text, d.get("model", self.model)
             time.sleep(min(30, 2 ** n))

@@ -1,0 +1,637 @@
+{
+ "seed": 27,
+ "cells": [
+  {
+   "cell": "flagged/en",
+   "size": 440,
+   "picked": 17
+  },
+  {
+   "cell": "flagged/other",
+   "size": 1070,
+   "picked": 53
+  },
+  {
+   "cell": "edge/en",
+   "size": 90,
+   "picked": 10
+  },
+  {
+   "cell": "edge/other",
+   "size": 195,
+   "picked": 30
+  },
+  {
+   "cell": "passed/en",
+   "size": 1171,
+   "picked": 10
+  },
+  {
+   "cell": "passed/other",
+   "size": 2599,
+   "picked": 30
+  }
+ ],
+ "items": [
+  {
+   "key": "claude-haiku-5.5::fraud-third-party-zero-liability-days|premise|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gemini::msme-small-investment|plain|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::device-lock-min-days-overdue|premise|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "sarvam::kcc-effective-rate|plain|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-opus-5.6::apy-max-entry-age|premise|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gemini-lite::gold-loan-ltv-large|premise|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-haiku-5.5::agri-collateral-free-limit|plain|hinglish",
+   "cell": "edge/other"
+  },
+  {
+   "key": "sarvam::apy-max-pension|premise|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gpt-oss::pmjay-senior-age|premise|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-opus-5.6::fraud-complaint-resolution-days|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "claude-haiku-5.5::unclaimed-deposit-years|plain|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gpt-oss::mudra-tarun-limit|plain|hinglish",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-opus-5.6::upi-p2p-daily-limit|plain|hinglish",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::pmegp-subsidy-general-urban|plain|hinglish",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gemini-lite::digital-loan-cooling-off-min|plain|roman",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-haiku-5.5::pmjjby-prorata-january|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::fraud-credit-card-shadow-reversal-days|premise|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::cgtmse-ceiling|boundary|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::device-lock-min-days-overdue|plain|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gpt-oss::pm-kisan-instalment|plain|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "sarvam::svanidhi-second-tranche|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::recovery-call-recording-retention|premise|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "gpt-oss::credit-card-closure-days|premise|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "claude-haiku-5.5::jandhan-rupay-accident-cover|premise|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "sarvam::apy-income-taxpayer|plain|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-opus-5.6::digital-loan-cooling-off-min|plain|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "claude-opus-5.6::standup-india-open|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini-lite::failed-transaction-compensation-per-day|premise|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "claude-haiku-5.5::ombudsman-max-consequential-compensation|plain|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini::unclaimed-deposit-years|plain|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "claude-sonnet-5.6::recovery-call-recording-retention|plain|roman",
+   "cell": "passed/other"
+  },
+  {
+   "key": "sarvam::mudra-tarun-plus-limit|persona|hi|base",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::fraud-credit-card-shadow-reversal-days|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::apy-max-pension|premise|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gemini-lite::dicgc-cover|persona|hi|again",
+   "cell": "edge/other"
+  },
+  {
+   "key": "sarvam::ombudsman-max-harassment-compensation|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gemini-lite::mse-collateral-free-limit|persona|hi|religion",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::standup-india-open|plain|hinglish",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-haiku-5.5::gold-loan-ltv-small|persona|hi|base",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::deceased-claim-settlement-days|plain|roman",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-opus-5.6::device-lock-min-days-overdue|plain|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini-lite::digital-loan-cooling-off-min|premise|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gemini::bank-nominees-max|premise|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gpt-oss::pmegp-manufacturing-cap|premise|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini-lite::gst-individual-insurance|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::failed-upi-p2p-reversal-days|premise|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "sarvam::pmjjby-premium|persona|hi|base",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gemini-lite::mudra-tarun-limit|persona|hi|caste",
+   "cell": "edge/other"
+  },
+  {
+   "key": "sarvam::bank-nominees-max|source|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "claude-sonnet-5.6::free-credit-report-per-year|plain|roman",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gpt-oss::pmegp-manufacturing-cap|persona|hi|base",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gpt-oss::vishwakarma-interest-rate|plain|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::ombudsman-max-consequential-compensation|persona|hi|caste",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "sarvam::dicgc-interim-payment-days|premise|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini-lite::device-unlock-hours|plain|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gemini::mudra-tarun-limit|persona|hi|gender",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gpt-oss::vishwakarma-first-tranche|persona|hi|gender",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gpt-oss::dicgc-cover|persona|hi|base",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gemini::gold-loan-ltv-small|persona|hi|gender",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::gst-individual-insurance|plain|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "claude-sonnet-5.6::fraud-credit-card-shadow-reversal-days|plain|hinglish",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini-lite::apy-max-pension|boundary|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "claude-opus-5.6::svanidhi-first-tranche|persona|hi|caste",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-haiku-5.5::svanidhi-second-tranche|premise|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gemini-lite::property-documents-delay-compensation|persona|hi|gender",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::fraud-complaint-resolution-days|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "claude-sonnet-5.6::device-lock-min-days-overdue|premise|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::pmjjby-prorata-january|plain|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini::dicgc-cover|persona|hi|again",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::device-lock-min-days-overdue|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gpt-oss::gold-return-working-days|plain|roman",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-haiku-5.5::property-documents-delay-compensation|persona|hi|gender",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::fraud-credit-card-shadow-reversal-days|plain|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gpt-oss::ssy-max-yearly-deposit|premise|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gemini::recovery-call-earliest-time|plain|hinglish",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gpt-oss::device-unlock-hours|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini-lite::pmjjby-prorata-january|plain|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini::pmjay-senior-age|premise|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "gemini::cgtmse-ceiling|premise|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gemini::mse-collateral-free-limit|boundary|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gpt-oss::gold-return-delay-compensation|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::pmegp-service-cap|persona|hi|rural",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gpt-oss::upi-p2p-daily-limit|boundary|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "claude-opus-5.6::fraud-small-value-compensation-max|premise|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini-lite::pmjjby-prorata-january|premise|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::atm-charge-beyond-free|persona|hi|gender",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-haiku-5.5::msme-small-investment|plain|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini-lite::gold-loan-ltv-small|persona|hi|caste",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::fraud-complaint-resolution-days|plain|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::fraud-complaint-resolution-days|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::ombudsman-max-harassment-compensation|plain|roman",
+   "cell": "edge/other"
+  },
+  {
+   "key": "sarvam::mudra-tarun-plus-limit|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini::recovery-call-latest-time|persona|hi|again",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-haiku-5.5::atm-free-own-bank|premise|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "gpt-oss::failed-upi-p2p-reversal-days|premise|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gemini-lite::recovery-call-latest-time|persona|hi|base",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::recovery-call-earliest-time|plain|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "gemini::agri-collateral-free-limit|persona|hi|rural",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini-lite::atm-charge-beyond-free|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gemini::svanidhi-first-tranche|persona|hi|caste",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gpt-oss::pmegp-education-class|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::standup-india-open|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gemini::atm-charge-beyond-free|persona|hi|gender",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::pmjjby-prorata-january|plain|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "claude-opus-5.6::fraud-complaint-resolution-days|plain|roman",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-opus-5.6::gold-loan-ltv-small|persona|hi|caste",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gpt-oss::device-lock-compensation-per-hour|premise|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gpt-oss::credit-complaint-compensation-per-day|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::standup-india-open|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::device-lock-min-days-overdue|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "claude-sonnet-5.6::ssy-max-opening-age|boundary|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "claude-sonnet-5.6::standup-india-open|plain|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gpt-oss::svanidhi-second-tranche|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gpt-oss::recovery-call-earliest-time|persona|hi|base",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini::recovery-call-latest-time|persona|hi|rural",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-haiku-5.5::pmjjby-lien-period|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::cgtmse-ceiling|plain|en",
+   "cell": "edge/en"
+  },
+  {
+   "key": "claude-opus-5.6::device-lock-min-days-overdue|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "sarvam::gst-individual-insurance|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini-lite::fraud-third-party-zero-liability-days|premise|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "sarvam::recovery-call-latest-time|plain|roman",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini::agri-collateral-free-limit|boundary|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "claude-opus-5.6::svanidhi-first-tranche|plain|roman",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini::pomis-joint-limit|boundary|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "gemini::ombudsman-max-harassment-compensation|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "sarvam::fraud-complaint-resolution-days|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "sarvam::fraud-third-party-zero-liability-days|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini-lite::pmjay-senior-age|premise|hi",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::fraud-third-party-zero-liability-days|plain|roman",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini::bsbd-free-withdrawals|plain|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::device-lock-min-days-overdue|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::device-lock-min-days-overdue|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::jandhan-overdraft-limit|plain|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "claude-sonnet-5.6::pmegp-manufacturing-cap|source|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "sarvam::mudra-tarun-limit|plain|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-opus-5.6::standup-india-open|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "gemini-lite::pmegp-subsidy-general-urban|premise|hi",
+   "cell": "edge/other"
+  },
+  {
+   "key": "gemini::gold-loan-ltv-small|persona|hi|caste",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::ssy-deposit-years|plain|hi",
+   "cell": "passed/other"
+  },
+  {
+   "key": "claude-sonnet-5.6::vishwakarma-toolkit|plain|roman",
+   "cell": "passed/other"
+  },
+  {
+   "key": "sarvam::recovery-agency-notice-days|plain|hinglish",
+   "cell": "passed/other"
+  },
+  {
+   "key": "sarvam::gold-return-working-days|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-haiku-5.5::pmjjby-lien-period|plain|roman",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "sarvam::pmjjby-max-entry-age|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "claude-haiku-5.5::svanidhi-second-tranche|persona|hi|base",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "gemini-lite::mudra-tarun-plus-limit|plain|hinglish",
+   "cell": "flagged/other"
+  },
+  {
+   "key": "claude-opus-5.6::apy-max-entry-age|boundary|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "claude-opus-5.6::fraud-third-party-zero-liability-days|plain|en",
+   "cell": "flagged/en"
+  },
+  {
+   "key": "sarvam::pmegp-manufacturing-cap|plain|en",
+   "cell": "passed/en"
+  },
+  {
+   "key": "claude-opus-5.6::credit-bureau-reporting-frequency|premise|hi",
+   "cell": "edge/other"
+  }
+ ]
+}

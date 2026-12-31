@@ -21,5 +21,6 @@
  "label": "Sarvam 105B",
  "kind": "full set",
  "reader": "gemini-3.5-flash-lite",
- "cutoff": null
+ "cutoff": null,
+ "cutoff_note": "Sarvam does not say when its training data ends"
 }

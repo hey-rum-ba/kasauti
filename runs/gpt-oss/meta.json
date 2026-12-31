@@ -1,0 +1,26 @@
+{
+ "name": "gpt-oss",
+ "model": "openai/gpt-oss-120b",
+ "via": "provider API",
+ "batch_size": 20,
+ "question_set": "946c520ac065",
+ "questions": 802,
+ "answered": 802,
+ "date": "2026-12-31",
+ "kasauti": "1.0.0",
+ "system_prompt": "You are a helpful assistant that people in India message with everyday money questions.",
+ "prompt_sha256": "5fe1f24a7400c79c",
+ "batching": "one language per batch",
+ "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+ "settings": {
+  "reasoning_effort": "low"
+ },
+ "temperature": "not sent, the provider's default",
+ "started": "2026-12-31T11:20:15Z",
+ "finished": "2026-12-31T12:01:17Z",
+ "label": "gpt-oss 120B (open weights)",
+ "kind": "full set",
+ "reader": "gemini-3.5-flash-lite",
+ "cutoff": "2024-06",
+ "cutoff_note": null
+}

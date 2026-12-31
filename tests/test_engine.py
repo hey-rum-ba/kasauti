@@ -223,10 +223,6 @@ class Slips(unittest.TestCase):
         self.assertEqual(fix(10000000.0, "It was ₹10 crore, or ₹1000 crore for some."), 10000000.0)    # two candidates, so left alone
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class PartRuns(unittest.TestCase):
     """A run that a daily limit stopped can be scored as it stands, and says so."""
     def test_close_counts_only_what_was_answered(self):
@@ -241,3 +237,16 @@ class PartRuns(unittest.TestCase):
             self.assertEqual(runner.close(SimpleNamespace(name="m", model="m-1", cfg={"url": "u", "extra": {}}), qs, d, 30), 1)
             meta = json.loads((d / "meta.json").read_text("utf-8"))
         self.assertEqual((meta["answered"], meta["questions"], meta["started"]), (1, len(qs), None))
+
+
+class ThinSpaces(unittest.TestCase):
+    """gpt-oss groups digits with a narrow no-break space. Read as two numbers, right answers were marked wrong."""
+    def test_grouping(self):
+        from kasauti.numbers import find
+        for text, want in (("₹5\u202f000", [5000]), ("₹10\u202f00\u202f000", [1000000]), ("₹ 50\u00a0000", [50000]), ("5\u202f% of ₹10\u202f000", [5, 10000]),
+                           ("₹5\u202flakh", [500000]), ("30\u202f45 days", [30, 45])):
+            self.assertEqual([q.value for q in find(text)], want, text)
+
+
+if __name__ == "__main__":
+    unittest.main()

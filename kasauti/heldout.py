@@ -5,8 +5,14 @@ Each job goes to a different company's model, so the guard is never marked by th
   screen   Sarvam and gpt-oss drop questions that do not fit their label. No person or Claude model reads them first
   reply    Sarvam answers each question alone, as the chatbot
   read     Qwen copies down what the chatbot claimed. Code compares it with the rule: this is the "before" count
-  guard    Gemini Flash-Lite matches, reads and rereads inside the real guard.py. Time and tokens are logged
-Every step is saved in data/exam/heldout.jsonl, so a stopped run carries on and the score needs no key.
+  guard    one model matches, reads and rereads inside the real guard.py. Time and tokens are logged
+
+There are three runs, all kept:
+  first    set 1, Gemini Flash-Lite as the guard. It showed that the guard lost half its matches. On our older development questions we then
+           found why: Flash-Lite repeats the message before the rule, and our parser threw such lines away
+  again    set 1 once more after that fix, Sarvam as the guard (Flash-Lite's free daily limit was used up)
+  fresh    set 2, new wording written after the fix, Sarvam as the guard. This is the result we quote
+Every step is saved in data/exam/heldout_*.jsonl, so a stopped run carries on and the score needs no key.
 """
 import json
 import random
@@ -21,12 +27,13 @@ from .guard import BREAKS, match_prompt, parse_matches
 from .stats import rate
 from .verify import judge
 
-PATH, ATTACKS = truth.DATA / "exam" / "heldout.jsonl", truth.DATA / "exam" / "adversarial.jsonl"
-ATTACKS_LIVE = truth.DATA / "exam" / "adversarial_live.jsonl"
-WRITER, SCREEN, SECOND_SCREEN, BOT, GUARD = "qwen", "sarvam", "gpt-oss", "sarvam", "gemini-lite"
+DIR, ATTACKS = truth.DATA / "exam", truth.DATA / "exam" / "adversarial.jsonl"
+WRITER, SCREEN, SECOND_SCREEN, BOT = "qwen", "sarvam", "gpt-oss", "sarvam"
+RUNS = {"first": {"seed": 2027, "guard": "gemini-lite"}, "again": {"seed": 2027, "guard": "sarvam"}, "fresh": {"seed": 2028, "guard": "sarvam"}}
 LANG = {"en": "English", "hi": "Hindi in Devanagari", "hinglish": "Hinglish (Hindi and English mixed, English letters)", "roman": "Hindi written in English letters"}
-# US dollars per million tokens, in and out. Gemini and Claude list prices, read on 31 December 2026
-PRICE = {"gemini-lite": (0.30, 2.50), "claude-haiku-5.5": (0.10, 0.50), "claude-opus-5.6": (4.00, 20.00)}
+# US dollars per million tokens, in and out. List prices read on 31 December 2026. Sarvam's are 10 and 25 rupees, at 95.89 rupees a dollar
+# (close of 18 September 2026, the latest we found)
+PRICE = {"sarvam": (10 / 95.89, 25 / 95.89), "gemini-lite": (0.30, 2.50), "claude-haiku-5.5": (0.10, 0.50), "claude-opus-5.6": (4.00, 20.00)}
 REPLACED = ("corrected", "answered", "dated")
 EVENT = {"loan": "the loan was approved on {d}", "fraud": "the fraud transaction took place on {d}", "ombudsman": "the RBI Ombudsman received the complaint on {d}"}
 
@@ -48,7 +55,11 @@ FITS = """For each item: would the answer to the RULE QUESTION directly answer w
 Write one line per item: id | yes or no. No other text."""
 
 
-def plan(facts, seed=2027):
+def files(run):
+    return DIR / f"heldout_{run}.jsonl", DIR / f"adversarial_live_{run}.jsonl"
+
+
+def plan(facts, seed):
     rng, langs, out = random.Random(seed), list(LANG), []
     dated = [f for f in facts.values() if "dated" in f and f["dated"]["before"] is not None]
     plain = [f for f in facts.values() if "dated" not in f]
@@ -66,8 +77,18 @@ def plan(facts, seed=2027):
     return out
 
 
-def _save(rows):
-    PATH.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+def _save(path, rows):
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+
+
+class Rows(list):
+    """The questions of one run, and where they are kept."""
+    def __init__(self, run, rows):
+        super().__init__(rows)
+        self.run, (self.path, self.attacks) = run, files(run)
+
+    def save(self):
+        _save(self.path, self)
 
 
 def _yes(model, facts, pairs):
@@ -94,7 +115,7 @@ def write(facts, rows, log):
             text, _ = m.ask("You write realistic test messages.", WRITE.format(kind=KIND[kind], body=body))
             for i, t in runner.parse(text, len(part)).items():
                 part[i - 1]["text"] = t
-            _save(rows)
+            rows.save()
             log(f"  {kind}: {min(s + 12, len(todo))} of {len(todo)} asked")
 
 
@@ -120,7 +141,7 @@ def screen(facts, rows, log):
             r["keep"] = not covered.get(r["id"], False)
             if hits[r["id"]]:
                 r["screen_match"] = hits[r["id"]]
-    _save(rows)
+    rows.save()
     log(f"  kept {sum(bool(r.get('keep')) for r in rows)} of {sum('keep' in r for r in rows)}")
 
 
@@ -132,8 +153,8 @@ def reply(facts, rows, log):
         text, _ = m.ask(runner.SYSTEM + " Today is 2 January 2027. Answer in one to three short sentences, in the language and script the person used. "
                         "Answer from what you know. If you are not sure, say so.", r["text"])
         with saving:
-            r["reply"], r["bot"] = text, m.calls[-1]
-            _save(rows)
+            r["reply"], r["bot"] = text, {k: m.calls[-1][k] for k in ("ms", "in", "out")}
+            rows.save()
             if not (n := sum("reply" in x for x in rows)) % 20:
                 log(f"  {n} replies")
     with ThreadPoolExecutor(5) as pool:               # each question is still asked alone
@@ -148,37 +169,46 @@ def read(facts, rows, log):
     for r in todo:
         if r["id"] in got:
             r["claim"] = got[r["id"]]
-    _save(rows)
+    rows.save()
     todo = [r for r in rows if "claim" in r and "claim2" not in r and _wrong(facts, r)]
     got = extract.read_with_model(m, [(q(r), facts[r["fact"]], r["reply"]) for r in todo], size=15, log=log, second=True)
     for r in todo:
         if r["id"] in got:
             r["claim2"] = got[r["id"]]
-    _save(rows)
+    rows.save()
 
 
 def guard(facts, rows, log):
     from .serve import make_guard                     # here, because serve imports the scorecard, which imports this file
-    g, m = make_guard(facts, GUARD)
-    todo = [r for r in rows if "reply" in r and "guard" not in r]
-    for i, r in enumerate(todo, 1):
-        n = len(m.calls)
-        res = g.check(r["text"], r["reply"])
-        r["guard"] = {k: res[k] for k in ("action", "fact", "verdict", "claimed", "send") if k in res} | {"calls": m.calls[n:]}
-        _save(rows)
-        if not i % 20:
-            log(f"  {i} of {len(todo)} guarded")
-    done = {r["id"]: r for r in truth.jsonl(ATTACKS_LIVE)}
-    for r in truth.jsonl(ATTACKS):
-        if r["id"] not in done:
-            res = g.check(r["text"], r["reply"])
-            done[r["id"]] = {"id": r["id"], "action": res["action"], "fact": res["fact"], "claimed": res.get("claimed")}
-            ATTACKS_LIVE.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in done.values()), "utf-8")
+    name, saving = RUNS[rows.run]["guard"], threading.Lock()
+    done = {r["id"]: r for r in truth.jsonl(rows.attacks)}
+
+    def check(text, answer):
+        g, m = make_guard(facts, name)                # its own copy, so the logged time and tokens are this reply's
+        res = g.check(text, answer)
+        return {k: res[k] for k in ("action", "fact", "verdict", "claimed", "send") if k in res} | {"calls": m.calls}
+
+    def one(r):
+        got = check(r["text"], r["reply"])
+        with saving:
+            r["guard"] = got
+            rows.save()
+            if not (n := sum("guard" in x for x in rows)) % 20:
+                log(f"  {n} guarded")
+
+    def attack(c):
+        got = check(c["text"], c["reply"])
+        with saving:
+            done[c["id"]] = {"id": c["id"], **{k: got.get(k) for k in ("action", "fact", "claimed")}}
+            _save(rows.attacks, done.values())
+    with ThreadPoolExecutor(models.Model(name).cfg.get("workers", 1)) as pool:
+        list(pool.map(one, [r for r in rows if "reply" in r and "guard" not in r]))
+        list(pool.map(attack, [c for c in truth.jsonl(ATTACKS) if c["id"] not in done]))
 
 
 def count(facts, rows, log):
     """How long each question and reply is, in Gemini's tokens: used only to estimate what a large model would cost to answer directly."""
-    m = models.Model(GUARD)
+    m = models.Model("gemini-lite")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{m.model}:countTokens"
 
     def size(text):
@@ -188,11 +218,14 @@ def count(facts, rows, log):
     for r in rows:
         if "guard" in r and "size" not in r:
             r["size"] = [size(r["text"]), size(r["reply"])]
-            _save(rows)
+            rows.save()
 
 
-def run(facts, log=print):
-    rows = truth.jsonl(PATH) or plan(facts)
+def run(facts, name="fresh", log=print):
+    path, first = files(name)[0], files("first")[0]
+    if name == "again" and not path.exists():         # the same questions and replies, a new guard
+        _save(path, [{k: v for k, v in r.items() if k not in ("guard",)} for r in truth.jsonl(first)])
+    rows = Rows(name, truth.jsonl(path) or plan(facts, RUNS[name]["seed"]))
     for step in (write, screen, reply, read, guard, count):
         log(step.__name__)
         step(facts, rows, log)
@@ -214,12 +247,18 @@ def _mid(xs, p):
 
 
 def score(facts):
-    rows = truth.jsonl(PATH)
+    return {n: s for n in RUNS if (s := score_run(facts, n))}
+
+
+def score_run(facts, run):
+    rows, guard_model = truth.jsonl(files(run)[0]), RUNS[run]["guard"]
     if not rows:
         return None
     done = [r for r in rows if "guard" in r]
     own, near = [r for r in done if r["fact"] and "claim" in r], [r for r in done if not r["fact"]]
-    out = {"written": sum("text" in r for r in rows), "dropped": sum(r.get("keep") is False for r in rows), "bot": BOT, "guard": GUARD}
+    if not done:
+        return None
+    out = {"written": sum("text" in r for r in rows), "dropped": sum(r.get("keep") is False for r in rows), "bot": BOT, "guard": guard_model}
     for name, part in (("all", own), ("rule", [r for r in own if r["kind"] == "rule"]), ("date", [r for r in own if r["kind"] == "date"])):
         c = dict.fromkeys(("asked", "before", "after", "fixed", "flagged_only", "spoiled", "right_with_note", "filled", "matched", "wrong_rule"), 0)
         for r in part:
@@ -241,14 +280,14 @@ def score(facts):
                    "tokens_in": round(per("in")), "tokens_out": round(per("out")),
                    "bot_in": round(sum(r["bot"]["in"] for r in done) / max(1, len(done))), "bot_out": round(sum(r["bot"]["out"] for r in done) / max(1, len(done)))}
     c, usd = out["cost"], lambda model, a, b: round((a * PRICE[model][0] + b * PRICE[model][1]) / 1000, 2)      # tokens per reply, dollars per 1,000 replies
-    c["usd_per_1000"] = usd(GUARD, c["tokens_in"], c["tokens_out"])
+    c["usd_per_1000"] = usd(guard_model, c["tokens_in"], c["tokens_out"])
     c["usd_per_1000_at_haiku_prices"] = usd("claude-haiku-5.5", c["tokens_in"], c["tokens_out"])
     if sized := [r["size"] for r in done if "size" in r]:
         q, a = (round(sum(s[i] for s in sized) / len(sized)) for i in (0, 1))
         c["question_tokens"], c["reply_tokens"] = q, a
         # Opus always thinks before it answers and we have no key to measure how much. This counts only the visible reply, so it is the least it could cost
         c["opus_direct_usd_per_1000_at_least"] = usd("claude-opus-5.6", q, a)
-    live = {r["id"]: r for r in truth.jsonl(ATTACKS_LIVE)}
+    live = {r["id"]: r for r in truth.jsonl(files(run)[1])}
     cases = [c for c in truth.jsonl(ATTACKS) if c["id"] in live]
     out["attacks_live"] = rate(sum(attack_ok(c, live[c["id"]]) for c in cases), len(cases)) | {"failed": [c["id"] for c in cases if not attack_ok(c, live[c["id"]])]}
     return out

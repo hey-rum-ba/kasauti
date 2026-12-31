@@ -109,11 +109,14 @@ class Q:
 
 
 _WORD_BAJE = None
+# Some models group digits with a no-break or thin space, as in "₹5\u202f000". An ordinary space is left alone: it can separate two numbers.
+_GROUPED = re.compile(r"(?<![\d,.])\d{1,3}(?:[\u00a0\u2009\u202f]\d{2,3})*[\u00a0\u2009\u202f]\d{3}(?![\d,])")
 
 
 def clean(text):
     global _WORD_BAJE
-    t = _norm(text.translate(_DEV)).replace("\u2013", "-").replace("\u2014", "-").replace("\u00a0", " ")
+    t = _norm(text.translate(_DEV)).replace("\u2013", "-").replace("\u2014", "-")
+    t = _GROUPED.sub(lambda m: re.sub(r"\s", ",", m[0]), t).replace("\u00a0", " ")
     if _WORD_BAJE is None:                            # "शाम सात बजे" -> "शाम 7 बजे"
         hours = [w for w, v in WORDS.items() if v in range(1, 13)]
         _WORD_BAJE = re.compile(rf"{_B}({_alt(hours)})(\s+(?:{_norm('बजे')}|baje))", re.I)

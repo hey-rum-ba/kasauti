@@ -122,11 +122,15 @@ def match_prompt(facts, messages):
 
 
 def parse_matches(text, facts):
+    """Message id to rule id, or None where the model said no rule fits. A line that names neither is left out, so the caller can tell
+    "no rule" from "unreadable". Small models often repeat the message, as in "q: <message> | rule-id": the id is the first word, the rule the last part."""
     out = {}
     for line in text.splitlines():
-        p = [x.strip(" `*") for x in line.split("|")]
-        if len(p) == 2 and p[0]:
-            out[p[0]] = p[1] if p[1] in facts else None
+        m = re.match(r"\s*[-*]?\s*`?([\w.-]+)`?\s*[:|](.*)", line)
+        if m:
+            said = m[2].split("|")[-1].strip(" `*.")
+            if said in facts or said.lower() == "none":
+                out[m[1]] = said if said in facts else None
     return out
 
 
@@ -137,9 +141,13 @@ class ModelMatcher:
         self.facts, self.model = facts, model
 
     def match(self, text):
-        reply, _ = self.model.ask("You match questions to rules.", match_prompt(self.facts, [("q", text)]), 2000)      # room for models that think first
-        fid = parse_matches(reply, self.facts).get("q")
-        return fid, 1.0 if fid else 0.0, bool(fid)
+        for _ in range(2):
+            reply, _name = self.model.ask("You match questions to rules.", match_prompt(self.facts, [("q", text)]), 2000)      # room for models that think first
+            got = parse_matches(reply, self.facts)
+            if "q" in got:
+                return got["q"], 1.0 if got["q"] else 0.0, bool(got["q"])
+        fid, score, _sure = Matcher(self.facts).match(text)       # unreadable twice: code looks, and may only add a note, never replace a reply
+        return fid, score, False
 
 
 def gives_both(reply, fact):

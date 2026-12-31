@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 from kasauti import exam, extract, truth
-from kasauti.guard import Guard
+from kasauti.guard import Guard, ModelMatcher, parse_matches
 from kasauti.serve import model_reader
 
 FACTS = truth.load()
@@ -21,6 +21,21 @@ class Offline(unittest.TestCase):
 
     def test_every_case_but_the_known_miss(self):
         self.assertEqual(exam.attacks(FACTS)["failed"], KNOWN_MISS)
+
+
+class MatcherAnswers(unittest.TestCase):
+    """How small models really write their answers. Dropping one of these lines let wrong replies through unchecked."""
+    def test_parse(self):
+        rule = "svanidhi-first-tranche"
+        for line, want in ((f"q | {rule}", rule), (f"q: How much can I get? | {rule}", rule), (f"q: this | or that? | {rule}", rule), (f"q: {rule}", rule),
+                           ("q | none", None), ("q: none", None), ("q: something else? | None", None)):
+            self.assertEqual(parse_matches(line, FACTS), {"q": want}, line)
+        self.assertEqual(parse_matches("q | not-a-rule\nI cannot help", FACTS), {})
+
+    def test_unreadable_twice_never_replaces(self):
+        m = Model("no idea", "still no idea")
+        fid, _, sure = ModelMatcher(FACTS, m).match(ASK)
+        self.assertEqual((fid, sure, len(m.asked)), ("svanidhi-first-tranche", False, 2))
 
 
 class Model:

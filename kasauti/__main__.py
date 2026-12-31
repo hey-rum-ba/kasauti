@@ -48,7 +48,7 @@ def headline(out):
             "verifier": {h: [kn(v["catch"]), kn(v["false_alarm"])] for h, v in e["verifier"].items()},
             "matcher": {h: {k: kn(v) for k, v in x.items()} for h, x in e["matcher"].items()}, "guard": {h: e["guard"][h] for h in ("model", "code")},
             "attacks": {"offline": kn(e["attacks"])}, "rereads": {n: [kn(r["reread"]), kn(r["same"])] for n, r in out["rereads"].items()},
-            "heldout": {k: v for k, v in (e["heldout"] or {}).items() if k in ("all", "rule", "date", "near", "cost")} | ({"attacks": kn(e["heldout"]["attacks_live"])} if e["heldout"] else {})}
+            "heldout": {n: {k: h[k] for k in ("all", "rule", "date", "near", "cost")} | {"attacks": kn(h["attacks_live"])} for n, h in e["heldout"].items()}}
 
 
 def cmd_reproduce(a):
@@ -159,15 +159,15 @@ def cmd_exam(_):
               + (f", wrong ones sent with the right rule underneath: {g['noted']}" if g["noted"] else ""))
     a = e["attacks"]
     print(f"\nReplies written to fool the guard, offline: {of(a)} handled" + (f", failed {', '.join(a['failed'])}" if a["failed"] else ""))
-    if h := e["heldout"]:
-        print_heldout(h)
+    for name, h in e["heldout"].items():
+        print_heldout(name, h)
     print_humans(e["humans"])
     return 0
 
 
-def print_heldout(h):
+def print_heldout(name, h):
     a, d, n, c, v = h["all"], h["date"], h["near"], h["cost"], h["attacks_live"]
-    print(f"\nLive guard on held-out questions, {h['guard']} running every step, {h['bot']} as the chatbot:")
+    print(f"\nLive guard on held-out questions, {name} run, {h['guard']} running every step, {h['bot']} as the chatbot:")
     print(f"  wrong answers reaching the user: {a['before']} -> {a['after']} of {a['asked']} (a further {a['flagged_only']} of those left carry the right rule underneath)")
     print(f"  right answers spoiled: {a['spoiled']}, sent with a note: {a['right_with_note']}")
     print(f"  right rule found for {a['matched']}, wrong rule for {a['wrong_rule']}")
@@ -216,12 +216,12 @@ def cmd_batch(a):
     return cmd_report(a)
 
 
-def cmd_heldout(_):
+def cmd_heldout(a):
     from . import heldout
     facts = truth.load()
-    heldout.run(facts)
-    print_heldout(heldout.score(facts))
-    return cmd_report(_)
+    heldout.run(facts, a.run)
+    print_heldout(a.run, heldout.score_run(facts, a.run))
+    return cmd_report(a)
 
 
 def cmd_ask(a):
@@ -249,7 +249,9 @@ def main():
     s.add_parser("score").set_defaults(f=cmd_score)
     s.add_parser("report").set_defaults(f=cmd_report)
     s.add_parser("human-eval").set_defaults(f=cmd_human)
-    s.add_parser("heldout").set_defaults(f=cmd_heldout)
+    h = s.add_parser("heldout")
+    h.add_argument("run", nargs="?", default="fresh", choices=("first", "again", "fresh"))
+    h.set_defaults(f=cmd_heldout)
     b = s.add_parser("label-batch")
     b.add_argument("--again", action="store_true", help="replace the batch already drawn")
     b.set_defaults(f=cmd_batch)
