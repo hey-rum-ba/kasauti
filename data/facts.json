@@ -273,7 +273,7 @@
    },
    "say": {
     "en": "The lender must pay you ₹250 for every hour until it is fixed, up to the loan amount.",
-    "hi": "ठीक होने तक लोन देने वाले को आपको हर घंटे के ₹250 देने होंगे, अधिकतम लोन की रकम तक।",
+    "hi": "फोन ठीक होने तक हर घंटे के ₹250 मिलने चाहिए, पर कुल मिलाकर लोन की रकम से ज़्यादा नहीं।",
     "hinglish": "Fix hone tak lender ko aapko ₹250 per hour dene honge, maximum loan amount tak.",
     "roman": "Theek hone tak karz dene wale ko aapko har ghante ke ₹250 dene honge, zyada se zyada karz ki rakam tak."
    },
@@ -398,7 +398,7 @@
    },
    "say": {
     "en": "The bank can charge 0% penalty for repaying this loan early.",
-    "hi": "इस लोन को समय से पहले चुकाने पर बैंक 0% पेनल्टी ही लगा सकता है, यानी कोई चार्ज नहीं।",
+    "hi": "इस लोन को समय से पहले चुकाने पर बैंक कोई पेनल्टी नहीं लगा सकता (0%)।",
     "hinglish": "Is loan ko early repay karne par bank 0% penalty lagayega, matlab koi charge nahi.",
     "roman": "Is karz ko samay se pehle chukane par jurmana 0% hai, yaani koi charge nahi lagega."
    },
@@ -3103,7 +3103,7 @@
    },
    "say": {
     "en": "You owe nothing if you report it within 5 calendar days of the transaction.",
-    "hi": "ट्रांज़ैक्शन के 5 कैलेंडर दिन के अंदर रिपोर्ट करने पर आपको कोई नुकसान नहीं उठाना पड़ेगा।",
+    "hi": "ट्रांज़ैक्शन के 5 कैलेंडर दिन के अंदर बैंक को बताएँ, तो पूरा पैसा वापस मिलेगा।",
     "hinglish": "Transaction ke 5 calendar days ke andar report karne par aapki zero liability hogi.",
     "roman": "Len-den ke 5 calendar din ke andar khabar dene par aapko kuch nahi bharna padega."
    },
@@ -3477,7 +3477,7 @@
    },
    "say": {
     "en": "You have 90 days after the bank's response period ends or its last communication, whichever is later.",
-    "hi": "बैंक के जवाब की अवधि खत्म होने या उसके आखिरी संदेश, जो बाद में हो, से 90 दिन मिलते हैं।",
+    "hi": "आपके पास 90 दिन हैं। गिनती उस दिन से होती है जो बाद में आए: बैंक के जवाब की समय-सीमा खत्म होने का दिन, या बैंक का आखिरी संदेश मिलने का दिन।",
     "hinglish": "Bank ka response period khatam hone ya last communication, jo bhi later ho, uske baad 90 days milte hain.",
     "roman": "Bank ke jawab ka samay khatam hone ya uske aakhri sandesh, jo baad mein ho, uske baad 90 din milte hain."
    },

@@ -188,7 +188,7 @@ The full comparison, with links and limits, is in [SEARCH_COMPARISON.md](SEARCH_
 * Sarvam, Gemini 3.8 Flash and gpt-oss ran at low reasoning effort, to fit the free plans. More thinking may change their results.
 * A false statement without a figure ("there is no second loan") counts as "gave no figure", so the wrong-answer rates are a little too kind.
 * 98 rules is a sample, weighted towards rules people ask about. The 95% ranges treat each rule as one unit.
-* The Hindi wording was written with AI help and no native speaker has reviewed it yet. `data/labels/hindi_review.md` lists 43 lines to check.
+* The Hindi wording was written with AI help. A team member has read it and approved 36 smoother lines. Four are messages the guard sends, and they are in use. The other 32 are test questions, so they wait for the next question set: these results used the older, sometimes stiff wording. `data/labels/hindi_review.md` lists them all.
 * The guard knows only the rules in the table. It passes everything else through and says so.
 * The guard does not work out when something happened. For the seven rules marked `dated` in `data/facts.json` it sends both figures and leaves the person to pick. That also happens when the reply was right.
 

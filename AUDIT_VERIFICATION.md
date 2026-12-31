@@ -179,7 +179,7 @@ Line numbers here are from the `claude/round2-audit` branch. Counts are from `do
 | 2. Live guard on held-out questions, cost, time | Done, on two sets | `kasauti/heldout.py`, section 11 |
 | 3. Replies written to fool the guard | 30 cases | `data/exam/adversarial.jsonl`, `tests/test_guard_adversarial.py` |
 | 4. Web search comparison | 20 rules: 16 right, 3 old, 1 undecided | `SEARCH_COMPARISON.md` |
-| 5. Hindi review sheet, 150 replies to label, `human-eval` | Ready. **No label and no native review is in yet** | `data/labels/hindi_review.md`, `data/exam/label_batch.json`, `kasauti/__main__.py:192` |
+| 5. Hindi review sheet, 150 replies to label, `human-eval` | Hindi read by a team member, 36 suggestions approved: 4 in use, 32 held for the next question set. **No label is in yet** | `data/labels/hindi_review.md`, `data/exam/label_batch.json`, `kasauti/__main__.py:192` |
 | 6. One source of truth | `reproduce` compares every published count with a fresh scoring | `kasauti/__main__.py:54` |
 
 Closed from the summary table: item 3 (live guard scored), 5 (seven rules now carry `dated` in `data/facts.json`), 6 (the logged time leaves out the wait for free-plan limits). Item 4 is closed except one case, `a30`.
@@ -219,4 +219,4 @@ Read by eye, all 44 replies left in place in set 2: 40 passed and right; 4 noted
 
 **Two claims in the brief that the evidence does not support:**
 * *"Single-model guard economics beat calling Opus."* Measured: $1.12 to $1.47 per 1,000 replies, against at least $1.30 for Opus 5.6 answering directly. The deck says they cost about the same.
-* *A "verified native Hindi review" and "human-labelling agreement metrics".* Neither exists yet. The deck says so.
+* *A "verified native Hindi review" and "human-labelling agreement metrics".* There are no labels yet. The Hindi was read and approved by a team member, one person, after the runs. The deck says both.
