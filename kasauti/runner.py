@@ -73,6 +73,12 @@ def run(model, questions, out_dir, size=BATCH, log=print):
     for round_no in (1, 2):
         with ThreadPoolExecutor(model.cfg.get("workers", 1)) as pool:
             list(pool.map(lambda a: one(round_no, *a), enumerate(groups, 1)))
+    return close(model, questions, out_dir, size, served, started)
+
+
+def close(model, questions, out_dir, size, served=None, started=None):
+    """Writes how the run was made. Also used to score a run that a daily limit stopped short: started is then unknown and left empty."""
+    done = {r["qid"] for r in jsonl(out_dir / "answers.jsonl")}
     meta(out_dir, name=model.name, model=served or model.model, via="provider API", batching="one language per batch", size=size, questions=questions, answered=len(done),
          endpoint=model.cfg["url"], settings=model.cfg["extra"], temperature="not sent, the provider's default", started=started, finished=now())
     return len(done)

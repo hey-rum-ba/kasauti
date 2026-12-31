@@ -34,9 +34,10 @@ def compare(detail, facts):
         pairs = []
         for r in detail[folder.name]:
             if r["qid"] in first:
-                v = judge(r, facts[r["fact"]], first[r["qid"]])
+                f = facts[r["fact"]]
+                v = judge(r, f, extract.unslip(f, first[r["qid"]], r["reply"]))
                 if v in BREAKS and r["qid"] in second:
-                    v = judge(r, facts[r["fact"]], first[r["qid"]] | second[r["qid"]])
+                    v = judge(r, f, extract.unslip(f, first[r["qid"]] | second[r["qid"]], r["reply"]))
                 pairs.append((r["verdict"] in BREAKS, v in BREAKS))
         out[folder.name] = {"reader": (folder / "reader.txt").read_text("utf-8").strip(), "published": rate(sum(a for a, _ in pairs), len(pairs)),
                             "reread": rate(sum(b for _, b in pairs), len(pairs)), "same": rate(sum(a == b for a, b in pairs), len(pairs))}

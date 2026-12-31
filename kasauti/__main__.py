@@ -46,7 +46,9 @@ def headline(out):
     e = out["exam"]
     return {"question_set": out["question_set"], "models": m, "repeats": {n: [kn(r["all"]), kn(r["same"])] for n, r in out["repeats"].items()},
             "verifier": {h: [kn(v["catch"]), kn(v["false_alarm"])] for h, v in e["verifier"].items()},
-            "matcher": {h: {k: kn(v) for k, v in x.items()} for h, x in e["matcher"].items()}, "guard": {h: e["guard"][h] for h in ("model", "code")}}
+            "matcher": {h: {k: kn(v) for k, v in x.items()} for h, x in e["matcher"].items()}, "guard": {h: e["guard"][h] for h in ("model", "code")},
+            "attacks": {"offline": kn(e["attacks"])}, "rereads": {n: [kn(r["reread"]), kn(r["same"])] for n, r in out["rereads"].items()},
+            "heldout": {k: v for k, v in (e["heldout"] or {}).items() if k in ("all", "rule", "date", "near", "cost")} | ({"attacks": kn(e["heldout"]["attacks_live"])} if e["heldout"] else {})}
 
 
 def cmd_reproduce(a):
@@ -67,7 +69,7 @@ def cmd_reproduce(a):
         return 1
     old = json.loads(path.read_text("utf-8"))
     extra = sorted(now["models"].keys() - old["models"].keys())
-    wrong = [f"{k} / {n}" for k in ("models", "repeats", "verifier", "matcher", "guard") for n in old[k] if now[k].get(n) != old[k][n]]
+    wrong = [f"{k} / {n}" for k in ("models", "repeats", "verifier", "matcher", "guard", "attacks", "rereads", "heldout") for n in old.get(k, {}) if now[k].get(n) != old[k][n]]
     wrong += ["question set"] if now["question_set"] != old["question_set"] else []
     count = lambda x: 1 if not isinstance(x, (dict, list)) else sum(map(count, x.values() if isinstance(x, dict) else x))
     print(f"\nAll {count(old)} published numbers match." if not wrong else "\nDOES NOT MATCH the published numbers: " + ", ".join(wrong))
@@ -92,9 +94,12 @@ def cmd_test(a):
     folder = score.RUNS / (a.name or a.provider)
     size = a.batch or model.cfg.get("batch", runner.BATCH)
     print(f"Asking {model.model}: {len(qs_run)} questions, {size} per request")
-    n = runner.run(model, qs_run, folder, size=size)
+    if a.so_far:
+        n = runner.close(model, qs_run, folder, size)
+    else:
+        n = runner.run(model, qs_run, folder, size=size)
     meta = json.loads((folder / "meta.json").read_text("utf-8"))
-    meta |= {"question_set": fingerprint(qs), "label": a.label or model.cfg.get("label") or model.model, "kind": "plain questions only" if a.quick else "full set"}
+    meta |= {"question_set": fingerprint(qs), "label": a.label or model.cfg.get("label") or model.model, "kind": "plain questions only" if a.quick else "full set" if n == len(qs_run) else f"{n} of {len(qs_run)} questions"}
     if not a.reader and os.environ.get("GEMINI_API_KEY") and "gemini-lite" in json.loads(models.CONFIG.read_text("utf-8")):
         a.reader = "gemini-lite"                      # one reader for every model, whenever its key is there
     reader = models.Model(a.reader, a.reader_model) if a.reader else model
@@ -111,7 +116,7 @@ def cmd_test(a):
     print(f"Second reading of the {len(flagged)} replies that look like breaks")
     second |= extract.read_with_model(reader, flagged, second=True, keep=lambda got: extract.save(folder / "second.jsonl", second | got))
     extract.save(folder / "second.jsonl", second)
-    meta |= {"reader": reader.model, "cutoff": a.cutoff}
+    meta |= {"reader": reader.model, "cutoff": a.cutoff or model.cfg.get("cutoff"), "cutoff_note": model.cfg.get("cutoff_note")}
     (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), "utf-8")
     out = report.refresh()
     print(f"\n{meta['label']} answered {n} of {len(qs_run)} and was wrong on {pct(out['models'][folder.name]['all'])}")
@@ -255,6 +260,7 @@ def main():
     t.add_argument("--label", help="name shown on the scorecard")
     t.add_argument("--batch", type=int, help=f"questions per request (default {runner.BATCH}, fewer where a free plan needs it)")
     t.add_argument("--quick", action="store_true", help="only the plain questions")
+    t.add_argument("--so-far", action="store_true", help="ask nothing more: score the replies already saved, marked as a part run")
     t.add_argument("--reader", help="provider that reads the claims (default: gemini-lite if its key is set, otherwise the model under test)")
     t.add_argument("--reader-model")
     t.add_argument("--cutoff", help="YYYY-MM, last month of the model's training data, if its maker states one")

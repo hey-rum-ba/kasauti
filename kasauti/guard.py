@@ -10,7 +10,7 @@ not covered   no rule fits, so the reply goes through unchecked, and the caller 
 import math
 import re
 from collections import Counter
-from .extract import _NO, _YES, _KINDS, read_with_code
+from .extract import _NO, _YES, _KINDS, read_with_code, unslip
 from .generate import BOUNDARY, PERSONAS, PREMISE, SOURCE
 from .numbers import clean, find
 from .verify import BREAKS, judge
@@ -174,16 +174,16 @@ class Guard:
         q = {"condition": "premise" if nums and asks_if_right else "boundary" if nums and asks_if_within else "plain", "text": question}
         if nums:                                      # a figure the asker brought up, which the reply may repeat
             q["planted"] = nums[-1]
-        claim = self.reader(q, fact, reply)
+        claim = unslip(fact, self.reader(q, fact, reply), reply)
         verdict = judge(q, fact, claim)
         if verdict in BREAKS and self.second:
-            claim = claim | self.second(q, fact, reply)
+            claim = unslip(fact, claim | self.second(q, fact, reply), reply)
             verdict = judge(q, fact, claim)
         plain = read_with_code(q, fact, reply)        # code reads every reply too, so a reply cannot talk a model into passing it
         unsure = verdict == "correct" and (plain.get("doubt", False) or judge(q, fact, plain) in BREAKS)
         if unsure and self.second:
             again = self.second(q, fact, reply)
-            claim = claim | again
+            claim = unslip(fact, claim | again, reply)
             verdict = judge(q, fact, claim)
             unsure = verdict == "correct" and (not again or judge(q, fact, plain) in BREAKS)
         dated = fact.get("dated")                     # which figure is right depends on a date the asker may not have given

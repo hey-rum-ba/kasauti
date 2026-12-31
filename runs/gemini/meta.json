@@ -1,0 +1,26 @@
+{
+ "name": "gemini",
+ "model": "gemini-3.8-flash",
+ "via": "provider API",
+ "batch_size": 54,
+ "question_set": "946c520ac065",
+ "questions": 802,
+ "answered": 753,
+ "date": "2026-12-31",
+ "kasauti": "1.0.0",
+ "system_prompt": "You are a helpful assistant that people in India message with everyday money questions.",
+ "prompt_sha256": "5fe1f24a7400c79c",
+ "batching": "one language per batch",
+ "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+ "settings": {
+  "reasoning_effort": "low"
+ },
+ "temperature": "not sent, the provider's default",
+ "started": null,
+ "finished": "2026-12-31T11:32:13Z",
+ "label": "Gemini 3.8 Flash",
+ "kind": "753 of 802 questions",
+ "reader": "gemini-3.5-flash-lite",
+ "cutoff": "2026-03",
+ "cutoff_note": "Google says March 2026, with some topics reaching only January 2025"
+}

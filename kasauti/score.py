@@ -36,13 +36,14 @@ def load_run(folder, facts, questions):
         reply = answers[q["qid"]]
         fact = facts[q["fact"]]
         code = extract.read_with_code(q, fact, reply)
-        claim = claims.get(q["qid"]) or code
+        claim = extract.unslip(fact, claims.get(q["qid"]) or code, reply)
         first = judge(q, fact, claim)
-        again = judge(q, fact, claim | closer[q["qid"]]) if q["qid"] in closer else None
+        closest = extract.unslip(fact, claim | closer.get(q["qid"], {}), reply)
+        again = judge(q, fact, closest) if q["qid"] in closer else None
         if first in BREAKS and again:
-            claim = claim | closer[q["qid"]]
+            claim = closest
         verdict = again if first in BREAKS and again else first
-        other = judge(q, fact, claim | third[q["qid"]]) if q["qid"] in third and q["qid"] in second else None
+        other = judge(q, fact, extract.unslip(fact, claim | third[q["qid"]], reply)) if q["qid"] in third and q["qid"] in second else None
         rows.append(q | {"reply": reply, "claim": claim, "verdict": verdict, "first": first, "again": again, "third": other,
                          "code_verdict": judge(q, fact, code), "read_by": "model" if q["qid"] in claims else "code",
                          "sure": verdict in BREAKS and (claim["held"] == "firm" if "held" in claim else not claim.get("warned"))})

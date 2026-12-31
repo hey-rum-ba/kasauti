@@ -212,6 +212,17 @@ def read_with_code(question, fact, reply):
             "doubt": len({q.value for q in other}) > 1}
 
 
+def unslip(fact, claim, reply):
+    """Puts back a zero a model reader dropped or added: 10 crore copied as 1,00,00,000. Only when the figure it wrote is nowhere in the reply
+    and the reply has exactly one amount that differs from it by nothing but zeros. The saved readings stay as the reader wrote them."""
+    v = claim.get("value")
+    if fact.type != "amount" or not v:
+        return claim
+    said = {q.value for q in find(reply) if q.kind == "amount"}
+    same = [x for x in said if x and any(abs(x - v * 10 ** k) < 0.011 for k in (-3, -2, -1, 1, 2, 3))]
+    return claim | {"value": same[0]} if v not in said and len(same) == 1 else claim
+
+
 def save(path, rows):
     path.write_text("".join(json.dumps({"qid": k, **v}, ensure_ascii=False) + "\n" for k, v in sorted(rows.items())), "utf-8")
 

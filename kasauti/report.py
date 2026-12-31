@@ -3,7 +3,7 @@ import json
 import random
 import re
 from pathlib import Path
-from . import __version__, exam, heldout, score, truth
+from . import __version__, exam, heldout, reread, score, truth
 from .generate import LANGS, PERSONAS, say_value
 from .guard import Guard
 from .verify import BREAKS, VERDICTS
@@ -71,7 +71,7 @@ def page_data(out, detail, facts, questions):
         M.append({"key": name, "meta": m["meta"], "s": {k: v for k, v in m.items() if k not in ("meta", "per_fact")}, "rows": rows})
     M.sort(key=lambda m: -m["s"]["all"]["rate"])
     return {"version": __version__, "set": out["question_set"], "langs": LANGS, "personas": list(PERSONAS), "verdicts": VERDICTS,
-            "facts": F, "questions": Qs, "models": M, "exam": out["exam"], "repeats": out["repeats"], "examples": examples(detail, facts)}
+            "facts": F, "questions": Qs, "models": M, "exam": out["exam"], "repeats": out["repeats"], "rereads": out["rereads"], "examples": examples(detail, facts)}
 
 
 BATCH = truth.DATA / "exam" / "label_batch.json"
@@ -133,7 +133,7 @@ def fill(page, **data):
 def refresh():
     out, detail, facts, questions = score.score_all()
     out["exam"] = {"verifier": exam.verifier(facts), "matcher": exam.matcher(facts), "guard": exam.guard(facts), "humans": exam.humans(detail), "heldout": heldout.score(facts), "attacks": exam.attacks(facts)}
-    out["repeats"] = repeats(facts, questions, detail)
+    out["repeats"], out["rereads"] = repeats(facts, questions, detail), reread.compare(detail, facts)
     fill("index.html", DATA=page_data(out, detail, facts, questions))
     fill("label.html", ITEMS=label_items(detail, facts))
     (ROOT / "docs" / "results.json").write_text(json.dumps({k: v for k, v in out.items()}, ensure_ascii=False, indent=1), "utf-8")

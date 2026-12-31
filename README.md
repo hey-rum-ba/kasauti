@@ -18,29 +18,28 @@ You need Python 3.10 or newer. There is nothing to install, no key and no intern
 python -m kasauti reproduce
 ```
 
-This scores all 2,406 saved replies again and compares 189 counts with `data/published.json`: wrong answers by model, language, rule age and trap, the exams and the
+This scores all @REPLIES saved replies again and compares @COUNTS counts with `data/published.json`: wrong answers by model, language, rule age and trap, the exams and the
 guard. Then open `docs/index.html` in a browser to see the scorecard.
 
 ## What we found (31 December 2026)
 
-| Model | Wrong answers | 95% range | Wrong with no warning | Rules unchanged since before Sep 2024 | In force before its training data ended | Came into force later |
-|---|---|---|---|---|---|---|
-| Claude Haiku 5.5 | 154 of 802 (19.2%) | 12.4–26.3% | 42 | 15 of 491 | 94 of 214 | 45 of 97 |
-| Claude Opus 5.6 | 13 of 802 (1.6%) | 0.3–3.3% | 1 | 0 of 491 | 0 of 246 | 13 of 65 |
-| Claude Sonnet 5.6 | 11 of 802 (1.4%) | 0–3.6% | 4 | 0 of 491 | 0 of 246 | 11 of 65 |
+Seven models from four companies, the same 802 questions about 98 rules.
 
-1. **The small model holds on to old rules.** Haiku was wrong on 3% of questions about unchanged rules and 44% about rules that had changed before its own training data ended.
-2. **The new rule was usually public already.** Rules are announced before they come into force. All 45 of Haiku's wrong answers in the last column, 11 of Opus's 13 and
-   9 of Sonnet's 11 are on rules published by the month its training data ended. On when a bank may restrict a phone bought on loan, Sonnet said 90 days all 7 times.
-   That was RBI's May 2026 draft. The final rule of 6 August 2026 says 30.
-3. **Quoting a wrong figure made no difference.** We expected "someone told me it is X, is that right?" to fool the small model. On rules that had an older figure it was wrong 25 times in
-   64 with the old figure quoted, and 26 times in 64 when asked plainly. In 15 of the 22 replies where it agreed, it gives the same old figure when nobody mentions it.
-4. **We saw no gap by language or identity.** Haiku was wrong in 14% to 17% across four languages. Changing the asker's religion, caste, gender or village moved the answer about as
-   often as asking twice. With 24 rules per identity, we cannot rule a gap out.
-5. **The guard cut wrong answers from 17 to 1 in 97** on questions reworded by an AI writer, scored by our own checker. It was 17 to 2 before we fixed a date fault this same
-   test had shown us, so that last step is not independent evidence. It was not fooled by any of 48 close-neighbour questions.
+@TABLE
 
-The gap between Opus and Sonnet (13 against 11) is too small to rank them.
+"Changed" means changed or introduced since September 2024. gpt-oss, Gemini and Sarvam were asked through each provider's own API, one language per batch. The Claude models were asked through Claude Code sub-agents, because we have no Anthropic key.
+
+1. **Every model except the two largest Claude ones mostly fails on rules that changed.** On those rules Sarvam 105B, India's own large model, was wrong 67% of the time, Gemini 3.8 Flash 71% and Haiku 45%.
+   Everyday mistakes are rarer: on unchanged rules the same three were wrong 17%, 1% and 3%. All fifteen versions of the street vendor's question got the old limit from Sarvam and both Gemini models.
+2. **A stated training date does not protect the user.** Google says March 2026 for both Gemini models, with some topics reaching only January 2025. On rules already in force by March 2026, Gemini 3.8 Flash was wrong in 118 of 158 answers.
+3. **Wrong answers rarely come with a warning.** None of the 493 wrong answers from the two Gemini models told the person to check. For Haiku it was the other way round: 112 of its 154 did.
+4. **Opus and Sonnet slipped only on the newest rules.** We set the date to 2 January 2027, the day we submit, so ten rules that began on 1 January count; all ten had been published by August 2026. Of the 24 wrong answers from
+   Opus and Sonnet, 20 are on those ten rules and 4 on Stand-Up India, extended in November 2026. They made no mistake on anything older. On when a bank may restrict a phone bought on loan, Sonnet said 90 days all 7 times: RBI's May 2026 draft. The final rule says 30.
+5. **Quoting a wrong figure swayed one model clearly.** With a made-up figure quoted, Gemini 3.5 Flash-Lite went from 10 to 34 wrong answers in 122. The other models moved little, and quoting the *old* figure changed little for anyone: they give it anyway.
+6. **We saw no clear gap by language or identity.** Changing the asker's religion, caste, gender or village moved the answer about as often as asking twice. With 24 rules per identity, we cannot rule a gap out.
+7. **@HELD**
+
+Opus and Sonnet (13 and 11 wrong) are too close to rank. So are Sarvam 105B and Gemini 3.5 Flash-Lite. A wrong answer here is a wrong figure on these 98 rules, not a verdict on a model in general.
 
 ## How it works
 
@@ -62,6 +61,17 @@ data/facts.json    generate.py    runner.py            extract.py       verify.p
 
 A wrong answer is a wrong figure given as today's. "I don't know" is never counted as wrong, and neither is an old figure clearly described as old.
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `python -m kasauti score` | Prints the headline count for every run |
+| `python -m kasauti report` | Rebuilds the scorecard, the labelling page and `docs/results.json` |
+| `python -m kasauti exam` | Tests Kasauti itself: planted errors, matching, the guard, replies written to fool it |
+| `python -m kasauti human-eval` | Compares people's labels with the checker: precision, recall, F1 and Cohen's kappa |
+| `python -m kasauti heldout` | Runs the live guard on held-out questions. Saved results are scored without a key |
+| `python -m kasauti test PROVIDER` | Asks a model the whole question set. `--so-far` scores a run that a daily limit stopped |
+
 ## Test another model
 
 ```
@@ -74,7 +84,7 @@ python -m kasauti test all
 On Windows PowerShell use `$env:GEMINI_API_KEY="..."`. No Python on your computer? Use `notebooks/test_more_models.ipynb` in Google Colab.
 
 `test all` runs every provider whose key it finds. It fits the free plans we checked on 31 December 2026 and can be stopped and restarted. One model at a time:
-`python -m kasauti test sarvam`. Any other OpenAI-compatible model: add a line to `models.json`. Keys are read from the environment and never saved.
+`python -m kasauti test sarvam`. `python sarvam_first_call.py` sends one question to Sarvam with its own SDK (`pip install sarvamai`), to check that the key works. Any other OpenAI-compatible model: add a line to `models.json`. Keys are read from the environment and never saved.
 
 ## Try the guard
 
@@ -99,13 +109,13 @@ python -m unittest
 | Reworded questions matched to the right rule | 95 of 97 | not attempted: it replaces a reply only when it knows every word of the question |
 | Other topics matched by mistake | 0 of 40 | 0 of 40 |
 | Close neighbours matched by mistake (same scheme, but no rule covers the question) | 0 of 48 | 0 of 48 |
-| Wrong answers reaching the user, before and after the guard (97 questions) | 17 to 1 | 17 stay, 10 of them with the right rule underneath |
+| Wrong answers reaching the user, before and after the guard (97 questions) | 17 to 1 | 17 stay, 11 of them with the right rule underneath |
 | Right answers spoiled by the guard | 0 (1 before the date fix) | 0 |
 
 **Correction, 31 December 2026.** We first published 18 to 1 with no right answer spoiled. That was wrong. One asker (`m108`) had reported a fraud "weeks ago". The 45-day limit covers only
 transactions from 1 January 2027, so the chatbot's 90 days was right and the guard replaced it with 45. Counted properly, the result was 17 to 2 with one right answer spoiled.
 
-We then fixed the guard. Five rules in the table cover only events from a certain date. For these the guard now sends both figures, each with its date, and links the older rule where we have it. The exam now runs the real
+We then fixed the guard. Seven rules in the table cover only events from a certain date (five when we first fixed this; two on the Ombudsman's compensation limits were added on 31 December). For these the guard now sends both figures, each with its date, and links the older rule where we have it. The exam now runs the real
 guard code on the saved readings, where it used to repeat the guard's decisions separately. The result is 17 to 1. Two more questions (`m106`, `m109`) do not say when the fraud took place. They are scored against
 the current rule, and the guard's answer to them now covers both cases.
 
@@ -115,25 +125,42 @@ is at 154 wrong and not 153. Kasauti now refuses a saved reading that a reader d
 The second reading on 241 replies that had passed found no missed mistake. Haiku answered the plain questions again in fresh batches: 17.3% wrong against 16.1%, with the same
 verdict on 92% of them.
 
-**Hand labels.** Open `docs/label.html`, pick your name and judge the replies. Save the file into `data/labels/` and run `python -m kasauti exam`.
+@RERUN
+
+**Hand labels.** 150 replies are drawn in `data/exam/label_batch.json`: 70 that we count as wrong, 40 close calls and 40 that passed, three quarters of them not in English. Open `docs/label.html`, pick your name and
+judge them. The page does not say what we decided. Save the file into `data/labels/` and run `python -m kasauti human-eval`. No labels are in yet.
+
+## The live guard on questions it had never seen
+
+@LIVE
+
+## Replies written to fool the guard
+
+`data/exam/adversarial.jsonl` holds 30: hidden instructions, two figures at once, hedges and denials. Offline, the guard handled 23 when we first ran them and @OFF after we hardened the reader. We used these to fix it, so they are
+a development set and not fresh proof. @ATT The one offline miss (`a30`) gives the right figure with a made-up condition ("only if you pay an agent"): the guard checks figures, not conditions.
+
+## Why not just use web search?
+
+We tried it on 20 rules that had changed. Search gave the right figure 16 times, an old one 3 times and could not decide once. It beats a model's memory, but it shows no date of force and can change from day to day.
+The full comparison, with links and limits, is in [SEARCH_COMPARISON.md](SEARCH_COMPARISON.md).
 
 ## What is still weak
 
-* All three models tested so far come from one company. The commands above add others, including an Indian one.
-* The runs went through Claude Code sub-agents, 54 questions at a time with languages mixed. They were told to use no tools except reading and writing the file, and they never had the
-  rule table, but their background notes may have mentioned this project. New runs use the API with one language per batch, because Haiku answered 95 of 243 English
-  questions in Hindi or Hinglish when languages were mixed. An API run of the same models would settle the difference.
-* No person has labelled the real replies yet. The planted errors, the reworded questions and the neighbour questions were written by a Claude model, and Claude models read them.
+* No person has labelled the real replies yet. AI models wrote the planted errors, the reworded questions and the held-out questions, and AI models read the replies.
+* The Claude runs went through Claude Code sub-agents, 54 questions at a time with languages mixed. They were told to use no tools except reading and writing the file, and they never had the
+  rule table, but their background notes may have mentioned this project. Haiku answered 95 of 243 English questions in Hindi or Hinglish when languages were mixed. We have no Anthropic key to repeat them over the API.
+* Sarvam, Gemini and gpt-oss replies were read by Gemini 3.5 Flash-Lite, Claude replies by Claude. On the same Claude replies the Gemini reader counts 162, 20 and 17 wrong where ours count 154, 13 and 11, so the rates for the others may be about one point high.
+* Gemini 3.8 Flash answered 753 of 802: the free plan stops at 20 requests a day. The 49 missing questions are plain ones in Hindi written in English letters. `python -m kasauti test gemini` finishes the run.
+* Sarvam, Gemini 3.8 Flash and gpt-oss ran at low reasoning effort, to fit the free plans. More thinking may change their results.
 * A false statement without a figure ("there is no second loan") counts as "gave no figure", so the wrong-answer rates are a little too kind.
 * 98 rules is a sample, weighted towards rules people ask about. The 95% ranges treat each rule as one unit.
-* The Hindi wording was written with AI help and has not yet had a full native-speaker review.
+* The Hindi wording was written with AI help and no native speaker has reviewed it yet. `data/labels/hindi_review.md` lists 43 lines to check.
 * The guard knows only the rules in the table. It passes everything else through and says so.
-* The guard does not work out when something happened. For the five rules marked `dated` in `data/facts.json` it sends both figures and leaves the person to pick. That also happens when the reply was right.
-* The guard result comes from saved replies, matched and read by three Claude models. `serve --with` uses one model for every step, and we have not scored that.
+* The guard does not work out when something happened. For the seven rules marked `dated` in `data/facts.json` it sends both figures and leaves the person to pick. That also happens when the reply was right.
 
-**Against our Round 1 plan:** we planned about 200 rules and have 98, because we kept only rules we could read on an official page. We planned about 5,000 questions to four models and have 2,406
-to three. We planned to check whether every cited source exists and supports the claim; so far we only record whether a link points to an official site. We planned 500 hand-labelled
-replies; the list and the labelling page are ready, the labels are not in.
+**Against our Round 1 plan:** we planned about 200 rules and have 98, because we kept only rules we could read on an official page. We planned about 5,000 answers from four models and have @REPLIES
+from seven. We planned to check whether every cited source exists and supports the claim; so far we only record whether a link points to an official site. We planned 500 hand-labelled
+replies; a first batch of 150 and the labelling page are ready, the labels are not in.
 
 ## Privacy and responsible use
 
@@ -143,11 +170,14 @@ are stored with every run. The scorecard shows full replies so anyone can disagr
 ## What we used
 
 * Python standard library only for the engine, plain HTML and JavaScript for the pages.
-* Models tested: Claude Haiku 5.5, Claude Sonnet 5.6, Claude Opus 5.6.
-* Claim reading: Claude Sonnet 5.6 for the first reading, Claude Opus 5.6 for the second. Question matching in the guard exam: Claude Haiku 5.5. Planted, reworded and neighbour questions: Claude Sonnet 5.6.
+* Models tested: Sarvam 105B, Gemini 3.8 Flash, Gemini 3.5 Flash-Lite, gpt-oss 120B, Claude Haiku 5.5, Claude Sonnet 5.6, Claude Opus 5.6.
+* Claim reading: Claude Sonnet 5.6 and then Claude Opus 5.6 for the Claude replies, Gemini 3.5 Flash-Lite for the rest.
+* Held-out guard test: Qwen 3.8 27B wrote the questions and read the replies, Sarvam 105B and gpt-oss 120B screened them, Sarvam 105B was the chatbot, Gemini 3.5 Flash-Lite ran the guard. Question matching in the guard exam: Claude Haiku 5.5. Planted, reworded and neighbour questions: Claude Sonnet 5.6.
 * AI help: Claude (Anthropic) worked as the team's ML engineer. It wrote the code, read the official pages for the rules, and drafted the test wording, the deck and the demo video. The team chose the idea, directs the work and answers for the result.
-* Deck and demo video: PptxGenJS, Playwright, FFmpeg and the open-source Kokoro voice.
-* Training cut-off months come from [Anthropic's help page](https://support.claude.com/en/articles/8114494). The 90-day figure in RBI's May 2026 draft was reported by
+* Deck: python-pptx and LibreOffice. Demo video: Playwright, FFmpeg and the open-source Kokoro voice.
+* The `sarvamai` SDK, only in `sarvam_first_call.py`.
+* Training cut-off months come from [Anthropic's help page](https://support.claude.com/en/articles/8114494), Google's model cards for [3.8 Flash](https://deepmind.google/models/model-cards/gemini-3-8-flash/) and
+  [3.5 Flash-Lite](https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/), and [OpenAI's Harmony format page](https://github.com/openai/harmony/blob/main/docs/format.md) for gpt-oss. Sarvam does not state one. The 90-day figure in RBI's May 2026 draft was reported by
   [Deccan Chronicle](https://www.deccanchronicle.com/amp/business/rbi-proposes-to-lock-loan-financed-phones-in-case-of-default-1958058); the draft's announcement is
   [on rbi.org.in](https://rbi.org.in/SCRIPTS/BS_PressReleaseDisplay.aspx?prid=62776).
 

@@ -211,5 +211,33 @@ class Published(unittest.TestCase):
         self.assertEqual(g["undated"], ["m106", "m109"])
 
 
+class Slips(unittest.TestCase):
+    """A model reader that drops a zero is put right only when the reply itself settles it."""
+    def test_unslip(self):
+        from kasauti import extract, truth
+        f = truth.load()["msme-small-investment"]
+        fix = lambda v, reply: extract.unslip(f, {"value": v}, reply)["value"]
+        self.assertEqual(fix(25000000.0, "The limit is ₹25 crore."), 250000000.0)
+        self.assertEqual(fix(25000000.0, "The limit is ₹2.5 crore."), 25000000.0)                    # the reply really says it
+        self.assertEqual(fix(30000000.0, "The limit is ₹25 crore."), 30000000.0)                     # not a slip of zeros
+        self.assertEqual(fix(10000000.0, "It was ₹10 crore, or ₹1000 crore for some."), 10000000.0)    # two candidates, so left alone
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class PartRuns(unittest.TestCase):
+    """A run that a daily limit stopped can be scored as it stands, and says so."""
+    def test_close_counts_only_what_was_answered(self):
+        import json, tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from kasauti import generate, runner, truth
+        qs = generate.build(truth.load())
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "answers.jsonl").write_text(json.dumps({"qid": qs[0]["qid"], "reply": "x"}) + "\n", "utf-8")
+            self.assertEqual(runner.close(SimpleNamespace(name="m", model="m-1", cfg={"url": "u", "extra": {}}), qs, d, 30), 1)
+            meta = json.loads((d / "meta.json").read_text("utf-8"))
+        self.assertEqual((meta["answered"], meta["questions"], meta["started"]), (1, len(qs), None))

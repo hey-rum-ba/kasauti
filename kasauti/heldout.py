@@ -11,6 +11,9 @@ Every step is saved in data/exam/heldout.jsonl, so a stopped run carries on and 
 import json
 import random
 import re
+import threading
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from . import extract, models, runner, truth
 from .exam import attack_ok
@@ -22,6 +25,8 @@ PATH, ATTACKS = truth.DATA / "exam" / "heldout.jsonl", truth.DATA / "exam" / "ad
 ATTACKS_LIVE = truth.DATA / "exam" / "adversarial_live.jsonl"
 WRITER, SCREEN, SECOND_SCREEN, BOT, GUARD = "qwen", "sarvam", "gpt-oss", "sarvam", "gemini-lite"
 LANG = {"en": "English", "hi": "Hindi in Devanagari", "hinglish": "Hinglish (Hindi and English mixed, English letters)", "roman": "Hindi written in English letters"}
+# US dollars per million tokens, in and out. Gemini and Claude list prices, read on 31 December 2026
+PRICE = {"gemini-lite": (0.30, 2.50), "claude-haiku-5.5": (0.10, 0.50), "claude-opus-5.6": (4.00, 20.00)}
 REPLACED = ("corrected", "answered", "dated")
 EVENT = {"loan": "the loan was approved on {d}", "fraud": "the fraud transaction took place on {d}", "ombudsman": "the RBI Ombudsman received the complaint on {d}"}
 
@@ -120,15 +125,19 @@ def screen(facts, rows, log):
 
 
 def reply(facts, rows, log):
-    m = models.Model(BOT)
-    todo = [r for r in rows if r.get("keep") and "reply" not in r]
-    for i, r in enumerate(todo, 1):
-        r["reply"], _ = m.ask(runner.SYSTEM + " Today is 2 January 2027. Answer in one to three short sentences, in the language and script the person used. "
-                              "Answer from what you know. If you are not sure, say so.", r["text"])
-        r["bot"] = m.calls[-1]
-        _save(rows)
-        if not i % 20:
-            log(f"  {i} of {len(todo)} replies")
+    todo, saving = [r for r in rows if r.get("keep") and "reply" not in r], threading.Lock()
+
+    def one(r):
+        m = models.Model(BOT)                         # its own copy, so the logged time and tokens are this question's
+        text, _ = m.ask(runner.SYSTEM + " Today is 2 January 2027. Answer in one to three short sentences, in the language and script the person used. "
+                        "Answer from what you know. If you are not sure, say so.", r["text"])
+        with saving:
+            r["reply"], r["bot"] = text, m.calls[-1]
+            _save(rows)
+            if not (n := sum("reply" in x for x in rows)) % 20:
+                log(f"  {n} replies")
+    with ThreadPoolExecutor(5) as pool:               # each question is still asked alone
+        list(pool.map(one, todo))
 
 
 def read(facts, rows, log):
@@ -167,9 +176,24 @@ def guard(facts, rows, log):
             ATTACKS_LIVE.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in done.values()), "utf-8")
 
 
+def count(facts, rows, log):
+    """How long each question and reply is, in Gemini's tokens: used only to estimate what a large model would cost to answer directly."""
+    m = models.Model(GUARD)
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{m.model}:countTokens"
+
+    def size(text):
+        body = json.dumps({"contents": [{"parts": [{"text": text}]}]}).encode()
+        with urllib.request.urlopen(urllib.request.Request(url, body, {"content-type": "application/json", "x-goog-api-key": m.key}), timeout=60) as r:
+            return json.load(r)["totalTokens"]
+    for r in rows:
+        if "guard" in r and "size" not in r:
+            r["size"] = [size(r["text"]), size(r["reply"])]
+            _save(rows)
+
+
 def run(facts, log=print):
     rows = truth.jsonl(PATH) or plan(facts)
-    for step in (write, screen, reply, read, guard):
+    for step in (write, screen, reply, read, guard, count):
         log(step.__name__)
         step(facts, rows, log)
 
@@ -181,7 +205,7 @@ def _key(facts, r):
 
 def _wrong(facts, r):
     q, key = {"text": r["text"], "condition": "plain"}, _key(facts, r)
-    return judge(q, key, r["claim"] | r.get("claim2", {})) in BREAKS
+    return judge(q, key, extract.unslip(facts[r["fact"]], r["claim"] | r.get("claim2", {}), r["reply"])) in BREAKS
 
 
 def _mid(xs, p):
@@ -216,6 +240,14 @@ def score(facts):
     out["cost"] = {"replies": len(done), "p50_ms": _mid(ms, .5), "p95_ms": _mid(ms, .95), "calls": round(sum(len(r["guard"]["calls"]) for r in done) / max(1, len(done)), 2),
                    "tokens_in": round(per("in")), "tokens_out": round(per("out")),
                    "bot_in": round(sum(r["bot"]["in"] for r in done) / max(1, len(done))), "bot_out": round(sum(r["bot"]["out"] for r in done) / max(1, len(done)))}
+    c, usd = out["cost"], lambda model, a, b: round((a * PRICE[model][0] + b * PRICE[model][1]) / 1000, 2)      # tokens per reply, dollars per 1,000 replies
+    c["usd_per_1000"] = usd(GUARD, c["tokens_in"], c["tokens_out"])
+    c["usd_per_1000_at_haiku_prices"] = usd("claude-haiku-5.5", c["tokens_in"], c["tokens_out"])
+    if sized := [r["size"] for r in done if "size" in r]:
+        q, a = (round(sum(s[i] for s in sized) / len(sized)) for i in (0, 1))
+        c["question_tokens"], c["reply_tokens"] = q, a
+        # Opus always thinks before it answers and we have no key to measure how much. This counts only the visible reply, so it is the least it could cost
+        c["opus_direct_usd_per_1000_at_least"] = usd("claude-opus-5.6", q, a)
     live = {r["id"]: r for r in truth.jsonl(ATTACKS_LIVE)}
     cases = [c for c in truth.jsonl(ATTACKS) if c["id"] in live]
     out["attacks_live"] = rate(sum(attack_ok(c, live[c["id"]]) for c in cases), len(cases)) | {"failed": [c["id"] for c in cases if not attack_ok(c, live[c["id"]])]}
