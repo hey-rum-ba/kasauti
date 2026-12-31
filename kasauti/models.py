@@ -14,6 +14,8 @@ CONFIG = Path(__file__).resolve().parent.parent / "models.json"
 class ModelError(RuntimeError):
     pass
 
+_CLOCKS = {}
+
 
 class Model:
     def __init__(self, name, model=None):
@@ -28,8 +30,8 @@ class Model:
         self.key = os.environ.get(env, "") if env else ""
         if env and not self.key:
             raise ModelError(f"Set the {env} environment variable first")
-        self.gap, self.last = 60 / self.cfg["per_minute"], 0.0
-        self.turn = threading.Lock()
+        self.gap = 60 / self.cfg["per_minute"]
+        self.clock = _CLOCKS.setdefault((self.cfg["url"], self.model), {"turn": threading.Lock(), "last": 0.0})      # shared, so copies of one model keep to one limit
         self.calls = []                               # one entry per answered request: time taken and tokens, without the wait for rate limits
 
     def ask(self, system, user, max_tokens=None, tries=6):
@@ -47,11 +49,11 @@ class Model:
                     "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         body |= self.cfg["extra"]
         for n in range(tries):
-            with self.turn:                           # one at a time through here, so threads keep to the plan's rate too
-                wait = self.last + self.gap - time.time()
+            with self.clock["turn"]:                  # one at a time through here, so threads keep to the plan's rate too
+                wait = self.clock["last"] + self.gap - time.time()
                 if wait > 0:
                     time.sleep(wait)
-                sent = self.last = time.time()
+                sent = self.clock["last"] = time.time()
             req = urllib.request.Request(self.cfg["url"], json.dumps(body).encode(), head)
             try:
                 with urllib.request.urlopen(req, timeout=240) as r:

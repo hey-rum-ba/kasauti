@@ -248,5 +248,14 @@ class ThinSpaces(unittest.TestCase):
             self.assertEqual([q.value for q in find(text)], want, text)
 
 
+class OneLimit(unittest.TestCase):
+    """Copies of one model share one rate timer. With a timer each, parallel checks broke the provider's limit."""
+    def test_shared(self):
+        from kasauti import models
+        a, b = models.Model("ollama", "x"), models.Model("ollama", "x")
+        self.assertIs(a.clock, b.clock)
+        self.assertIsNot(a.clock, models.Model("ollama", "y").clock)
+
+
 if __name__ == "__main__":
     unittest.main()
