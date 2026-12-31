@@ -5568,35 +5568,35 @@
    ]
   },
   "humans": {
-   "labels": 70,
-   "left_out": 7,
+   "labels": 0,
+   "left_out": 0,
    "batch": 150,
-   "people": 1,
+   "people": 0,
    "flag_right": {
-    "k": 33,
-    "n": 33,
-    "rate": 1.0,
-    "lo": 0.8957265699643882,
-    "hi": 1.0
+    "k": 0,
+    "n": 0,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
    },
    "pass_wrong": {
-    "k": 12,
-    "n": 37,
-    "rate": 0.32432432432432434,
-    "lo": 0.19633077820815478,
-    "hi": 0.48536631495176064
+    "k": 0,
+    "n": 0,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
    },
    "sample": {
-    "precision": 1.0,
-    "recall": 0.7333333333333333,
-    "f1": 0.846153846153846,
-    "kappa": 0.6626506024096387
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "kappa": null
    },
    "weighted": {
-    "precision": 1.0,
-    "recall": 0.7267170661090557,
-    "f1": 0.8417326502095946,
-    "kappa": 0.7694743181043683
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "kappa": null
    },
    "people_agree": {
     "k": 0,
@@ -5606,20 +5606,7 @@
     "hi": 0.0
    },
    "people_kappa": null,
-   "disagreements": [
-    "claude-haiku-5.5::msme-small-investment|plain|hi",
-    "claude-haiku-5.5::pmjjby-prorata-january|plain|hi",
-    "claude-haiku-5.5::standup-india-open|plain|hinglish",
-    "gpt-oss::gold-return-working-days|premise|en",
-    "claude-opus-5.6::floating-loan-prepayment-charge-individual|plain|en",
-    "gpt-oss::pmjay-senior-age|plain|roman",
-    "claude-haiku-5.5::cgtmse-ceiling|plain|en",
-    "sarvam::dicgc-interim-payment-days|premise|hi",
-    "claude-opus-5.6::fraud-complaint-resolution-days|plain|roman",
-    "gpt-oss::pmjay-senior-age|plain|hinglish",
-    "claude-haiku-5.5::ombudsman-max-harassment-compensation|plain|roman",
-    "sarvam::bank-nominees-max|source|en"
-   ]
+   "disagreements": []
   },
   "heldout": {
    "first": {
