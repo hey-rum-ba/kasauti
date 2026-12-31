@@ -1,5 +1,5 @@
 {
-  "sarvam": {"url": "https://api.sarvam.ai/v2/chat/completions", "key": "SARVAM_API_KEY", "model": "sarvam-105b", "extra": {"reasoning_effort": "low"}, "per_minute": 20, "label": "Sarvam 105B", "batch": 8, "max_tokens": 4096},
+  "sarvam": {"url": "https://api.sarvam.ai/v2/chat/completions", "key": "SARVAM_API_KEY", "model": "sarvam-105b", "extra": {"reasoning_effort": "low"}, "per_minute": 40, "workers": 5, "label": "Sarvam 105B", "batch": 4, "max_tokens": 16000},
   "gemini-lite": {"url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "key": "GEMINI_API_KEY", "model": "gemini-3.5-flash-lite", "extra": {}, "per_minute": 14, "label": "Gemini 3.5 Flash-Lite"},
   "gemini": {"url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "key": "GEMINI_API_KEY", "model": "gemini-3.8-flash", "extra": {"reasoning_effort": "low"}, "per_minute": 5, "batch": 54, "max_tokens": 30000, "label": "Gemini 3.8 Flash"},
   "gpt-oss": {"url": "https://api.groq.com/openai/v1/chat/completions", "key": "GROQ_API_KEY", "model": "openai/gpt-oss-120b", "extra": {"reasoning_effort": "low"}, "per_minute": 1, "batch": 20, "max_tokens": 5000, "label": "gpt-oss 120B (open weights)"},

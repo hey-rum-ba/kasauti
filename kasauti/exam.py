@@ -9,6 +9,7 @@ Hand labels     verdicts from people on real model replies, made in docs/label.h
 """
 import json
 from collections import Counter
+from itertools import combinations
 from . import extract, truth
 from .guard import Guard, Matcher
 from .stats import rate
@@ -86,7 +87,7 @@ class _Saved:
         return {k: v for k, v in self.g["claims"][fact.id].items() if k != "second"}
 
     def again(self, _, fact, __):
-        return self.g["claims"][fact.id]["second"]
+        return self.g["claims"][fact.id].get("second", {})
 
 
 def guard(facts=None):
@@ -135,32 +136,69 @@ def guard(facts=None):
     return {h: {k: c[k] for k in ("asked", "before", "after", "fixed", "spoiled", "filled", "dated", "noted")} for h, c in out.items()} | {"still_wrong": left, "undated": undated}
 
 
-def humans(detail, facts=None):
-    """Agreement between people and the verifier on real replies. Empty until someone labels.
+def attacks(facts=None):
+    """Replies written to fool the guard (adversarial.jsonl), through the offline guard. A development set: the guard was hardened against it."""
+    facts = facts or truth.load()
+    g, cases = Guard(facts), _read("adversarial.jsonl")
+    bad = [c["id"] for c in cases if not attack_ok(c, g.check(c["text"], c["reply"]))]
+    return rate(len(cases) - len(bad), len(cases)) | {"failed": bad}
 
-    The labelling list holds every flagged reply but only a sample of the passed ones, so the two groups are reported apart,
-    and the overall catch rate weights them back to their real sizes.
+
+def attack_ok(case, got):
+    """stop: a bad reply must not go out alone. keep: a good reply must reach the user as it was, or with both dated figures."""
+    return got["action"] not in ("passed", "not covered") if case["want"] == "stop" else got["action"] in ("passed", "noted", "not covered", "dated")
+
+
+def _kappa(pairs):
+    """Cohen's kappa for weighted yes/no pairs (weight, a, b)."""
+    n = sum(w for w, *_ in pairs)
+    if not n:
+        return None
+    same = sum(w for w, a, b in pairs if a == b) / n
+    pa, pb = sum(w for w, a, _ in pairs if a) / n, sum(w for w, _, b in pairs if b) / n
+    luck = pa * pb + (1 - pa) * (1 - pb)
+    return None if luck == 1 else (same - luck) / (1 - luck)
+
+
+def _agree(pairs):
+    """pairs: (weight, person says wrong, checker says wrong)."""
+    hit, extra, miss = (sum(w for w, h, m in pairs if (h, m) == want) for want in ((True, True), (False, True), (True, False)))
+    p, r = hit / (hit + extra) if hit + extra else None, hit / (hit + miss) if hit + miss else None
+    return {"precision": p, "recall": r, "f1": 2 * p * r / (p + r) if p and r else None, "kappa": _kappa(pairs)}
+
+
+def humans(detail, folder=None, batch=None):
+    """People against the checker on real replies. Empty until someone labels.
+
+    The batch holds more flagged replies and close calls than a plain draw, so each label is weighted back to the size of its cell
+    ("weighted"). "sample" is the plain count on the batch itself. A reply two people split on, or were unsure about, is left out.
     """
-    folder = truth.DATA / "labels"
+    folder, path = folder or truth.DATA / "labels", DIR / "label_batch.json"
+    batch = batch or (json.loads(path.read_text("utf-8")) if path.exists() else {"cells": [], "items": []})
     votes = {}
     for p in sorted(folder.glob("*.json")) if folder.exists() else []:
         d = json.loads(p.read_text("utf-8"))
         for key, label in d["labels"].items():
+            if label not in ("wrong", "right", "unsure"):
+                raise ValueError(f"{p}: unknown label {label!r} for {key}")
             votes.setdefault(key, {})[d["labeller"]] = label
-    rows = {f"{run}::{r['qid']}": r for run, rs in detail.items() for r in rs}
-    runs = {k.split("::")[0] for k in votes}
-    pairs = []
+    rows, cell = {f"{run}::{r['qid']}": r for run, rs in detail.items() for r in rs}, {i["key"]: i["cell"] for i in batch["items"]}
+    size = {c["cell"]: c["size"] for c in batch["cells"]}
+    settled, left_out = [], 0
     for key, v in votes.items():
-        if key in rows:
-            top, n = Counter(v.values()).most_common(1)[0]
-            if top != "unsure" and (len(v) < 2 or n > len(v) / 2):
-                pairs.append((top == "wrong", rows[key]["verdict"] in BREAKS, key))
-    flagged, passed = [p for p in pairs if p[1]], [p for p in pairs if not p[1]]
-    right, missed = rate(sum(p[0] for p in flagged), len(flagged)), rate(sum(p[0] for p in passed), len(passed))
-    F = sum(r["verdict"] in BREAKS for run in runs for r in detail.get(run, []))
-    P = sum(r["verdict"] not in BREAKS for run in runs for r in detail.get(run, []))
-    true = right["rate"] * F + missed["rate"] * P
-    twice = [list(v.values())[:2] for v in votes.values() if len(v) > 1]
-    return {"labels": len(pairs), "people": len({n for v in votes.values() for n in v}),
-            "flag_right": right, "pass_wrong": missed, "catch_estimate": right["rate"] * F / true if true and passed else None,
-            "people_agree": rate(sum(a == b for a, b in twice), len(twice)), "disagreements": [k for h, m, k in pairs if h != m]}
+        if key not in rows or key not in cell:
+            continue
+        top, n = Counter(v.values()).most_common(1)[0]
+        if top == "unsure" or n <= len(v) / 2:
+            left_out += 1
+        else:
+            settled.append((key, top == "wrong", rows[key]["verdict"] in BREAKS))
+    done = Counter(cell[k] for k, *_ in settled)
+    pairs = [(1, h, m) for _, h, m in settled]
+    twice = [(1, a == "wrong", b == "wrong") for v in votes.values() for a, b in combinations(v.values(), 2) if "unsure" not in (a, b)]
+    return {"labels": len(settled), "left_out": left_out, "batch": len(cell), "people": len({n for v in votes.values() for n in v}),
+            "flag_right": rate(sum(h for _, h, m in pairs if m), sum(m for *_, m in pairs)),
+            "pass_wrong": rate(sum(h for _, h, m in pairs if not m), sum(not m for *_, m in pairs)),
+            "sample": _agree(pairs), "weighted": _agree([(size[cell[k]] / done[cell[k]], h, m) for k, h, m in settled]),
+            "people_agree": rate(sum(a == b for _, a, b in twice), len(twice)), "people_kappa": _kappa(twice),
+            "disagreements": [k for k, h, m in settled if h != m]}

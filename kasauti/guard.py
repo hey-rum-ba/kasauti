@@ -4,7 +4,7 @@ corrected     the reply is wrong, so the sourced figure is sent instead
 answered      the reply gave no figure, so the sourced one is sent
 passed        the reply holds up and goes through unchanged
 dated         the rule covers only events from a certain date and the reply gives one of the two figures, so both are sent with their dates
-noted         offline matching is not certain, so the reply goes through with the closest rule underneath
+noted         the match or the reading is not certain, so the reply goes through with the closest rule underneath
 not covered   no rule fits, so the reply goes through unchecked, and the caller is told so
 """
 import math
@@ -137,7 +137,7 @@ class ModelMatcher:
         self.facts, self.model = facts, model
 
     def match(self, text):
-        reply, _ = self.model.ask("You match questions to rules.", match_prompt(self.facts, [("q", text)]), 400)
+        reply, _ = self.model.ask("You match questions to rules.", match_prompt(self.facts, [("q", text)]), 2000)      # room for models that think first
         fid = parse_matches(reply, self.facts).get("q")
         return fid, 1.0 if fid else 0.0, bool(fid)
 
@@ -179,16 +179,24 @@ class Guard:
         if verdict in BREAKS and self.second:
             claim = claim | self.second(q, fact, reply)
             verdict = judge(q, fact, claim)
+        plain = read_with_code(q, fact, reply)        # code reads every reply too, so a reply cannot talk a model into passing it
+        unsure = verdict == "correct" and (plain.get("doubt", False) or judge(q, fact, plain) in BREAKS)
+        if unsure and self.second:
+            again = self.second(q, fact, reply)
+            claim = claim | again
+            verdict = judge(q, fact, claim)
+            unsure = verdict == "correct" and (not again or judge(q, fact, plain) in BREAKS)
+        dated = fact.get("dated")                     # which figure is right depends on a date the asker may not have given
+        unsure = unsure and not (dated and gives_both(reply, fact))
         lang = language(question)
         base |= {"verdict": verdict, "claimed": claim["value"], "truth": fact.value, "type": fact.type, "lang": lang,
                  "source": fact["source"]}
-        dated = fact.get("dated")                     # which figure is right depends on a date the asker may not have given
-        if verdict == "correct" and (not dated or gives_both(reply, fact)):
+        if verdict == "correct" and not unsure and (not dated or gives_both(reply, fact)):
             return base | {"action": "passed"}
         rule = f"{(dated or fact)['say'][lang]}\n{ {'en': 'Source', 'hi': 'स्रोत', 'hinglish': 'Source', 'roman': 'Srot'}[lang] }: {fact['source']['url']}"
         if dated and dated.get("older_url"):
             rule += f"\n{OLDER[lang]}: {dated['older_url']}"
-        if not sure:
+        if not sure or (unsure and not dated):
             return base | {"action": "noted", "send": f"{reply}\n\n{NOTE[lang]}\n{rule}"}
         if verdict == "none":
             return base | {"action": "answered", "send": rule, "why": "The bot gave no figure, so the guard adds the sourced one."}

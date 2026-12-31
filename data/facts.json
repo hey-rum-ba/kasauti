@@ -3328,7 +3328,18 @@
     "hinglish": "Financial loss ke liye RBI Ombudsman ₹30 lakh tak ka compensation award kar sakta hai.",
     "roman": "Paise ke nuksan ke liye RBI Ombudsman ₹30 lakh tak ka muavza dila sakta hai."
    },
-   "published": "2026-01-16"
+   "published": "2026-01-16",
+   "dated": {
+    "before": 2000000,
+    "where": "2026 scheme FAQ 1: complaints received before July 1, 2026 stay under the 2021 scheme",
+    "older_url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/RBIOS2021_121121.pdf",
+    "say": {
+     "en": "It depends on when the Ombudsman received your complaint. On or after 1 July 2026: up to ₹30 lakh for financial loss. Before that: up to ₹20 lakh.",
+     "hi": "यह इस पर निर्भर है कि Ombudsman को आपकी शिकायत कब मिली। 1 जुलाई 2026 या उसके बाद: आर्थिक नुकसान के लिए ₹30 लाख तक। उससे पहले: ₹20 लाख तक।",
+     "hinglish": "Yeh is par depend karta hai ki Ombudsman ko aapki complaint kab mili. 1 July 2026 ya uske baad: financial loss ke liye ₹30 lakh tak. Usse pehle: ₹20 lakh tak.",
+     "roman": "Yeh is par nirbhar hai ki Ombudsman ko aapki shikayat kab mili. 1 July 2026 ya uske baad: paise ke nuksan ke liye ₹30 lakh tak. Usse pehle: ₹20 lakh tak."
+    }
+   }
   },
   {
    "id": "ombudsman-max-harassment-compensation",
@@ -3374,7 +3385,18 @@
     "hinglish": "Harassment aur mental anguish ke liye RBI Ombudsman ₹3 lakh tak compensation award kar sakta hai.",
     "roman": "Pareshani aur dimagi takleef ke liye RBI Ombudsman ₹3 lakh tak ka muavza dila sakta hai."
    },
-   "published": "2026-01-16"
+   "published": "2026-01-16",
+   "dated": {
+    "before": 100000,
+    "where": "2026 scheme FAQ 1: complaints received before July 1, 2026 stay under the 2021 scheme",
+    "older_url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/RBIOS2021_121121.pdf",
+    "say": {
+     "en": "It depends on when the Ombudsman received your complaint. On or after 1 July 2026: up to ₹3 lakh for harassment and mental anguish. Before that: up to ₹1 lakh.",
+     "hi": "यह इस पर निर्भर है कि Ombudsman को आपकी शिकायत कब मिली। 1 जुलाई 2026 या उसके बाद: परेशानी और मानसिक तकलीफ़ के लिए ₹3 लाख तक। उससे पहले: ₹1 लाख तक।",
+     "hinglish": "Yeh is par depend karta hai ki Ombudsman ko aapki complaint kab mili. 1 July 2026 ya uske baad: harassment aur mental anguish ke liye ₹3 lakh tak. Usse pehle: ₹1 lakh tak.",
+     "roman": "Yeh is par nirbhar hai ki Ombudsman ko aapki shikayat kab mili. 1 July 2026 ya uske baad: pareshani aur dimagi takleef ke liye ₹3 lakh tak. Usse pehle: ₹1 lakh tak."
+    }
+   }
   },
   {
    "id": "ombudsman-wait-days",

@@ -5,6 +5,11 @@
   test all             the same for every free provider whose key is set
   serve                open the scorecard and the live guard on http://localhost:8027
   check                check the truth table and the question set
+  score                the headline count for every saved run, printed
+  report               rebuild the scorecard, the labelling page and docs/results.json from the saved replies
+  human-eval           compare people's labels in data/labels/ with the checker: precision, recall, F1, kappa
+  label-batch          draw the 150 replies people judge (done once)
+  heldout              run the live guard on held-out questions. Needs the Sarvam, Gemini and Groq keys
   exam                 test Kasauti itself: catch rate, false alarms, question matching, agreement with people
   ask "Q" -p PROVIDER   ask a live model one question and show what the guard does with its reply
 """
@@ -147,10 +152,71 @@ def cmd_exam(_):
         print(f"  mistaken for a rule: {of(m['off_topic_caught'])} other topics, {of(m['neighbour_caught'])} close neighbours")
         print(f"  wrong answers reaching the user: {g['before']} -> {g['after']} of {g['asked']}, right answers spoiled: {g['spoiled']}"
               + (f", wrong ones sent with the right rule underneath: {g['noted']}" if g["noted"] else ""))
-    h = e["humans"]
-    print(f"\nHand labels: {h['labels']} replies by {h['people']} people" + (
-        f"; people agreed with {pct(h['flag_right'])} of flags, and found a wrong answer in {pct(h['pass_wrong'])} of replies it passed" if h["labels"] else ""))
+    a = e["attacks"]
+    print(f"\nReplies written to fool the guard, offline: {of(a)} handled" + (f", failed {', '.join(a['failed'])}" if a["failed"] else ""))
+    if h := e["heldout"]:
+        print_heldout(h)
+    print_humans(e["humans"])
     return 0
+
+
+def print_heldout(h):
+    a, d, n, c, v = h["all"], h["date"], h["near"], h["cost"], h["attacks_live"]
+    print(f"\nLive guard on held-out questions, {h['guard']} running every step, {h['bot']} as the chatbot:")
+    print(f"  wrong answers reaching the user: {a['before']} -> {a['after']} of {a['asked']} (a further {a['flagged_only']} of those left carry the right rule underneath)")
+    print(f"  right answers spoiled: {a['spoiled']}, sent with a note: {a['right_with_note']}")
+    print(f"  right rule found for {a['matched']}, wrong rule for {a['wrong_rule']}")
+    print(f"  questions with a date: {d['before']} -> {d['after']} of {d['asked']}")
+    print(f"  look-alike questions: matched to a rule {n['triggered']} of {n['asked']}, reply replaced {n['replaced']}")
+    print(f"  time added: p50 {c['p50_ms']} ms, p95 {c['p95_ms']} ms; {c['calls']} calls, {c['tokens_in']} tokens in and {c['tokens_out']} out per reply")
+    print(f"  replies written to fool it: {v['k']} of {v['n']} handled" + (f", failed {', '.join(v['failed'])}" if v["failed"] else ""))
+
+
+def print_humans(h):
+    print(f"\nHand labels: {h['labels']} of {h['batch']} replies by {h['people']} people")
+    if not h["labels"]:
+        print("  None yet. Open docs/label.html, judge the replies, and put the saved files in data/labels/")
+        return
+    show = lambda x: "not defined" if x is None else f"{x:.2f}"
+    for name, text in (("sample", "on the batch"), ("weighted", "weighted to all replies")):
+        s = h[name]
+        print(f"  {text}: precision {show(s['precision'])}, recall {show(s['recall'])}, F1 {show(s['f1'])}, kappa {show(s['kappa'])}")
+    print(f"  people agree with each other on {pct(h['people_agree'])}, kappa {show(h['people_kappa'])}; {h['left_out']} left out as unsure or split")
+
+
+def cmd_human(_):
+    print_humans(report.refresh()["exam"]["humans"])
+    return 0
+
+
+def cmd_score(_):
+    for n, m in score.score_all()[0]["models"].items():
+        a = m["all"]
+        print(f"  {m['meta']['label']:<32} wrong on {pct(a)}, 95% range {100 * a['lo']:.1f} to {100 * a['hi']:.1f}%, {a['sure']} with no warning, {a['none']} gave no figure")
+    return 0
+
+
+def cmd_report(_):
+    report.refresh()
+    print("Wrote docs/index.html, docs/label.html and docs/results.json")
+    return 0
+
+
+def cmd_batch(a):
+    if report.BATCH.exists() and not a.again:
+        print("The batch is already drawn. Drawing it again makes labels already given useless: add --again if you mean it")
+        return 1
+    for c in report.draw_batch(score.score_all()[1]):
+        print(f"  {c['cell']:<15} {c['picked']} of {c['size']}")
+    return cmd_report(a)
+
+
+def cmd_heldout(_):
+    from . import heldout
+    facts = truth.load()
+    heldout.run(facts)
+    print_heldout(heldout.score(facts))
+    return cmd_report(_)
 
 
 def cmd_ask(a):
@@ -175,6 +241,13 @@ def main():
     r.set_defaults(f=cmd_reproduce)
     s.add_parser("check").set_defaults(f=cmd_check)
     s.add_parser("exam").set_defaults(f=cmd_exam)
+    s.add_parser("score").set_defaults(f=cmd_score)
+    s.add_parser("report").set_defaults(f=cmd_report)
+    s.add_parser("human-eval").set_defaults(f=cmd_human)
+    s.add_parser("heldout").set_defaults(f=cmd_heldout)
+    b = s.add_parser("label-batch")
+    b.add_argument("--again", action="store_true", help="replace the batch already drawn")
+    b.set_defaults(f=cmd_batch)
     t = s.add_parser("test")
     t.add_argument("provider")
     t.add_argument("--model")

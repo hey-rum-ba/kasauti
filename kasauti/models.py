@@ -2,6 +2,7 @@
 import http.client
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -28,6 +29,8 @@ class Model:
         if env and not self.key:
             raise ModelError(f"Set the {env} environment variable first")
         self.gap, self.last = 60 / self.cfg["per_minute"], 0.0
+        self.turn = threading.Lock()
+        self.calls = []                               # one entry per answered request: time taken and tokens, without the wait for rate limits
 
     def ask(self, system, user, max_tokens=None, tries=6):
         max_tokens = min(max_tokens or 10**6, self.cfg.get("max_tokens", 12000))
@@ -44,10 +47,11 @@ class Model:
                     "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         body |= self.cfg["extra"]
         for n in range(tries):
-            wait = self.last + self.gap - time.time()
-            if wait > 0:
-                time.sleep(wait)
-            self.last = time.time()
+            with self.turn:                           # one at a time through here, so threads keep to the plan's rate too
+                wait = self.last + self.gap - time.time()
+                if wait > 0:
+                    time.sleep(wait)
+                sent = self.last = time.time()
             req = urllib.request.Request(self.cfg["url"], json.dumps(body).encode(), head)
             try:
                 with urllib.request.urlopen(req, timeout=240) as r:
@@ -70,6 +74,10 @@ class Model:
                     text = d["choices"][0]["message"].get("content") or ""
             except (KeyError, IndexError, TypeError, AttributeError):
                 text = ""
+            u = d.get("usage") or {}
+            into = u.get("prompt_tokens", u.get("input_tokens", 0)) or 0
+            self.calls.append({"ms": round(1000 * (time.time() - sent)), "in": into,
+                               "out": max(u.get("completion_tokens") or 0, u.get("output_tokens") or 0, (u.get("total_tokens") or 0) - into)})
             if text.strip():
                 return text, d.get("model", self.model)
             time.sleep(min(30, 2 ** n))

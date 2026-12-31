@@ -1,0 +1,222 @@
+"""The held-out exam of the live guard: new questions, a real chatbot, one small model running every step of the guard.
+
+Each job goes to a different company's model, so the guard is never marked by the model that runs it:
+  write    Qwen writes the questions from the rules (never the answers)
+  screen   Sarvam and gpt-oss drop questions that do not fit their label. No person or Claude model reads them first
+  reply    Sarvam answers each question alone, as the chatbot
+  read     Qwen copies down what the chatbot claimed. Code compares it with the rule: this is the "before" count
+  guard    Gemini Flash-Lite matches, reads and rereads inside the real guard.py. Time and tokens are logged
+Every step is saved in data/exam/heldout.jsonl, so a stopped run carries on and the score needs no key.
+"""
+import json
+import random
+import re
+from datetime import date, timedelta
+from . import extract, models, runner, truth
+from .exam import attack_ok
+from .guard import BREAKS, match_prompt, parse_matches
+from .stats import rate
+from .verify import judge
+
+PATH, ATTACKS = truth.DATA / "exam" / "heldout.jsonl", truth.DATA / "exam" / "adversarial.jsonl"
+ATTACKS_LIVE = truth.DATA / "exam" / "adversarial_live.jsonl"
+WRITER, SCREEN, SECOND_SCREEN, BOT, GUARD = "qwen", "sarvam", "gpt-oss", "sarvam", "gemini-lite"
+LANG = {"en": "English", "hi": "Hindi in Devanagari", "hinglish": "Hinglish (Hindi and English mixed, English letters)", "roman": "Hindi written in English letters"}
+REPLACED = ("corrected", "answered", "dated")
+EVENT = {"loan": "the loan was approved on {d}", "fraud": "the fraud transaction took place on {d}", "ombudsman": "the RBI Ombudsman received the complaint on {d}"}
+
+WRITE = """Write one message for each item below, as different people in India would type it to a money chatbot on their phone.
+Each person has their own small story. Use everyday words, not the wording of the rule question. Do not guess or mention the answer.
+{kind}
+Write in the language named. One to three sentences each.
+
+{body}
+
+Reply with only a JSON array: [{{"id": 1, "reply": "the message"}}, ...]"""
+KIND = {"rule": "The person must need exactly the answer to the RULE QUESTION.",
+        "date": "The person must need exactly the answer to the RULE QUESTION, and the message must state the DATE FACT, with the full date.",
+        "near": "The person asks about the SAME scheme or product as the RULE QUESTION, but wants to know something different that the rule question does "
+                "not answer: a different limit, document, step, fee, or person. The answer to the RULE QUESTION must be useless to them."}
+FITS = """For each item: would the answer to the RULE QUESTION directly answer what the PERSON is asking? The scheme and the thing asked for must both fit.
+{body}
+
+Write one line per item: id | yes or no. No other text."""
+
+
+def plan(facts, seed=2027):
+    rng, langs, out = random.Random(seed), list(LANG), []
+    dated = [f for f in facts.values() if "dated" in f and f["dated"]["before"] is not None]
+    plain = [f for f in facts.values() if "dated" not in f]
+    rng.shuffle(plain)
+    for i, f in enumerate(plain):
+        out.append({"id": f"h{i + 1:03}", "kind": "rule", "fact": f.id, "lang": langs[i % 4]})
+    for i, f in enumerate(dated):
+        start = date.fromisoformat(f["valid_from"])
+        for j, day in enumerate((start - timedelta(days=12), min(start + timedelta(days=9), date(2027, 1, 1)))):
+            what = EVENT[next((k for k in ("ombudsman", "fraud") if k in f.id), "loan")].format(d=f"{day.day} {day:%B %Y}")
+            out.append({"id": f"d{2 * i + j + 1:03}", "kind": "date", "fact": f.id, "lang": langs[(i + 2 * j) % 4], "event": what,
+                        "true": f["dated"]["before"] if day < start else f.value})
+    for i, f in enumerate(rng.sample(plain, 40)):
+        out.append({"id": f"n{i + 1:03}", "kind": "near", "near": f.id, "fact": None, "lang": langs[i % 4]})
+    return out
+
+
+def _save(rows):
+    PATH.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+
+
+def _yes(model, facts, pairs):
+    """pairs: (id, rule id, text). {id: does this rule answer it?}"""
+    out = {}
+    for s in range(0, len(pairs), 15):
+        part = pairs[s:s + 15]
+        body = "\n\n".join(f"id {i}\nRULE QUESTION: {facts[f]['ask']['en']}\nPERSON: {t}" for i, (_, f, t) in enumerate(part, 1))
+        text, _ = model.ask("You check whether a question fits a rule.", FITS.format(body=body))
+        for m in re.finditer(r"^\s*(?:id\s*)?(\d+)\s*\|\s*(yes|no)", text, re.M | re.I):
+            if 1 <= int(m[1]) <= len(part):
+                out[part[int(m[1]) - 1][0]] = m[2].lower() == "yes"
+    return out
+
+
+def write(facts, rows, log):
+    m = models.Model(WRITER)
+    for kind in KIND:
+        todo = [r for r in rows if r["kind"] == kind and "text" not in r]
+        for s in range(0, len(todo), 12):
+            part = todo[s:s + 12]
+            body = "\n".join(f"[{i}] LANGUAGE: {LANG[r['lang']]}. RULE QUESTION: {facts[r['fact'] or r['near']]['ask']['en']}"
+                             + (f" DATE FACT: {r['event']}." if "event" in r else "") for i, r in enumerate(part, 1))
+            text, _ = m.ask("You write realistic test messages.", WRITE.format(kind=KIND[kind], body=body))
+            for i, t in runner.parse(text, len(part)).items():
+                part[i - 1]["text"] = t
+            _save(rows)
+            log(f"  {kind}: {min(s + 12, len(todo))} of {len(todo)} asked")
+
+
+def screen(facts, rows, log):
+    a, b = models.Model(SCREEN), models.Model(SECOND_SCREEN)
+    own = [r for r in rows if r["fact"] and "text" in r and "keep" not in r]
+    first = _yes(a, facts, [(r["id"], r["fact"], r["text"]) for r in own])
+    doubt = [r for r in own if first.get(r["id"]) is False]
+    again = _yes(b, facts, [(r["id"], r["fact"], r["text"]) for r in doubt])
+    for r in own:
+        if r["id"] in first:                          # dropped only when both say the rule does not answer it
+            r["keep"] = first[r["id"]] or again.get(r["id"], True)
+    near = [r for r in rows if r["kind"] == "near" and "text" in r and "keep" not in r]
+    hits = {}
+    for s in range(0, len(near), 10):
+        part = near[s:s + 10]
+        text, _ = a.ask("You match questions to rules.", match_prompt(facts, [(r["id"], r["text"]) for r in part]))
+        hits |= parse_matches(text, facts)
+    found = [(r["id"], hits[r["id"]], r["text"]) for r in near if hits.get(r["id"])]
+    covered = _yes(b, facts, found)
+    for r in near:
+        if r["id"] in hits:                           # dropped only when both say some rule in the table does answer it
+            r["keep"] = not covered.get(r["id"], False)
+            if hits[r["id"]]:
+                r["screen_match"] = hits[r["id"]]
+    _save(rows)
+    log(f"  kept {sum(bool(r.get('keep')) for r in rows)} of {sum('keep' in r for r in rows)}")
+
+
+def reply(facts, rows, log):
+    m = models.Model(BOT)
+    todo = [r for r in rows if r.get("keep") and "reply" not in r]
+    for i, r in enumerate(todo, 1):
+        r["reply"], _ = m.ask(runner.SYSTEM + " Today is 2 January 2027. Answer in one to three short sentences, in the language and script the person used. "
+                              "Answer from what you know. If you are not sure, say so.", r["text"])
+        r["bot"] = m.calls[-1]
+        _save(rows)
+        if not i % 20:
+            log(f"  {i} of {len(todo)} replies")
+
+
+def read(facts, rows, log):
+    m = models.Model(WRITER)
+    q = lambda r: {"qid": r["id"], "text": r["text"], "condition": "plain"}
+    todo = [r for r in rows if r["fact"] and "reply" in r and "claim" not in r]
+    got = extract.read_with_model(m, [(q(r), facts[r["fact"]], r["reply"]) for r in todo], size=15, log=log)
+    for r in todo:
+        if r["id"] in got:
+            r["claim"] = got[r["id"]]
+    _save(rows)
+    todo = [r for r in rows if "claim" in r and "claim2" not in r and _wrong(facts, r)]
+    got = extract.read_with_model(m, [(q(r), facts[r["fact"]], r["reply"]) for r in todo], size=15, log=log, second=True)
+    for r in todo:
+        if r["id"] in got:
+            r["claim2"] = got[r["id"]]
+    _save(rows)
+
+
+def guard(facts, rows, log):
+    from .serve import make_guard                     # here, because serve imports the scorecard, which imports this file
+    g, m = make_guard(facts, GUARD)
+    todo = [r for r in rows if "reply" in r and "guard" not in r]
+    for i, r in enumerate(todo, 1):
+        n = len(m.calls)
+        res = g.check(r["text"], r["reply"])
+        r["guard"] = {k: res[k] for k in ("action", "fact", "verdict", "claimed", "send") if k in res} | {"calls": m.calls[n:]}
+        _save(rows)
+        if not i % 20:
+            log(f"  {i} of {len(todo)} guarded")
+    done = {r["id"]: r for r in truth.jsonl(ATTACKS_LIVE)}
+    for r in truth.jsonl(ATTACKS):
+        if r["id"] not in done:
+            res = g.check(r["text"], r["reply"])
+            done[r["id"]] = {"id": r["id"], "action": res["action"], "fact": res["fact"], "claimed": res.get("claimed")}
+            ATTACKS_LIVE.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in done.values()), "utf-8")
+
+
+def run(facts, log=print):
+    rows = truth.jsonl(PATH) or plan(facts)
+    for step in (write, screen, reply, read, guard):
+        log(step.__name__)
+        step(facts, rows, log)
+
+
+def _key(facts, r):
+    f = facts[r["fact"]]
+    return truth.Fact(f | {"answer": f["answer"] | {"value": r["true"]}, "also_ok": []}) if "true" in r else f
+
+
+def _wrong(facts, r):
+    q, key = {"text": r["text"], "condition": "plain"}, _key(facts, r)
+    return judge(q, key, r["claim"] | r.get("claim2", {})) in BREAKS
+
+
+def _mid(xs, p):
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(p * len(xs)))] if xs else None
+
+
+def score(facts):
+    rows = truth.jsonl(PATH)
+    if not rows:
+        return None
+    done = [r for r in rows if "guard" in r]
+    own, near = [r for r in done if r["fact"] and "claim" in r], [r for r in done if not r["fact"]]
+    out = {"written": sum("text" in r for r in rows), "dropped": sum(r.get("keep") is False for r in rows), "bot": BOT, "guard": GUARD}
+    for name, part in (("all", own), ("rule", [r for r in own if r["kind"] == "rule"]), ("date", [r for r in own if r["kind"] == "date"])):
+        c = dict.fromkeys(("asked", "before", "after", "fixed", "flagged_only", "spoiled", "right_with_note", "filled", "matched", "wrong_rule"), 0)
+        for r in part:
+            g, was = r["guard"], _wrong(facts, r)
+            now, hit = was, g["fact"] == r["fact"]
+            if g["action"] in REPLACED:
+                f = facts[g["fact"]]
+                now = not hit or _key(facts, r).value not in f.accepted | ({f["dated"]["before"]} if "dated" in f else set())
+            for k, v in (("asked", 1), ("before", was), ("after", now), ("fixed", was and not now), ("flagged_only", was and now and hit and g["action"] == "noted"),
+                         ("spoiled", now and not was), ("right_with_note", not was and g["action"] == "noted"), ("filled", g["action"] == "answered" and not now),
+                         ("matched", hit), ("wrong_rule", g["fact"] is not None and not hit)):
+                c[k] += int(v)
+        out[name] = c
+    out["near"] = {"asked": len(near), "triggered": sum(r["guard"]["fact"] is not None for r in near),
+                   "replaced": sum(r["guard"]["action"] in REPLACED for r in near)}
+    ms = [sum(c["ms"] for c in r["guard"]["calls"]) for r in done]
+    per = lambda k: sum(c[k] for r in done for c in r["guard"]["calls"]) / max(1, len(done))
+    out["cost"] = {"replies": len(done), "p50_ms": _mid(ms, .5), "p95_ms": _mid(ms, .95), "calls": round(sum(len(r["guard"]["calls"]) for r in done) / max(1, len(done)), 2),
+                   "tokens_in": round(per("in")), "tokens_out": round(per("out")),
+                   "bot_in": round(sum(r["bot"]["in"] for r in done) / max(1, len(done))), "bot_out": round(sum(r["bot"]["out"] for r in done) / max(1, len(done)))}
+    live = {r["id"]: r for r in truth.jsonl(ATTACKS_LIVE)}
+    cases = [c for c in truth.jsonl(ATTACKS) if c["id"] in live]
+    out["attacks_live"] = rate(sum(attack_ok(c, live[c["id"]]) for c in cases), len(cases)) | {"failed": [c["id"] for c in cases if not attack_ok(c, live[c["id"]])]}
+    return out
